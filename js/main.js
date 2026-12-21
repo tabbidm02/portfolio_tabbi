@@ -18,7 +18,7 @@
   const CARPETA_FLYERS = './flyers/';
 
   // Título de la categoría Flyers en el panel lateral:
-  const TITULO_FLYERS = "Flyers";
+  const TITULO_FLYERS = "Afiches";
 
   // Texto introductorio inicial de la categoría:
   const TEXTO_INTRO_FLYERS = "Flyers, posters, afiches, postales. Piezas graficas que hago de cosas que me gustan, de cosas que vi, de lo que me fanatice o que simplemente tenia ganas de hacer.";
@@ -26,6 +26,83 @@
   // Configuración de Instagram y segundo párrafo para Flyers:
   const URL_INSTAGRAM = "https://www.instagram.com/tabbidm02"; // Modificar con tu usuario de Instagram si es diferente
   const TEXTO_INSTAGRAM_FLYERS = "Todos estos diseños y muchos más los comparto en mi cuenta de Instagram";
+
+  /* ==========================================================================
+   * === ZONA EDITABLE DE MULTIMEDIALES (BEHANCE) =============================
+   * ========================================================================== */
+  const BEHANCE_USER = "tabbidm02";
+  const URL_BEHANCE = `https://www.behance.net/${BEHANCE_USER}`;
+  const BEHANCE_DATA_URL = "./assets/data/behance.json";
+
+  const TEXTO_INTRO_MULTIMEDIALES = "Instalaciones interactivas, desarrollos digitales, motion graphics y proyectos integrales donde cruzo diseño, código y experiencias visuales.";
+  const TEXTO_BEHANCE_MULTIMEDIALES = "Cada carpeta guarda un proyecto sincronizado desde mi cuenta de Behance. Seleccioná cualquiera para desplegar y recorrer la presentación completa.";
+
+  // Iconos SVG vectoriales con trazo consistente de 1.8px (sin glifos Unicode decorativos)
+  const SVG_ICON_EXTERNAL = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`;
+  const SVG_ICON_CLOSE = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+  const SVG_ICON_ARROW_UP = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>`;
+
+  // Respaldo instantáneo (0ms y compatible incluso abriendo index.html en file://)
+  const FALLBACK_BEHANCE_PROJECTS = [
+    {
+      id: "258383987",
+      title: "Fanzine — “La Juventud de Hierro”",
+      tabTitle: "Fanzine — La Juventud de Hierro",
+      url: "https://www.behance.net/gallery/258383987/Fanzine-La-Juventud-de-Hierro",
+      publishedIso: "2026-11-12",
+      publishedLabel: "Noviembre 2026",
+      description: "Un pequeño Fanzine basado en un proyecto de estudio de Danna Cipollone sobre el libro y película “Sin Novedades en el Frente”.",
+      tools: ["Illustrator"],
+      categories: ["Dirección artística", "Diseño gráfico", "Ilustración"],
+      canvasBg: "#1B1B1B",
+      folderTheme: { front: "#6E302C", back: "#52211E", text: "#FFFEF6", isDark: true },
+      coverUrl: "https://mir-s3-cdn-cf.behance.net/projects/808/13d714258383987.Y3JvcCwxMzgwLDEwODAsMjQ5LDA.jpg",
+      previewImages: [
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/127859258383987.6af5618a792ae.jpg",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/cf20ba258383987.6af5618a7a0e5.jpg",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/efa5a1258383987.6af5618a7ae2f.jpg",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/35125d258383987.6af5618a784b8.jpg"
+      ],
+      modules: [
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/127859258383987.6af5618a792ae.jpg", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/127859258383987.6af5618a792ae.jpg", width: 1400, height: 788, alt: "Fanzine La Juventud de Hierro — Portada y presentación" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9c9d9f258383987.6af5618a7bb4a.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/9c9d9f258383987.6af5618a7bb4a.png", width: 1400, height: 108, alt: "" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/cf20ba258383987.6af5618a7a0e5.jpg", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/cf20ba258383987.6af5618a7a0e5.jpg", width: 1400, height: 788, alt: "Fanzine La Juventud de Hierro — Apertura editorial" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/efa5a1258383987.6af5618a7ae2f.jpg", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/efa5a1258383987.6af5618a7ae2f.jpg", width: 1400, height: 788, alt: "Fanzine La Juventud de Hierro — Pliego interior" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/35125d258383987.6af5618a784b8.jpg", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/35125d258383987.6af5618a784b8.jpg", width: 1400, height: 788, alt: "Fanzine La Juventud de Hierro — Composición gráfica" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/c19382258383987.6af5618a7a747.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/c19382258383987.6af5618a7a747.png", width: 1400, height: 108, alt: "" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/939f2f258383987.6af5618a7b4ae.jpg", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/939f2f258383987.6af5618a7b4ae.jpg", width: 1400, height: 788, alt: "Fanzine La Juventud de Hierro — Detalle de puesta" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/edc22f258383987.6af5618a78c72.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/edc22f258383987.6af5618a78c72.png", width: 1400, height: 108, alt: "" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/94aa77258383987.6af5618a799e1.jpg", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/94aa77258383987.6af5618a799e1.jpg", width: 1400, height: 788, alt: "Fanzine La Juventud de Hierro — Cierre" }
+      ]
+    },
+    {
+      id: "258156263",
+      title: "Paren las Notis",
+      tabTitle: "Paren las Notis",
+      url: "https://www.behance.net/gallery/258156263/Paren-las-Notis",
+      publishedIso: "2026-11-06",
+      publishedLabel: "Noviembre 2026",
+      description: "Paren las Notis es una extensión para navegadores, creada por un fan neurótico que quiere SOLO recibir las notificaciones del programa de Paren La Mano del canal de Vorterix y no de todos sus programas o recortes. (Siempre desde el respeto con sus demás programas).\n\nNotificaciones en tiempo real apenas suben un nuevo video, pestaña de favoritos para guardar programas épicos y buscador inteligente por título o mes.",
+      repoUrl: "https://github.com/tabbidm02/extension-paren-la-mano",
+      tools: ["Antigravity", "Figma"],
+      categories: ["Diseño web", "UI/UX"],
+      canvasBg: "#212121",
+      folderTheme: { front: "#473866", back: "#33274B", text: "#FFFEF6", isDark: true },
+      coverUrl: "https://mir-s3-cdn-cf.behance.net/projects/808/241da8258156263.Y3JvcCw5NTYsNzQ3LDEyNSw3NQ.png",
+      previewImages: [
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/6324dc258156263.6aee63ca6b5d1.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/cda3f8258156263.6aee63ca6aee4.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/d64e74258156263.6aee63ca6a7c7.png"
+      ],
+      modules: [
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/6324dc258156263.6aee63ca6b5d1.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/6324dc258156263.6aee63ca6b5d1.png", width: 1400, height: 788, alt: "Paren las Notis — Vista principal en navegador" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/c5bc27258156263.6aee63ca697de.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/c5bc27258156263.6aee63ca697de.png", width: 1400, height: 108, alt: "" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/cda3f8258156263.6aee63ca6aee4.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/cda3f8258156263.6aee63ca6aee4.png", width: 1400, height: 788, alt: "Paren las Notis — Interfaz y funcionalidades" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/528476258156263.6aee63ca69fc0.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/528476258156263.6aee63ca69fc0.png", width: 1400, height: 108, alt: "" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/d64e74258156263.6aee63ca6a7c7.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/d64e74258156263.6aee63ca6a7c7.png", width: 1400, height: 788, alt: "Paren las Notis — Detalle de extensión" }
+      ]
+    }
+  ];
 
   // Fecha de nacimiento para cálculo dinámico de edad (2 de julio de 2002):
   // Se actualiza automáticamente cada 2 de julio de cada año.
@@ -46,83 +123,89 @@
   // Velocidad de la cinta de empaque en píxeles por segundo (Ajustable a gusto):
   const VELOCIDAD_CINTA_FLYERS = 95;
 
-  // Lista de flyers y series:
-  // NOTA: PlayStation, Star Wars y Exploración Visual están agrupados en series rotatorias.
+  // Preferencias de movimiento y tipo de puntero (reactivas a cambios del sistema)
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const prefersReducedMotion = () => reducedMotionQuery.matches;
+  const fineHoverQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const hasFineHover = () => fineHoverQuery.matches;
+
+  // Lista de flyers y series (archivos WebP normalizados en ./flyers/):
+  // NOTA: PlayStation, Star Wars y Gracias Eternas están agrupados en series rotatorias.
   // Todos los demás flyers se presentan individualmente y su orden se baraja
   // aleatoriamente cada vez que se ingresa a la categoría "Flyers".
   const LISTA_FLYERS = [
     {
-      archivos: ["DTmF post vertical@72x-100.jpg"],
-      titulo: "DTmF - Bad BUnny",
+      archivos: ["dtmf-bad-bunny.webp"],
+      titulo: "DTmF - Bad Bunny",
       descripcion: "Afiche que hice cuando escuché por completo el álbum. Dibujos propios, muchas texturas y pruebas de composición."
     },
     {
-      archivos: ["Mesa de trabajo 2@72x-100.jpg"],
+      archivos: ["mdq-mar-del-plata.webp"],
       titulo: "MDQ - Mar Del Plata",
       descripcion: "Poster de la hermosa ciudad de Mar Del Plata, con una fotografía propia de la playa Alfonsina, un bello día de Febrero."
     },
     {
-      archivos: ["Cadaver exquisito_Mesa de trabajo 1.png"],
+      archivos: ["cadaver-exquisito.webp"],
       titulo: "Cadáver Exquisito",
       descripcion: "Flyer un poco básico, de una de las mejores obras literarias que leí, probando con texturas."
     },
     {
-      archivos: ["flayer 3 cato&paco.png"],
+      archivos: ["cato-y-paco-v1.webp"],
       titulo: "Cato & Paco - Ver.1",
       descripcion: "Diseño que hice cuando Catriel y Paco sacaron su disco debut como duo."
     },
     {
-      archivos: ["flayer 4 cato&paco.png"],
+      archivos: ["cato-y-paco-v2.webp"],
       titulo: "Cato & Paco - Ver.2",
       descripcion: "Segundo diseño que hice cuando Catriel y Paco sacaron su disco debut como duo."
     },
     {
-      archivos: ["Tunic Flayer_1.jpg"],
+      archivos: ["tunic-v1.webp"],
       titulo: "Tunic - Ver.1",
       descripcion: "Uno de los diseños que hice para este hermoso juego, me volvió loco la primera vez que lo jugué. Prueba con transparencias y texto."
     },
     {
-      archivos: ["Tunic Flayer_2.jpg"],
+      archivos: ["tunic-v2.webp"],
       titulo: "Tunic - Ver.2",
       descripcion: "Diseño por lo que me enloqueció el juego de Tunic. Tratando de imitar algo más verosímil del juego."
     },
     {
-      archivos: ["MISTERNA,CO-OFFLINE.png"],
+      archivos: ["misternacho-offline.webp"],
       titulo: "Misternacho - Offline",
       descripcion: "Banner que hice para el streamer Misternacho para su canal de Kick, utilizado actualmente.",
       scale: 2.6
     },
     {
-      archivos: ["PORSCHE_Mesa de trabajo 1.jpg"],
+      archivos: ["porsche-911.webp"],
       titulo: "Porsche 911",
-      descripcion: "En una época me fanatice con este auto, lo adoro. Jugué mucho con texturas además de contrastes de grises y rojos."
+      descripcion: "En una época me fanaticé con este auto, lo adoro. Jugué mucho con texturas además de contrastes de grises y rojos."
     },
     // --- SERIE AGRUPADA 1: PlayStation 30th Anniversary (Rotación de variaciones) ---
     {
-      archivos: ["PS130th black.jpg", "PS130TH grey.jpg", "PS130TH withe.jpg"],
+      archivos: ["ps1-30th-black.webp", "ps1-30th-grey.webp", "ps1-30th-white.webp"],
       intervalo: 3000,
       titulo: "PlayStation 30th Anniversary",
       descripcion: "Una serie de Flyers que hice para el aniversario de la PlayStation 1, unos cuantos recolors"
     },
     {
-      archivos: ["Horizon Flayer IG_1.jpg"],
+      archivos: ["horizon-zero-dawn-v1.webp"],
       titulo: "Horizon Zero Dawn - Ver.1",
-      descripcion: "Uno de los primeros Flyers que hice, habia terminado de jugar este juego y necesitaba demostrar lo que me había gustado."
+      descripcion: "Uno de los primeros Flyers que hice, había terminado de jugar este juego y necesitaba demostrar lo que me había gustado."
     },
     {
-      archivos: ["Horizon Flayer IG_2.jpg"],
+      archivos: ["horizon-zero-dawn-v2.webp"],
       titulo: "Horizon Zero Dawn - Ver.2",
-      descripcion: "Otro de los primeros Flyers que hice, habia terminado de jugar este juego y necesitaba demostrar lo que me había gustado."
+      descripcion: "Otro de los primeros Flyers que hice, había terminado de jugar este juego y necesitaba demostrar lo que me había gustado."
     },
     // --- SERIE AGRUPADA 2: Star Wars (Colección rotatoria de carátulas) ---
     {
       archivos: [
-        "ig horizontal@72x-100.jpg",
-        "ig horizontal copia@72x-100.jpg",
-        "ig horizontal copia 2@72x-100.jpg",
-        "ig horizontal copia 3@72x-100.jpg",
-        "ig horizontal copia 4@72x-100.jpg",
-        "ig horizontal copia 5@72x-100.jpg"
+        "star-wars-01.webp",
+        "star-wars-02.webp",
+        "star-wars-03.webp",
+        "star-wars-04.webp",
+        "star-wars-05.webp",
+        "star-wars-06.webp"
       ],
       intervalo: 3000,
       titulo: "Star Wars - Carátulas",
@@ -130,61 +213,61 @@
       scale: 2.15
     },
     {
-      archivos: ["MAUL1.png"],
+      archivos: ["darth-maul-v1.webp"],
       titulo: "Darth Maul - Ver.1",
       descripcion: "Villano que amo de Star Wars, mi personaje favorito incluso. Contrastes y juego de texturas en los textos."
     },
     {
-      archivos: ["MAUL2.png"],
+      archivos: ["darth-maul-v2.webp"],
       titulo: "Darth Maul - Ver.2",
       descripcion: "Villano que amo de Star Wars, mi personaje favorito incluso. Contrastes y juego de texturas en los textos. Ilustraciones sacadas de sus propios comics."
     },
     {
-      archivos: ["neuropibada.jpg"],
+      archivos: ["desde-el-respeto-neuropibes.webp"],
       titulo: "Desde el Respeto - Neuropibes",
       descripcion: "Flyer que hice con cariño para un gran programa de streaming en Vorterix, Desde El Respeto."
     },
     {
-      archivos: ["Mesa de trabajo 1.png"],
+      archivos: ["senna.webp"],
       titulo: "Senna",
-      descripcion: "Flyer hecho despues de ver el documental de Senna"
+      descripcion: "Flyer hecho después de ver el documental de Senna"
     },
     {
-      archivos: ["Mesa de trabajo1.png"],
+      archivos: ["la-virgen-de-la-tosquera.webp"],
       titulo: "La Virgen de la Tosquera",
       descripcion: "Flyer que hice para participar del concurso de Diseños para la película La Virgen de la Tosquera, basado en el cuento de Mariana Enriquez"
     },
     {
-      archivos: ["arg (pdf.io).jpg"],
+      archivos: ["argentina-inglaterra.webp"],
       titulo: "Argentina - Inglaterra",
       descripcion: "Homenaje al partido del Mundial 2026 de Argentina contra Inglaterra, emocionante partido. De mis flyers favoritos"
     },
     {
-      archivos: ["badbunny concierto.jpg"],
+      archivos: ["bad-bunny-dtmf-tour.webp"],
       titulo: "Bad Bunny - Dtmf Tour",
       descripcion: "Flyer que hice con fotos propias tomadas en el increíble recital de Bad Bunny en el Monumental."
     },
     {
-      archivos: ["Francisco de Goya.jpg"],
+      archivos: ["vuelo-de-brujas.webp"],
       titulo: "Vuelo de Brujas",
       descripcion: "Flyer inspirado en la obra 'Vuelo de brujas' de Francisco de Goya."
     },
     {
-      archivos: ["CALENDARIO 2026.jpg"],
+      archivos: ["calendario-2026.webp"],
       titulo: "Calendario 2026",
       descripcion: "Calendario hecho para regalar, con cariño y dibujos propios."
     },
     {
-      archivos: ["misdientes.jpg"],
+      archivos: ["placa-dental.webp"],
       titulo: "Placa dental",
-      descripcion: "Si, es una placa dental mia, nose a que vino, pero quedó cool."
+      descripcion: "Sí, es una placa dental mía, no sé a qué vino, pero quedó cool."
     },
-    // --- SERIE AGRUPADA 3: Exploración Visual (Colección rotatoria de 3 piezas) ---
+    // --- SERIE AGRUPADA 3: Gracias Eternas (Colección rotatoria de 3 piezas) ---
     {
       archivos: [
-        "Mesa de trabajo 1.jpg",
-        "Mesa de trabajo 1 copia 2.jpg",
-        "Mesa de trabajo 1 copia 3.jpg"
+        "gracias-eternas-01.webp",
+        "gracias-eternas-02.webp",
+        "gracias-eternas-03.webp"
       ],
       intervalo: 3000,
       titulo: "Gracias Eternas",
@@ -374,14 +457,29 @@
       this.turbulence.setAttribute('baseFrequency', `${this.FREQ_X} ${this.FREQ_Y}`);
       if (this.displace) this.displace.setAttribute('scale', this.SCALE);
 
-      this.start();
+      if (!prefersReducedMotion()) {
+        this.start();
+      }
+
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden) { this.stop(); } else { this.start(); }
+        if (document.hidden || prefersReducedMotion()) {
+          this.stop();
+        } else {
+          this.start();
+        }
+      });
+
+      reducedMotionQuery.addEventListener('change', () => {
+        if (prefersReducedMotion()) {
+          this.stop();
+        } else if (!document.hidden) {
+          this.start();
+        }
       });
     }
 
     start() {
-      if (this.seedTimer) return;
+      if (this.seedTimer || prefersReducedMotion()) return;
       // Solo el seed cambia: varía el patrón sin animar la intensidad
       this.seedTimer = setInterval(() => {
         this.seed = (this.seed % 12) + 1;
@@ -403,7 +501,12 @@
       this.currentFrame = 1;
       this.isThrottled = false;
       this.throttleTimer = null;
+      this.readyTimer = null;
+      this.lineTimer = null;
+      this.panelInitTimer = null;
+      this.flipTimer = null;
       this.touchStartY = 0;
+      this.titleWrapper = document.getElementById('heroTitleWrapper');
       this.titleBtn = document.getElementById('titleHomeBtn');
       this.heroContainer = document.getElementById('frame1Elements');
 
@@ -414,41 +517,113 @@
       this.bindEvents();
     }
 
+    /**
+     * Anima el título entre Frame 1 y Frame 2 usando FLIP (solo transform).
+     * Evita layout reflow por frame y es 100% interruptible desde la posición actual.
+     */
+    _animateTitleFlip(applyStateFn) {
+      const el = this.titleWrapper;
+      if (!el || prefersReducedMotion()) {
+        if (el) {
+          el.style.transition = '';
+          el.style.transform = '';
+          el.classList.remove('is-flipping');
+        }
+        applyStateFn();
+        return;
+      }
+
+      clearTimeout(this.flipTimer);
+      const first = el.getBoundingClientRect();
+
+      // Quitar cualquier transform previa para medir el rect final real
+      el.style.transition = 'none';
+      el.style.transform = '';
+      applyStateFn();
+
+      const last = el.getBoundingClientRect();
+      if (!last.width || !last.height) return;
+
+      const dx = first.left - last.left;
+      const dy = first.top - last.top;
+      const sx = first.width / last.width;
+      const sy = first.height / last.height;
+
+      el.classList.add('is-flipping');
+      el.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
+      // Forzar flush de estilo antes de habilitar la transición
+      void el.offsetWidth;
+
+      el.style.transition = 'transform 0.85s cubic-bezier(0.16, 1, 0.3, 1)';
+      el.style.transform = 'translate3d(0, 0, 0) scale(1, 1)';
+
+      const finish = () => {
+        clearTimeout(this.flipTimer);
+        el.style.transition = '';
+        el.style.transform = '';
+        el.classList.remove('is-flipping');
+      };
+
+      el.addEventListener('transitionend', finish, { once: true });
+      this.flipTimer = setTimeout(finish, 900);
+    }
+
     setFrame(frameNumber) {
       if (this.currentFrame === frameNumber) return;
 
+      // Cancelar todos los timers pendientes de transiciones previas (interruptibilidad)
+      clearTimeout(this.readyTimer);
+      clearTimeout(this.lineTimer);
+      clearTimeout(this.panelInitTimer);
+
       this.currentFrame = frameNumber;
-      document.body.setAttribute('data-frame', frameNumber.toString());
+
+      this._animateTitleFlip(() => {
+        document.body.setAttribute('data-frame', frameNumber.toString());
+      });
 
       // Emitir evento personalizado para que PolaroidsManager y otros módulos escuchen el cambio
       document.dispatchEvent(new CustomEvent('framechange', { detail: { frame: frameNumber } }));
 
       const categoriesNav = document.getElementById('categoriesNav');
+      const reduced = prefersReducedMotion();
 
       if (frameNumber === 2) {
         if (categoriesNav) {
           categoriesNav.classList.remove('is-ready');
-          // Luego de que terminen de emerger todas las categorías por guillotina, liberamos overflow
-          setTimeout(() => {
-            if (this.currentFrame === 2) {
-              categoriesNav.classList.add('is-ready');
-            }
-          }, 1800);
+          if (reduced) {
+            categoriesNav.classList.add('is-ready');
+          } else {
+            // Luego de que terminen de emerger todas las categorías por guillotina, liberamos overflow
+            this.readyTimer = setTimeout(() => {
+              if (this.currentFrame === 2) {
+                categoriesNav.classList.add('is-ready');
+              }
+            }, 1800);
+          }
         }
 
-        // Posicionar la línea activa de inmediato y animar suavemente cuando Sobre mi termine de entrar
+        // Posicionar la línea activa de inmediato y ajustar suavemente cuando Sobre mi termine de entrar
         if (this.categoriesController) {
           this.categoriesController.updateActiveLine(false);
-          setTimeout(() => {
-            this.categoriesController.updateActiveLine(true);
-          }, 700);
+          if (!reduced) {
+            this.lineTimer = setTimeout(() => {
+              if (this.currentFrame === 2) {
+                this.categoriesController.updateActiveLine(true);
+              }
+            }, 700);
+          }
 
-          // Al entrar al Frame 2, abrir el panel lateral de descripción para la categoría activa
-          setTimeout(() => {
-            if (this.currentFrame === 2) {
-              this.categoriesController.triggerPanelSequence(this.categoriesController.activeCategory, false);
-            }
-          }, 600);
+          // Al entrar al Frame 2, abrir el panel lateral de descripción sincronizado con la entrada del menú
+          if (reduced) {
+            this.categoriesController.triggerPanelSequence(this.categoriesController.activeCategory, true);
+          } else {
+            this.panelInitTimer = setTimeout(() => {
+              if (this.currentFrame === 2) {
+                this.categoriesController.triggerPanelSequence(this.categoriesController.activeCategory, true);
+              }
+            }, 420);
+          }
         }
       } else {
         if (categoriesNav) {
@@ -495,6 +670,32 @@
             flyersFeed.scrollTop += dy;
           }
           return; // Permitir que la cinta de flyers scrollee libremente sin interferir con el cambio de categorías
+        }
+
+        // Zona activa de Multimediales: cuando una carpeta está abierta, la rueda recorre el proyecto completo de Behance
+        const mmManager = this.categoriesController?.multimedialesManager;
+        if (this.currentFrame === 2 && this.categoriesController?.activeCategory === 'multimediales' && mmManager?.hasOpenProject()) {
+          const inMmZone = (
+            Boolean(e.target.closest('#panel-multimediales')) ||
+            Boolean(descPanel && descPanel.contains(e.target)) ||
+            e.clientX >= window.innerWidth * 0.20
+          );
+          if (inMmZone) {
+            const activeScroll = mmManager.getActiveScrollContainer();
+            const panelScrollWrapper = document.getElementById('panelContentWrapper');
+            const panelCanScroll = Boolean(
+              panelScrollWrapper &&
+              panelScrollWrapper.contains(e.target) &&
+              panelScrollWrapper.scrollHeight > panelScrollWrapper.clientHeight + 2
+            );
+            if (activeScroll && !activeScroll.contains(e.target) && !panelCanScroll) {
+              let dy = e.deltaY;
+              if (e.deltaMode === 1) dy *= 32;
+              else if (e.deltaMode === 2) dy *= window.innerHeight;
+              activeScroll.scrollTop += dy;
+            }
+            return;
+          }
         }
 
         // En mobile (<= 768px), en Frame 2 no se cambia de sección por scroll: la navegación es exclusivamente por tap
@@ -595,6 +796,15 @@
           return;
         }
 
+        if (
+          this.currentFrame === 2 &&
+          this.categoriesController?.activeCategory === 'multimediales' &&
+          this.categoriesController?.multimedialesManager?.hasOpenProject() &&
+          (e.target.closest('#panel-multimediales') || (descPanel && descPanel.contains(e.target)) || touchStartX >= window.innerWidth * 0.20)
+        ) {
+          return;
+        }
+
         // Swipe arriba (desplazar hacia abajo / avanzar)
         if (deltaY > 50) {
           if (this.currentFrame === 1) {
@@ -645,21 +855,47 @@
         });
       }
 
-      // 5. Teclado accesible (Flechas, Espacio, PageUp/PageDown)
+      // 5. Teclado accesible (Flechas, Espacio, PageUp/PageDown, Escape) — siempre interruptible, sin bloqueo por throttle
       window.addEventListener('keydown', (e) => {
-        if (this.isThrottled) return;
+        if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+
+        const mmManager = this.categoriesController?.multimedialesManager;
+        const mmOpen = (
+          this.currentFrame === 2 &&
+          this.categoriesController?.activeCategory === 'multimediales' &&
+          mmManager?.hasOpenProject()
+        );
+
+        if (e.key === 'Escape' && mmOpen) {
+          e.preventDefault();
+          mmManager.closeProject({ restoreFocus: true });
+          return;
+        }
+
+        if (mmOpen && ['ArrowDown', 'PageDown', ' ', 'ArrowUp', 'PageUp'].includes(e.key)) {
+          if (e.key === ' ' && e.target && e.target.closest('button, a, [role="button"]')) return;
+          const scroller = mmManager.getActiveScrollContainer();
+          if (scroller) {
+            e.preventDefault();
+            const step = (e.key === 'PageDown' || e.key === 'PageUp' || e.key === ' ')
+              ? Math.round(scroller.clientHeight * 0.78)
+              : 110;
+            const dir = (e.key === 'ArrowUp' || e.key === 'PageUp') ? -1 : 1;
+            scroller.scrollBy({ top: dir * step, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+          }
+          return;
+        }
 
         if (['ArrowDown', 'PageDown', ' '].includes(e.key)) {
+          // Si el foco está en un botón o enlace interactivo y se presiona Espacio, dejar que el botón lo maneje
+          if (e.key === ' ' && e.target && e.target.closest('button, a, [role="button"]')) return;
+
           if (this.currentFrame === 1) {
             e.preventDefault();
-            this.throttle(1300);
             this.setFrame(2);
           } else if (this.currentFrame === 2 && this.categoriesController) {
             e.preventDefault();
-            const advanced = this.categoriesController.nextCategory();
-            if (advanced) {
-              this.throttle(500);
-            }
+            this.categoriesController.nextCategory();
           }
         } else if (['ArrowUp', 'PageUp'].includes(e.key)) {
           if (this.currentFrame === 2 && this.categoriesController) {
@@ -667,9 +903,7 @@
             const currentIndex = this.categoriesController.getCurrentIndex();
             if (currentIndex > 0) {
               this.categoriesController.prevCategory();
-              this.throttle(500);
             } else {
-              this.throttle(800);
               this.setFrame(1);
             }
           }
@@ -718,42 +952,30 @@
       <p>Me gustan mucho los videojuegos, la musica y el cine. No me encasillo en un solo genero, siento que todo tiene algo bueno para ofrecer.</p>
       <p>Por ese mismo motivo creo que Diseño Multimedial es la carrera perfecta para mí, y es un poco lo que demuestro en este portfolio.</p>
       <div class="apps-section">
-        <p class="apps-title">Aplicaciones que realmente sé usar:</p>
-        <div class="apps-grid">
-          <!-- Fila 1 -->
-          <div class="app-item" data-app="Resolume Arena">
-            <div class="app-icon-box">
-              <img src="svg/image 2.svg" alt="Resolume Arena" class="app-icon" draggable="false">
-            </div>
-            <span class="app-name">Resolume Arena</span>
-          </div>
-          <div class="app-item" data-app="TouchDesigner">
-            <div class="app-icon-box">
-              <img src="svg/image 1.svg" alt="TouchDesigner" class="app-icon" draggable="false">
-            </div>
-            <span class="app-name">TouchDesigner</span>
-          </div>
-          <div class="app-item" data-app="Figma">
-            <div class="app-icon-box">
-              <img src="svg/image 3.svg" alt="Figma" class="app-icon" draggable="false">
-            </div>
-            <span class="app-name">Figma</span>
-          </div>
-
-          <!-- Fila 2 -->
-          <div class="app-item" data-app="Illustrator">
-            <div class="app-icon-box">
-              <img src="svg/image 4.svg" alt="Illustrator" class="app-icon" draggable="false">
-            </div>
-            <span class="app-name">Illustrator</span>
-          </div>
-          <div class="app-item" data-app="Antigravity">
-            <div class="app-icon-box">
-              <img src="svg/image 5.svg" alt="Antigravity" class="app-icon" draggable="false">
-            </div>
-            <span class="app-name">Antigravity</span>
-          </div>
-        </div>
+        <p class="apps-title">Softwares en los cuales me destaco</p>
+        <ul class="software-list">
+          <li class="software-item" data-software="resolume">
+            <span class="software-name">Resolume Arena</span>
+          </li>
+          <li class="software-item" data-software="touchdesigner">
+            <span class="software-name">TouchDesigner</span>
+          </li>
+          <li class="software-item" data-software="figma">
+            <span class="software-name">Figma</span>
+          </li>
+          <li class="software-item" data-software="illustrator">
+            <span class="software-name">Illustrator</span>
+          </li>
+          <li class="software-item" data-software="premiere">
+            <span class="software-name">Premiere</span>
+          </li>
+          <li class="software-item" data-software="audition">
+            <span class="software-name">Adobe Audition</span>
+          </li>
+          <li class="software-item" data-software="antigravity">
+            <span class="software-name">Antigravity</span>
+          </li>
+        </ul>
       </div>
     `;
   };
@@ -764,16 +986,12 @@
       desc: getTextoSobreMi
     },
     'multimediales': {
-      title: 'Multimediales',
+      title: 'Proyectos',
       desc: 'Instalaciones interactivas, motion graphics y proyectos audiovisuales que exploran el espacio, el tiempo y la relación activa con el espectador.'
     },
     'flyers': {
       title: TITULO_FLYERS,
       desc: ''
-    },
-    'logofolio': {
-      title: 'Logofolio',
-      desc: 'Desarrollo de marcas, síntesis formal e identidades visuales pensadas para perdurar y adaptarse dinámicamente a entornos físicos y digitales.'
     },
     'contacto': {
       title: 'Contacto',
@@ -807,7 +1025,9 @@
       this.panelDesc = document.getElementById('panelCategoryDesc') || document.getElementById('descParagraph');
       this.panelTextContainer = document.getElementById('panelTextContainer') || document.getElementById('descriptionTextInner');
       this.panelTimer = null;
+      this.descTextTimer = null;
       this.flyersManager = null;
+      this.multimedialesManager = null;
 
       this.activeCategory = 'sobre-mi';
 
@@ -832,91 +1052,180 @@
       const panel = this.panel;
       if (!panel) return;
 
-      // Determinar si el panel se encuentra actualmente expandido
-      const isExpanded = () => {
-        return !document.body.classList.contains('panel-mobile-collapsed');
+      const PEEK_HEIGHT = 74;
+
+      const getCollapsedOffset = () => {
+        const panelHeight = panel.offsetHeight || Math.round(window.innerHeight * 0.44);
+        const safeBottom = parseFloat(getComputedStyle(panel).paddingBottom) || 0;
+        return Math.max(80, panelHeight - PEEK_HEIGHT - safeBottom);
       };
 
-      // Establecer estado expandido o colapsado (unificado para todas las categorías)
+      const isExpanded = () => !document.body.classList.contains('panel-mobile-collapsed');
+
       const setExpanded = (expand) => {
+        panel.style.transform = '';
+        delete panel.dataset.dragging;
         if (expand) {
           document.body.classList.remove('panel-mobile-collapsed');
         } else {
           document.body.classList.add('panel-mobile-collapsed');
         }
+        if (dragHandle) {
+          dragHandle.setAttribute('aria-expanded', expand ? 'true' : 'false');
+        }
       };
 
-      const toggleExpanded = () => {
-        setExpanded(!isExpanded());
+      const toggleExpanded = () => setExpanded(!isExpanded());
+
+      // 1. Arrastre 1:1 del Bottom Sheet (track phase sin transición + release por distancia o velocidad)
+      let startY = 0;
+      let startX = 0;
+      let startTime = 0;
+      let lastY = 0;
+      let lastTime = 0;
+      let velocityY = 0; // px/s
+      let baseOffset = 0;
+      let collapsedOffset = 0;
+      let currentY = 0;
+      let isTracking = false;
+      let hasMoved = false;
+      let suppressNextClick = false;
+
+      const applyRubberBand = (y, min, max) => {
+        if (y < min) return min + (y - min) * 0.2;
+        if (y > max) return max + (y - max) * 0.2;
+        return y;
       };
 
-      // 1. Manejo de Tap y Deslizamiento (Swipe / Drag) en la barra del panel
-      let touchStartY = 0;
-      let touchStartX = 0;
-      let touchStartTime = 0;
-      let isInteracting = false;
-
-      // El área interactiva principal es el tirador dragHandle; si no existe, el panel
-      const handleArea = dragHandle || panel;
-
-      handleArea.addEventListener('touchstart', (e) => {
+      const beginDrag = (e) => {
         if (window.innerWidth > 768) return;
         if (document.body.classList.contains('flyer-selected')) return;
-        if (e.touches.length === 1) {
-          touchStartY = e.touches[0].clientY;
-          touchStartX = e.touches[0].clientX;
-          touchStartTime = performance.now();
-          isInteracting = true;
+        if (e.touches.length !== 1) return;
+
+        const touch = e.touches[0];
+        // Permitir iniciar arrastre desde el handle o desde cualquier punto si está colapsado
+        const fromHandle = Boolean(dragHandle && dragHandle.contains(e.target));
+        const collapsed = !isExpanded();
+        if (!fromHandle && !collapsed) return;
+
+        collapsedOffset = getCollapsedOffset();
+        // Leer la posición visual actual (interruptible si el usuario atrapa el sheet a mitad de movimiento)
+        const matrix = new DOMMatrixReadOnly(getComputedStyle(panel).transform);
+        baseOffset = Number.isFinite(matrix.m42) ? matrix.m42 : (collapsed ? collapsedOffset : 0);
+
+        startY = touch.clientY;
+        startX = touch.clientX;
+        lastY = startY;
+        startTime = performance.now();
+        lastTime = startTime;
+        velocityY = 0;
+        currentY = baseOffset;
+        isTracking = true;
+        hasMoved = false;
+
+        panel.dataset.dragging = 'true';
+        panel.style.transform = `translate3d(0, ${Math.round(currentY)}px, 0)`;
+      };
+
+      const moveDrag = (e) => {
+        if (!isTracking || window.innerWidth > 768 || e.touches.length === 0) return;
+
+        const touch = e.touches[0];
+        const dy = touch.clientY - startY;
+        const dx = touch.clientX - startX;
+
+        if (!hasMoved && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) {
+          // Gesto predominantemente horizontal: soltar el sheet sin moverlo
+          isTracking = false;
+          delete panel.dataset.dragging;
+          panel.style.transform = '';
+          return;
         }
-      }, { passive: true });
 
-      handleArea.addEventListener('touchmove', (e) => {
-        if (!isInteracting || window.innerWidth > 768 || e.touches.length === 0) return;
-      }, { passive: true });
+        if (Math.abs(dy) > 4) {
+          hasMoved = true;
+        }
 
-      handleArea.addEventListener('touchend', (e) => {
-        if (!isInteracting || window.innerWidth > 768) return;
-        isInteracting = false;
-        if (e.changedTouches.length === 0) return;
+        const now = performance.now();
+        const dt = Math.max(now - lastTime, 1);
+        const instantV = ((touch.clientY - lastY) / dt) * 1000;
+        velocityY = velocityY * 0.65 + instantV * 0.35;
+        lastY = touch.clientY;
+        lastTime = now;
 
-        const touchEndY = e.changedTouches[0].clientY;
-        const touchEndX = e.changedTouches[0].clientX;
-        const deltaY = touchEndY - touchStartY;
-        const deltaX = touchEndX - touchStartX;
-        const duration = performance.now() - touchStartTime;
+        currentY = applyRubberBand(baseOffset + dy, 0, collapsedOffset);
+        panel.style.transform = `translate3d(0, ${currentY.toFixed(1)}px, 0)`;
+      };
 
-        // Deslizamiento vertical sobre la barra:
-        if (Math.abs(deltaY) >= 20 && Math.abs(deltaY) > Math.abs(deltaX)) {
-          if (deltaY > 0) {
-            // Deslizó hacia abajo -> Colapsar / Ocultar texto hasta el título
-            setExpanded(false);
-          } else {
-            // Deslizó hacia arriba -> Expandir / Mostrar
-            setExpanded(true);
-          }
-        } else if (Math.abs(deltaY) < 12 && Math.abs(deltaX) < 12 && duration < 500) {
-          // Tap sobre la barra -> Alternar mostrar / ocultar
+      const endDrag = (e) => {
+        if (!isTracking || window.innerWidth > 768) return;
+        isTracking = false;
+
+        const duration = performance.now() - startTime;
+        const totalMoveY = Math.abs(currentY - baseOffset);
+
+        delete panel.dataset.dragging;
+        panel.style.transform = '';
+
+        // Tap corto sobre handle o cabecera colapsada
+        if (!hasMoved && totalMoveY < 10 && duration < 350) {
           if (!e.target.closest('a')) {
+            suppressNextClick = true;
+            setTimeout(() => { suppressNextClick = false; }, 350);
             toggleExpanded();
           }
+          return;
         }
-      }, { passive: true });
 
-      // Click / Tap para mouse o emuladores en la barra
+        suppressNextClick = true;
+        setTimeout(() => { suppressNextClick = false; }, 350);
+
+        // Decidir por velocidad (flick) O por distancia (>35% del recorrido)
+        const VELOCITY_THRESHOLD = 450; // px/s
+        if (velocityY > VELOCITY_THRESHOLD) {
+          setExpanded(false);
+        } else if (velocityY < -VELOCITY_THRESHOLD) {
+          setExpanded(true);
+        } else {
+          const progress = collapsedOffset > 0 ? currentY / collapsedOffset : 0;
+          const wasExpanded = isExpanded();
+          if (wasExpanded) {
+            setExpanded(progress < 0.35);
+          } else {
+            setExpanded(progress < 0.65);
+          }
+        }
+      };
+
+      panel.addEventListener('touchstart', beginDrag, { passive: true });
+      panel.addEventListener('touchmove', moveDrag, { passive: true });
+      panel.addEventListener('touchend', endDrag, { passive: true });
+      panel.addEventListener('touchcancel', endDrag, { passive: true });
+
+      // Click / teclado accesible en la barra (mouse, teclado o emulador)
       if (dragHandle) {
         dragHandle.addEventListener('click', (e) => {
           if (window.innerWidth <= 768) {
-            if (document.body.classList.contains('flyer-selected')) return;
+            if (suppressNextClick || document.body.classList.contains('flyer-selected')) return;
             e.stopPropagation();
             toggleExpanded();
           }
         });
+
+        dragHandle.addEventListener('keydown', (e) => {
+          if (window.innerWidth <= 768 && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            if (!document.body.classList.contains('flyer-selected')) {
+              toggleExpanded();
+            }
+          }
+        });
       }
 
-      // Si el panel está colapsado y se toca en cualquier parte de su cabecera, expandir
+      // Si el panel está colapsado y se toca con mouse en su cabecera, expandir
       panel.addEventListener('click', (e) => {
         if (window.innerWidth <= 768) {
-          if (document.body.classList.contains('flyer-selected')) return;
+          if (suppressNextClick || document.body.classList.contains('flyer-selected')) return;
           if (document.body.classList.contains('panel-mobile-collapsed')) {
             e.stopPropagation();
             setExpanded(true);
@@ -984,13 +1293,12 @@
      * Con título, línea divisoria, párrafos descriptivos y el botón de Instagram
      */
     showFlyersIntro() {
-      if (this.panelTextContainer) {
-        this.panelTextContainer.classList.add('is-changing');
-      }
-      setTimeout(() => {
+      clearTimeout(this.descTextTimer);
+
+      const render = () => {
         if (this.panelTitle) {
           this.panelTitle.textContent = TITULO_FLYERS;
-          this.panelTitle.classList.remove('is-hidden');
+          this.panelTitle.classList.remove('is-hidden', 'is-intro-hidden');
         }
         if (this.panelLine) {
           this.panelLine.classList.remove('is-hidden');
@@ -1014,20 +1322,29 @@
         if (this.panelTextContainer) {
           this.panelTextContainer.classList.remove('is-changing');
         }
-      }, 120);
+      };
+
+      if (prefersReducedMotion()) {
+        render();
+        return;
+      }
+
+      if (this.panelTextContainer) {
+        this.panelTextContainer.classList.add('is-changing');
+      }
+      this.descTextTimer = setTimeout(render, 120);
     }
 
     /**
      * Muestra el título y descripción del flyer específico seleccionado en el feed
      */
     showFlyerDetail(flyer) {
-      if (this.panelTextContainer) {
-        this.panelTextContainer.classList.add('is-changing');
-      }
-      setTimeout(() => {
+      clearTimeout(this.descTextTimer);
+
+      const render = () => {
         if (this.panelTitle) {
           this.panelTitle.textContent = flyer.titulo;
-          this.panelTitle.classList.remove('is-hidden');
+          this.panelTitle.classList.remove('is-hidden', 'is-intro-hidden');
         }
         if (this.panelLine) {
           this.panelLine.classList.remove('is-hidden');
@@ -1038,10 +1355,126 @@
         if (this.panelTextContainer) {
           this.panelTextContainer.classList.remove('is-changing');
         }
-      }, 120);
+      };
+
+      if (prefersReducedMotion()) {
+        render();
+        return;
+      }
+
+      if (this.panelTextContainer) {
+        this.panelTextContainer.classList.add('is-changing');
+      }
+      this.descTextTimer = setTimeout(render, 120);
+    }
+
+    /**
+     * Muestra el estado introductorio de Multimediales en el panel derecho
+     * con el título «Proyectos» visible tanto en Desktop como en Mobile.
+     */
+    showMultimedialesIntro() {
+      clearTimeout(this.descTextTimer);
+
+      const render = () => {
+        if (this.panelTitle) {
+          this.panelTitle.textContent = 'Proyectos';
+          this.panelTitle.classList.remove('is-hidden', 'is-intro-hidden');
+        }
+        if (this.panelLine) {
+          this.panelLine.classList.remove('is-hidden');
+        }
+        if (this.panelDesc) {
+          this.panelDesc.innerHTML = `
+            <p>${TEXTO_INTRO_MULTIMEDIALES}</p>
+            <p>${TEXTO_BEHANCE_MULTIMEDIALES}</p>
+            <a href="${URL_BEHANCE}" target="_blank" rel="noopener noreferrer" class="panel-btn-behance" aria-label="Ver perfil de Behance de Agustin Tabbita">
+              ${SVG_ICON_EXTERNAL}
+              <span>ver perfil en behance</span>
+            </a>
+          `;
+        }
+        if (this.panelTextContainer) {
+          this.panelTextContainer.classList.remove('is-changing');
+        }
+      };
+
+      if (prefersReducedMotion()) {
+        render();
+        return;
+      }
+
+      if (this.panelTextContainer) {
+        this.panelTextContainer.classList.add('is-changing');
+      }
+      this.descTextTimer = setTimeout(render, 120);
+    }
+
+    /**
+     * Muestra la ficha completa del proyecto de Behance cuya carpeta está abierta
+     */
+    showMultimedialesDetail(project) {
+      clearTimeout(this.descTextTimer);
+
+      const escapeHtml = (str = '') => String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+      const render = () => {
+        if (this.panelTitle) {
+          this.panelTitle.textContent = project.title;
+          this.panelTitle.classList.remove('is-hidden', 'is-intro-hidden');
+        }
+        if (this.panelLine) {
+          this.panelLine.classList.remove('is-hidden');
+        }
+        if (this.panelDesc) {
+          const chips = [
+            ...(project.categories || []),
+            ...(project.tools || []),
+            project.publishedLabel
+          ].filter(Boolean);
+
+          const chipsHtml = chips.length > 0
+            ? `<div class="mm-panel-meta">${chips.map((c) => `<span class="mm-meta-chip">${escapeHtml(c)}</span>`).join('')}</div>`
+            : '';
+
+          const paragraphs = String(project.description || '')
+            .split(/\n{2,}/)
+            .map((p) => p.trim())
+            .filter(Boolean)
+            .map((p) => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`)
+            .join('');
+
+          this.panelDesc.innerHTML = `
+            ${chipsHtml}
+            ${paragraphs}
+            <a href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer" class="panel-btn-behance" aria-label="Abrir ${escapeHtml(project.title)} en Behance">
+              ${SVG_ICON_EXTERNAL}
+              <span>ver en behance</span>
+            </a>
+          `;
+        }
+        if (this.panelTextContainer) {
+          this.panelTextContainer.classList.remove('is-changing');
+        }
+      };
+
+      if (prefersReducedMotion()) {
+        render();
+        return;
+      }
+
+      if (this.panelTextContainer) {
+        this.panelTextContainer.classList.add('is-changing');
+      }
+      this.descTextTimer = setTimeout(render, 120);
     }
 
     updateDescContent(categoryName) {
+      clearTimeout(this.descTextTimer);
+
       if (this.panel) {
         this.panel.setAttribute('data-panel-category', categoryName);
       }
@@ -1051,9 +1484,25 @@
         return;
       }
 
-      // Otras categorías: mostrar título y línea normalmente
+      if (categoryName === 'multimediales') {
+        if (this.multimedialesManager?.hasOpenProject()) {
+          const proj = this.multimedialesManager.getOpenProject();
+          if (proj) {
+            this.showMultimedialesDetail(proj);
+            return;
+          }
+        }
+        this.showMultimedialesIntro();
+        return;
+      }
+
+      // Otras categorías:
+      // - "Sobre mi" muestra "Agustin Tabbita" (aporta información nueva, no repite la categoría)
+      // - "Contacto" oculta en Desktop el título redundante del panel crema (conservándolo en Mobile)
+      const hideRedundantDesktopTitle = (categoryName !== 'sobre-mi');
       if (this.panelTitle) {
         this.panelTitle.classList.remove('is-hidden');
+        this.panelTitle.classList.toggle('is-intro-hidden', hideRedundantDesktopTitle);
       }
       if (this.panelLine) {
         this.panelLine.classList.remove('is-hidden');
@@ -1071,6 +1520,9 @@
           this.panelDesc.textContent = content;
         }
       }
+      if (this.panelTextContainer) {
+        this.panelTextContainer.classList.remove('is-changing');
+      }
     }
 
     /**
@@ -1083,19 +1535,21 @@
       if (!this.panel) return;
 
       clearTimeout(this.panelTimer);
+      clearTimeout(this.descTextTimer);
 
-      const delayMs = immediate ? 0 : getPanelDelayMs();
+      const useImmediate = immediate || prefersReducedMotion();
       const wasOpen = document.body.classList.contains('panel-open');
 
-      if (wasOpen && !immediate) {
-        // 1. Instante 0s: reset rápido si ya estaba abierto
+      if (wasOpen && !useImmediate) {
+        // 1. Instante 0s: reset rápido si ya estaba abierto (280ms en desktop, 220ms en mobile)
         this.panel.classList.add('is-resetting');
         document.body.classList.remove('panel-open');
         if (this.panelTextContainer) {
           this.panelTextContainer.classList.add('is-changing');
         }
 
-        // 2. Con Delay: entrada suave con el nuevo contenido
+        // 2. Re-entrada ágil con el nuevo contenido (sin doble delay CSS+JS)
+        const resetWaitMs = window.innerWidth <= 768 ? 220 : 280;
         this.panelTimer = setTimeout(() => {
           this.updateDescContent(categoryName);
           this.panel.classList.remove('is-resetting');
@@ -1103,15 +1557,16 @@
           if (this.panelTextContainer) {
             this.panelTextContainer.classList.remove('is-changing');
           }
-        }, delayMs);
+        }, resetWaitMs);
       } else {
-        // Panel estaba cerrado: preparar contenido y entrar con delay
+        // Panel estaba cerrado: preparar contenido y abrir
         this.updateDescContent(categoryName);
         this.panel.classList.remove('is-resetting');
 
-        if (immediate) {
+        if (useImmediate) {
           document.body.classList.add('panel-open');
         } else {
+          const delayMs = Math.min(getPanelDelayMs(), 260);
           this.panelTimer = setTimeout(() => {
             document.body.classList.add('panel-open');
           }, delayMs);
@@ -1121,12 +1576,21 @@
 
     closeDescPanel() {
       clearTimeout(this.panelTimer);
+      clearTimeout(this.descTextTimer);
       if (this.panel) {
         this.panel.classList.remove('is-resetting');
+        this.panel.style.transform = '';
+        delete this.panel.dataset.dragging;
       }
-      document.body.classList.remove('panel-open');
+      if (this.panelTextContainer) {
+        this.panelTextContainer.classList.remove('is-changing');
+      }
+      document.body.classList.remove('panel-open', 'panel-mobile-collapsed');
       if (this.flyersManager) {
         this.flyersManager.onLeaveCategory();
+      }
+      if (this.multimedialesManager) {
+        this.multimedialesManager.onLeaveCategory();
       }
     }
 
@@ -1140,6 +1604,8 @@
       if (isSame && document.body.classList.contains('panel-open')) {
         if (categoryName === 'flyers' && this.flyersManager?.selectedCard) {
           this.flyersManager.deselectAll(true);
+        } else if (categoryName === 'multimediales' && this.multimedialesManager?.hasOpenProject()) {
+          this.multimedialesManager.closeProject({ restoreFocus: false });
         }
         return;
       }
@@ -1161,7 +1627,7 @@
       // 3. Notificar y alternar visibilidad de los paneles del stage central
       this.updateDisplayPanel(categoryName);
 
-      // 4. Iniciar o pausar galería de flyers, aleatorización y cinta de empaque
+      // 4. Iniciar o pausar galería de flyers y carpetas multimediales
       if (categoryName === 'flyers') {
         if (this.flyersManager) {
           this.flyersManager.onEnterCategory();
@@ -1170,6 +1636,12 @@
         if (this.flyersManager) {
           this.flyersManager.onLeaveCategory();
         }
+      }
+
+      if (categoryName === 'multimediales' && this.multimedialesManager) {
+        this.multimedialesManager.onEnterCategory();
+      } else if (this.multimedialesManager) {
+        this.multimedialesManager.onLeaveCategory();
       }
 
       // 5. Coreografía del Panel Lateral Derecho de Descripción (solo en Frame 2)
@@ -1188,20 +1660,22 @@
 
       const leftOffset = labelRect.left - navRect.left;
       const topOffset = labelRect.bottom - navRect.top + 3;
-      const lineWidth = Math.max(22, Math.round(labelRect.width));
+      const baseWidth = this.activeLine.offsetWidth || 32;
+      const scaleX = Math.max(0.7, labelRect.width / baseWidth);
 
-      if (!smooth) {
+      if (!smooth || prefersReducedMotion()) {
         this.activeLine.style.transition = 'none';
       } else {
-        this.activeLine.style.transition = 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), width 0.45s ease';
+        this.activeLine.style.transition = 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
       }
 
-      this.activeLine.style.width = `${lineWidth}px`;
-      this.activeLine.style.transform = `translate3d(${Math.round(leftOffset)}px, ${Math.round(topOffset)}px, 0)`;
+      // Solo transform (translate3d + scaleX): composite-only sin animar width
+      this.activeLine.style.width = '';
+      this.activeLine.style.transform = `translate3d(${Math.round(leftOffset)}px, ${Math.round(topOffset)}px, 0) scaleX(${scaleX.toFixed(3)})`;
 
       if (!smooth) {
         requestAnimationFrame(() => {
-          this.activeLine.style.transition = 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), width 0.45s ease';
+          this.activeLine.style.transition = 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
         });
       }
     }
@@ -1306,6 +1780,15 @@
       this.batchHeight = 0;
       this.entranceDelayTimer = null;
       this.selectionTimestamp = 0;
+      this.lightbox = null;
+      this.lightboxFrame = null;
+      this.lightboxImg = null;
+      this.lightboxSeriesUi = null;
+      this.lightboxCounter = null;
+      this.lightboxFlipTimer = null;
+      this.lightboxFlyer = null;
+      this.lightboxFileIdx = 0;
+      this.lightboxManualSeries = false;
 
       this.col1Batch1 = null;
       this.col2Batch1 = null;
@@ -1318,8 +1801,124 @@
     }
 
     init() {
+      this._ensureLightbox();
       this.shuffleAndRender();
       this.bindEvents();
+    }
+
+    _ensureLightbox() {
+      if (this.lightbox) return;
+      const root = document.getElementById('portfolioApp') || document.body;
+
+      const overlay = document.createElement('div');
+      overlay.id = 'flyerLightbox';
+      overlay.className = 'flyer-lightbox';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'false');
+      overlay.setAttribute('aria-hidden', 'true');
+
+      const frame = document.createElement('div');
+      frame.className = 'flyer-lightbox-frame';
+
+      const media = document.createElement('div');
+      media.className = 'flyer-lightbox-media';
+
+      const img = document.createElement('img');
+      img.className = 'flyer-lightbox-img';
+      img.alt = '';
+      img.draggable = false;
+      img.decoding = 'async';
+      media.appendChild(img);
+
+      const counter = document.createElement('div');
+      counter.className = 'flyer-lightbox-counter';
+      counter.hidden = true;
+
+      const seriesUi = document.createElement('div');
+      seriesUi.className = 'flyer-lightbox-series-ui';
+      seriesUi.hidden = true;
+
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'flyer-lightbox-nav flyer-lightbox-prev';
+      prevBtn.setAttribute('aria-label', 'Variación anterior');
+      prevBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>';
+
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'flyer-lightbox-nav flyer-lightbox-next';
+      nextBtn.setAttribute('aria-label', 'Variación siguiente');
+      nextBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.stepLightboxSeries(-1);
+      });
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.stepLightboxSeries(1);
+      });
+
+      seriesUi.appendChild(prevBtn);
+      seriesUi.appendChild(nextBtn);
+
+      frame.appendChild(media);
+      frame.appendChild(counter);
+      frame.appendChild(seriesUi);
+      overlay.appendChild(frame);
+      root.appendChild(overlay);
+
+      // Clic en el flyer abierto (fuera de flechas) cierra y reanuda la cinta
+      frame.addEventListener('click', (e) => {
+        if (e.target.closest('.flyer-lightbox-nav')) return;
+        e.stopPropagation();
+        this.deselectAll();
+      });
+
+      // Clic en el espacio vacío del overlay también cierra
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) {
+          e.stopPropagation();
+          this.deselectAll();
+        }
+      });
+
+      this.lightbox = overlay;
+      this.lightboxFrame = frame;
+      this.lightboxImg = img;
+      this.lightboxSeriesUi = seriesUi;
+      this.lightboxCounter = counter;
+    }
+
+    _updateLightboxImage(flyer, fileIdx) {
+      if (!this.lightboxImg || !flyer) return;
+      const total = flyer.archivos.length;
+      const safeIdx = ((fileIdx % total) + total) % total;
+      this.lightboxFileIdx = safeIdx;
+
+      const basePath = CARPETA_FLYERS.endsWith('/') ? CARPETA_FLYERS : `${CARPETA_FLYERS}/`;
+      const src = `${basePath}${encodeURI(flyer.archivos[safeIdx])}`;
+      if (this.lightboxImg.src !== src) {
+        this.lightboxImg.src = src;
+      }
+      this.lightboxImg.alt = total > 1
+        ? `${flyer.titulo} (${safeIdx + 1} de ${total})`
+        : flyer.titulo;
+
+      if (this.lightboxCounter && this.lightboxSeriesUi) {
+        const isSeries = total > 1;
+        this.lightboxCounter.hidden = !isSeries;
+        this.lightboxSeriesUi.hidden = !isSeries;
+        if (isSeries) {
+          this.lightboxCounter.textContent = `${safeIdx + 1}/${total}`;
+        }
+      }
+    }
+
+    stepLightboxSeries(delta) {
+      if (!this.lightboxFlyer || this.lightboxFlyer.archivos.length <= 1) return;
+      this.lightboxManualSeries = true;
+      this._updateLightboxImage(this.lightboxFlyer, this.lightboxFileIdx + delta);
     }
 
     /**
@@ -1451,7 +2050,8 @@
       baseImg.src = `${basePath}${encodeURI(firstFile)}`;
       baseImg.alt = item.titulo;
       baseImg.draggable = false;
-      baseImg.loading = 'eager';
+      baseImg.decoding = 'async';
+      baseImg.loading = (!isClone && index < 6) ? 'eager' : 'lazy';
       mediaWrap.appendChild(baseImg);
 
       const rotatingLayers = [];
@@ -1463,7 +2063,8 @@
           layerImg.src = `${basePath}${encodeURI(file)}`;
           layerImg.alt = `${item.titulo} - variación ${fileIdx + 1}`;
           layerImg.draggable = false;
-          layerImg.loading = 'lazy';
+          layerImg.decoding = 'async';
+          layerImg.loading = (!isClone && index < 6 && fileIdx === 0) ? 'eager' : 'lazy';
           mediaWrap.appendChild(layerImg);
           rotatingLayers.push(layerImg);
         });
@@ -1543,18 +2144,22 @@
     }
 
     bindEvents() {
-      // 1. Clic fuera de cualquier tarjeta deselecciona inmediatamente y reanuda la cinta
+      // 1. Clic fuera de cualquier tarjeta / lightbox / panel cierra y reanuda la cinta
       document.addEventListener('click', (e) => {
-        if (this.selectedCard && !e.target.closest('.flyer-card') && !e.target.closest('#categoryDescPanel')) {
+        if (this.selectedCard &&
+            !e.target.closest('.flyer-card') &&
+            !e.target.closest('#flyerLightbox') &&
+            !e.target.closest('#categoryDescPanel')) {
           this.deselectAll();
         }
       });
 
       // 2. Al scrollear (rueda del mouse o gesto táctil) con un flyer marcado:
       // se desmarca automáticamente y la cinta vuelve a rodar
-      const handleScrollWhileSelected = () => {
+      const handleScrollWhileSelected = (e) => {
         if (this.categoriesController?.activeCategory === 'flyers' && this.selectedCard) {
-          if (performance.now() - this.selectionTimestamp < 180) return;
+          if (e.target && e.target.closest && e.target.closest('#categoryDescPanel')) return;
+          if (performance.now() - this.selectionTimestamp < 220) return;
           this.deselectAll(true);
         }
       };
@@ -1562,10 +2167,17 @@
       window.addEventListener('wheel', handleScrollWhileSelected, { passive: true });
       window.addEventListener('touchmove', handleScrollWhileSelected, { passive: true });
 
-      // 3. Tecla Escape para deseleccionar de forma accesible
+      // 3. Teclado accesible en lightbox: Escape cierra, flechas izquierda/derecha recorren series
       window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && this.selectedCard) {
+        if (!this.selectedCard) return;
+        if (e.key === 'Escape') {
           this.deselectAll();
+        } else if (e.key === 'ArrowRight' && this.lightboxFlyer?.archivos.length > 1) {
+          e.preventDefault();
+          this.stepLightboxSeries(1);
+        } else if (e.key === 'ArrowLeft' && this.lightboxFlyer?.archivos.length > 1) {
+          e.preventDefault();
+          this.stepLightboxSeries(-1);
         }
       });
 
@@ -1592,14 +2204,27 @@
           }
         }, { passive: true });
       }
+
+      // 6. Reaccionar a cambios en prefers-reduced-motion
+      reducedMotionQuery.addEventListener('change', () => {
+        if (prefersReducedMotion()) {
+          this.stopAutoScroll();
+          this.stopRotations();
+        } else if (this.categoriesController?.activeCategory === 'flyers' &&
+                   document.body.getAttribute('data-frame') === '2') {
+          this.startRotations();
+          if (!this.selectedCard) this.startAutoScroll();
+        }
+      });
     }
 
     /**
      * Bucle continuo de la Cinta de Empaque con requestAnimationFrame
-     * No se detiene al scrollear manualmente; solo se pausa al clickear un flyer.
+     * No se detiene al scrollear manualmente; solo se pausa al clickear un flyer o con reduced-motion.
      */
     startAutoScroll() {
       this.stopAutoScroll();
+      if (prefersReducedMotion()) return;
       this.isAutoScrolling = true;
       this.lastFrameTime = performance.now();
       this.accumulatedScroll = 0;
@@ -1655,104 +2280,117 @@
     }
 
     selectFlyer(index, cardEl) {
-      if (this.selectedCard && this.selectedCard !== cardEl) {
-        const prevCard = this.selectedCard;
-        setTimeout(() => {
-          prevCard.style.removeProperty('--flyer-selected-offset-x');
-          prevCard.style.removeProperty('--flyer-selected-offset-y');
-          prevCard.style.removeProperty('--mobile-flyer-scale');
-          prevCard.style.removeProperty('--mobile-flyer-scale-inv');
-        }, 450);
-      }
+      this._ensureLightbox();
+      clearTimeout(this.lightboxFlipTimer);
+
+      const flyer = this.shuffledList[index];
+      if (!flyer) return;
+
+      // Medir rect de origen ANTES de ocultar la tarjeta
+      const sourceRect = cardEl.getBoundingClientRect();
 
       this.selectedFlyerIndex = index;
       this.selectedCard = cardEl;
       this.selectionTimestamp = performance.now();
+      this.lightboxFlyer = flyer;
+      this.lightboxManualSeries = false;
 
       // 1. Detener inmediatamente la cinta de empaque
       this.stopAutoScroll();
 
-      // 2. Activar clase en la grilla y jerarquía de z-index entre columnas
-      const isCol1 = Boolean(cardEl.closest('.flyers-col-1'));
-      const isCol2 = Boolean(cardEl.closest('.flyers-col-2'));
-      const isCol3 = Boolean(cardEl.closest('.flyers-col-3'));
-
+      // 2. Atenuar el resto de la galería y ocultar tarjeta origen
       if (this.grid) {
         this.grid.classList.add('has-selected');
-        this.grid.classList.toggle('has-selected-col1', isCol1);
-        this.grid.classList.toggle('has-selected-col2', isCol2);
-        this.grid.classList.toggle('has-selected-col3', isCol3);
       }
-      if (this.col1 && this.col2 && this.col3) {
-        this.col1.style.zIndex = isCol1 ? '60' : '1';
-        this.col2.style.zIndex = isCol2 ? '60' : '1';
-        this.col3.style.zIndex = isCol3 ? '60' : '1';
-      }
-
       document.body.classList.add('flyer-selected');
-
-      const flyer = this.shuffledList[index];
-
-      // Centrado vertical exacto tanto en mobile como en desktop
-      const cardRect = cardEl.getBoundingClientRect();
-      const cardCenterY = cardRect.top + cardRect.height / 2;
-
       if (window.innerWidth <= 768) {
-        // En mobile: mantener el panel colapsado abajo para dar protagonismo total al flyer
         document.body.classList.add('panel-mobile-collapsed');
-
-        const cardCenterX = cardRect.left + cardRect.width / 2;
-        const screenCenterX = window.innerWidth / 2;
-        const screenCenterY = window.innerHeight / 2;
-
-        const offsetX = Math.round(screenCenterX - cardCenterX);
-        const offsetY = Math.round(screenCenterY - cardCenterY);
-
-        cardEl.style.setProperty('--flyer-selected-offset-x', `${offsetX}px`);
-        cardEl.style.setProperty('--flyer-selected-offset-y', `${offsetY}px`);
-
-        // Escala ampliada y legible para mobile (aprovecha ~88% del ancho o ~60% del alto)
-        const maxScaleByWidth = (window.innerWidth * 0.88) / (cardRect.width || 155);
-        const maxScaleByHeight = (window.innerHeight * 0.60) / (cardRect.height || 195);
-        const dynamicScale = Math.min(maxScaleByWidth, maxScaleByHeight);
-        const mobileScale = flyer?.scale
-          ? Math.min(flyer.scale, 2.15)
-          : Math.max(1.85, Math.min(dynamicScale, 2.05));
-
-        cardEl.style.setProperty('--mobile-flyer-scale', mobileScale.toFixed(2));
-        cardEl.style.setProperty('--mobile-flyer-scale-inv', (1 / mobileScale).toFixed(3));
-      } else {
-        // En desktop: centrado vertical exacto en la mitad de la pantalla (50vh)
-        // Evita que los primeros flyers se recorten arriba por topar en scrollTop = 0
-        const screenCenterY = window.innerHeight / 2;
-        const offsetY = Math.round(screenCenterY - cardCenterY);
-        cardEl.style.setProperty('--flyer-selected-offset-y', `${offsetY}px`);
       }
 
-      // 3. Actualizar estado visual y escala en las tarjetas
       this.cards.forEach((c) => {
-        const isCurrent = (c.card === cardEl);
-        c.card.classList.toggle('is-selected', isCurrent);
+        c.card.classList.toggle('is-selected', c.card === cardEl);
       });
 
-      // 4. Mostrar título y descripción en el panel derecho / bottom sheet
+      // 3. Abrir Lightbox en resolución 1:1 nativa (cero blur por CSS scale)
+      const matchedObj = this.cards.find(c => c.card === cardEl);
+      const startFileIdx = matchedObj ? (matchedObj.currentFileIdx || 0) : 0;
+
+      this.lightboxFrame.style.backgroundColor = flyer.bg || '#171717';
+      this._updateLightboxImage(flyer, startFileIdx);
+      this.lightbox.setAttribute('aria-label', flyer.titulo);
+      this.lightbox.setAttribute('aria-hidden', 'false');
+      this.lightbox.classList.add('is-open');
+
+      // 4. Animación FLIP desde el rect exacto de la tarjeta hasta scale(1) nítido
+      const runFlip = () => {
+        if (this.selectedCard !== cardEl || !this.lightboxFrame) return;
+        if (prefersReducedMotion()) {
+          this.lightboxFrame.style.transition = '';
+          this.lightboxFrame.style.transform = '';
+          return;
+        }
+
+        this.lightboxFrame.style.transition = 'none';
+        this.lightboxFrame.style.transform = '';
+        const targetRect = this.lightboxFrame.getBoundingClientRect();
+        if (!targetRect.width || !targetRect.height) return;
+
+        const dx = (sourceRect.left + sourceRect.width / 2) - (targetRect.left + targetRect.width / 2);
+        const dy = (sourceRect.top + sourceRect.height / 2) - (targetRect.top + targetRect.height / 2);
+        const scale = Math.min(sourceRect.width / targetRect.width, sourceRect.height / targetRect.height);
+
+        this.lightboxFrame.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`;
+        void this.lightboxFrame.offsetWidth;
+
+        this.lightboxFrame.style.transition = 'transform 0.42s cubic-bezier(0.16, 1, 0.3, 1)';
+        this.lightboxFrame.style.transform = 'translate3d(0, 0, 0) scale(1)';
+
+        const clearTransform = () => {
+          clearTimeout(this.lightboxFlipTimer);
+          if (this.lightboxFrame) {
+            // Al quedar sin transform, el navegador pinta 1:1 nativo sin reescalado GPU
+            this.lightboxFrame.style.transition = '';
+            this.lightboxFrame.style.transform = '';
+          }
+        };
+        this.lightboxFrame.addEventListener('transitionend', clearTransform, { once: true });
+        this.lightboxFlipTimer = setTimeout(clearTransform, 460);
+      };
+
+      if (this.lightboxImg.complete && this.lightboxImg.naturalWidth > 0) {
+        runFlip();
+      } else {
+        this.lightboxImg.addEventListener('load', runFlip, { once: true });
+      }
+
+      // 5. Mostrar título y descripción en el panel derecho / bottom sheet
       if (this.categoriesController && flyer) {
         this.categoriesController.showFlyerDetail(flyer);
       }
     }
 
-    centerCard(cardEl) {
-      // Reemplazado por transform directo con --flyer-selected-offset-y
+    centerCard() {
       return;
     }
 
     deselectAll(resumeAutoScroll = true) {
       if (this.selectedFlyerIndex === null && !this.selectedCard) return;
 
-      const previouslySelectedCard = this.selectedCard;
+      clearTimeout(this.lightboxFlipTimer);
 
       this.selectedFlyerIndex = null;
       this.selectedCard = null;
+      this.lightboxFlyer = null;
+      this.lightboxManualSeries = false;
+
+      if (this.lightbox) {
+        this.lightbox.classList.remove('is-open');
+        this.lightbox.setAttribute('aria-hidden', 'true');
+      }
+      if (this.lightboxFrame) {
+        this.lightboxFrame.style.transition = '';
+        this.lightboxFrame.style.transform = '';
+      }
 
       // Quitar clase de flyer seleccionado y de expansión manual en body
       document.body.classList.remove('flyer-selected', 'panel-mobile-expanded');
@@ -1762,27 +2400,12 @@
         document.body.classList.add('panel-mobile-collapsed');
       }
 
-      // Quitar clases de enfoque en la grilla y restablecer z-index de columnas
+      // Quitar clases de enfoque en la grilla
       if (this.grid) {
         this.grid.classList.remove('has-selected', 'has-selected-col1', 'has-selected-col2', 'has-selected-col3');
       }
-      if (this.col1 && this.col2 && this.col3) {
-        this.col1.style.zIndex = '';
-        this.col2.style.zIndex = '';
-        this.col3.style.zIndex = '';
-      }
 
       this.cards.forEach(c => c.card.classList.remove('is-selected'));
-
-      // Limpiar propiedades personalizadas tras completar la animación de retorno
-      if (previouslySelectedCard) {
-        setTimeout(() => {
-          previouslySelectedCard.style.removeProperty('--flyer-selected-offset-x');
-          previouslySelectedCard.style.removeProperty('--flyer-selected-offset-y');
-          previouslySelectedCard.style.removeProperty('--mobile-flyer-scale');
-          previouslySelectedCard.style.removeProperty('--mobile-flyer-scale-inv');
-        }, 540);
-      }
 
       // Restaurar texto introductorio en el panel derecho solo si seguimos en Flyers
       if (this.categoriesController && this.categoriesController.activeCategory === 'flyers') {
@@ -1801,6 +2424,7 @@
      */
     startRotations() {
       this.stopRotations();
+      if (prefersReducedMotion()) return;
 
       const multiCards = this.cards.filter(c => c.rotatingLayers.length > 1);
       const groups = new Map();
@@ -1822,9 +2446,13 @@
           groupCards.forEach((cardObj) => {
             cardObj.rotatingLayers[currentIdx]?.classList.remove('is-active');
             cardObj.rotatingLayers[nextIdx]?.classList.add('is-active');
+            cardObj.currentFileIdx = nextIdx;
             const badgeCurr = cardObj.card.querySelector('.badge-curr');
             if (badgeCurr) badgeCurr.textContent = (nextIdx + 1).toString();
           });
+          if (this.lightboxFlyer === item && !this.lightboxManualSeries) {
+            this._updateLightboxImage(item, nextIdx);
+          }
           currentIdx = nextIdx;
         }, intervalMs);
 
@@ -1875,28 +2503,28 @@
 
   /* --------------------------------------------------------------------------
    * 6b. POLAROIDS MANAGER (Categoría "Sobre mí")
-   * Tirada de polaroids con despeje físico sobre la mesa (sin efecto zoom)
+   * Tirada de polaroids interruptible con arrastre 1:1, inercia física y WebP liviano
    * -------------------------------------------------------------------------- */
   class PolaroidsManager {
     constructor() {
       this.stage = document.getElementById('polaroidsStage');
-      // Archivos detectados automáticamente del directorio svg/
       this.files = [
-        'svg/Group 21.svg',
-        'svg/Group 22.svg',
-        'svg/Group 23.svg',
-        'svg/Group 24.svg',
-        'svg/Group 25.svg',
-        'svg/Group 26.svg',
-        'svg/Group 27.svg',
-        'svg/Group 28.svg',
-        'svg/Group 29.svg',
-        'svg/Capa 233.svg'
+        { src: 'assets/polaroids/polaroid-01.webp', w: 700, h: 974 },
+        { src: 'assets/polaroids/polaroid-02.webp', w: 700, h: 974 },
+        { src: 'assets/polaroids/polaroid-03.webp', w: 700, h: 974 },
+        { src: 'assets/polaroids/polaroid-04.webp', w: 700, h: 974 },
+        { src: 'assets/polaroids/polaroid-05.webp', w: 700, h: 974 },
+        { src: 'assets/polaroids/polaroid-06.webp', w: 700, h: 974 },
+        { src: 'assets/polaroids/polaroid-07.webp', w: 700, h: 974 },
+        { src: 'assets/polaroids/polaroid-08.webp', w: 700, h: 974 },
+        { src: 'assets/polaroids/polaroid-09.webp', w: 700, h: 510 },
+        { src: 'assets/polaroids/polaroid-10.webp', w: 700, h: 769 }
       ];
       this.items = [];
       this.topZIndex = 10;
-      this.isAnimating = false;
       this.throwTimers = [];
+      this.pendingThrowTimer = null;
+      this.momentumFrames = new WeakMap();
 
       if (!this.stage) return;
       this._build();
@@ -1904,27 +2532,48 @@
       this._bindResize();
     }
 
+    _cancelMomentum(el) {
+      const rafId = this.momentumFrames.get(el);
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        this.momentumFrames.delete(el);
+        el.classList.remove('is-animating');
+      }
+    }
+
+    _clearThrowTimers() {
+      clearTimeout(this.pendingThrowTimer);
+      this.pendingThrowTimer = null;
+      this.throwTimers.forEach(t => clearTimeout(t));
+      this.throwTimers = [];
+    }
+
     /* --- Construir los elementos polaroid en el DOM --- */
     _build() {
       this.stage.innerHTML = '';
       this.items = [];
 
-      this.files.forEach((src, i) => {
+      this.files.forEach((file, i) => {
         const el = document.createElement('div');
         el.className = 'polaroid-item';
         el.setAttribute('aria-label', `Polaroid ${i + 1}`);
         el.style.zIndex = i + 1;
+        el.dataset.ratio = (file.h / file.w).toFixed(4);
 
         const img = document.createElement('img');
-        img.src = src;
+        img.src = file.src;
+        img.width = file.w;
+        img.height = file.h;
         img.alt = '';
+        img.decoding = 'async';
+        img.loading = i < 4 ? 'eager' : 'lazy';
         img.draggable = false;
         el.appendChild(img);
 
         // Estado inicial arriba fuera de pantalla (sin escala ni zoom)
         el.style.left = '0px';
         el.style.top = '0px';
-        el.style.transform = `translate(0px, 0px) rotate(0deg) translateY(-125vh)`;
+        el.style.transform = `translate3d(0px, -125vh, 0) rotate(0deg)`;
         el.style.opacity = '0';
 
         this.stage.appendChild(el);
@@ -1950,25 +2599,14 @@
       }
 
       const sample = this.items[0];
-      const cardW = isMobile
+      const baseCardW = isMobile
         ? Math.min(255, Math.max(205, window.innerWidth * 0.60))
         : ((sample && sample.offsetWidth > 40)
             ? sample.offsetWidth
             : Math.min(350, Math.max(245, stageW * 0.22)));
-      const cardH = cardW * 1.3913; // proporción 989:1376 de los SVGs
 
-      // Margen de seguridad estricto para no tocar los bordes de la pantalla
       const padX = isMobile ? 12 : 18;
       const padY = isMobile ? 14 : 22;
-      const minX = padX;
-      const maxX = Math.max(minX, stageW - cardW - padX);
-      const minY = padY;
-      const maxY = Math.max(minY, stageH - cardH - padY);
-
-      const cx = (minX + maxX) / 2;
-      const cy = (minY + maxY) / 2;
-      const spreadX = (maxX - minX) * (isMobile ? 0.36 : 0.40);
-      const spreadY = (maxY - minY) * (isMobile ? 0.36 : 0.38);
 
       // 10 posiciones armónicas y variadas para que aterricen orgánicamente sobre la mesa
       const baseConfig = [
@@ -1988,6 +2626,20 @@
       const count = this.items.length;
 
       for (let i = 0; i < count; i++) {
+        const ratio = parseFloat(this.items[i].dataset.ratio) || 1.3913;
+        const cardW = baseCardW;
+        const cardH = cardW * ratio;
+
+        const minX = padX;
+        const maxX = Math.max(minX, stageW - cardW - padX);
+        const minY = padY;
+        const maxY = Math.max(minY, stageH - cardH - padY);
+
+        const cx = (minX + maxX) / 2;
+        const cy = (minY + maxY) / 2;
+        const spreadX = (maxX - minX) * (isMobile ? 0.36 : 0.40);
+        const spreadY = (maxY - minY) * (isMobile ? 0.36 : 0.38);
+
         const c = baseConfig[i % baseConfig.length];
         const rawX = cx + c.ox * spreadX;
         const rawY = cy + c.oy * spreadY;
@@ -2016,46 +2668,52 @@
       });
     }
 
-    /* --- Lanzar la tirada desde arriba hacia la posición de la mesa --- */
+    /* --- Lanzar la tirada desde arriba (siempre interruptible, respeta reduced-motion) --- */
     throw() {
-      if (this.isAnimating) return;
-      this.isAnimating = true;
-
-      // Medir y calcular layouts con dimensiones exactas
+      this._clearThrowTimers();
       this._applyLayouts();
 
-      // Resetear arriba (sin animación, sin escala)
-      this.items.forEach(el => {
+      const reduced = prefersReducedMotion();
+
+      this.items.forEach((el) => {
+        this._cancelMomentum(el);
         const posX = parseFloat(el.dataset.posX);
         const posY = parseFloat(el.dataset.posY);
         const rot = parseFloat(el.dataset.rot);
 
         el.style.transition = 'none';
-        el.style.opacity = '0';
-        el.style.transform = `translate(${posX}px, ${posY}px) rotate(${rot}deg) translateY(-125vh)`;
-        el.classList.remove('is-landed', 'is-dragging');
+        el.classList.remove('is-dragging', 'is-animating');
+
+        if (reduced) {
+          el.style.opacity = '1';
+          el.style.transform = `translate3d(${posX}px, ${posY}px, 0) rotate(${rot}deg)`;
+          el.classList.add('is-landed');
+        } else {
+          el.style.opacity = '0';
+          el.style.transform = `translate3d(${posX}px, ${posY}px, 0) rotate(${rot}deg) translateY(-125vh)`;
+          el.classList.remove('is-landed');
+        }
       });
 
-      // Limpiar timers anteriores
-      this.throwTimers.forEach(t => clearTimeout(t));
-      this.throwTimers = [];
+      if (reduced) return;
 
       // Stagger de caída: caen en la mesa
       this.items.forEach((el, i) => {
         const t = setTimeout(() => {
+          if (el.classList.contains('is-dragging')) return;
           const posX = parseFloat(el.dataset.posX);
           const posY = parseFloat(el.dataset.posY);
           const rot = parseFloat(el.dataset.rot);
 
-          // Transición de aterrizaje físico (sin zoom/escala)
+          el.classList.add('is-animating', 'is-landed');
           el.style.transition = 'transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease';
           el.style.opacity = '1';
-          el.style.transform = `translate(${posX}px, ${posY}px) rotate(${rot}deg)`;
-          el.classList.add('is-landed');
+          el.style.transform = `translate3d(${posX}px, ${posY}px, 0) rotate(${rot}deg)`;
 
-          if (i === this.items.length - 1) {
-            setTimeout(() => { this.isAnimating = false; }, 900);
-          }
+          const clearPromote = setTimeout(() => {
+            el.classList.remove('is-animating');
+          }, 880);
+          this.throwTimers.push(clearPromote);
         }, i * 95);
         this.throwTimers.push(t);
       });
@@ -2063,26 +2721,25 @@
 
     /* --- Resetear al estado inicial (fuera de pantalla arriba) --- */
     reset() {
-      this.throwTimers.forEach(t => clearTimeout(t));
-      this.throwTimers = [];
-      this.isAnimating = false;
+      this._clearThrowTimers();
 
       this.items.forEach(el => {
+        this._cancelMomentum(el);
         const posX = parseFloat(el.dataset.posX || 0);
         const posY = parseFloat(el.dataset.posY || 0);
         const rot = parseFloat(el.dataset.rot || 0);
 
         el.style.transition = 'none';
         el.style.opacity = '0';
-        el.style.transform = `translate(${posX}px, ${posY}px) rotate(${rot}deg) translateY(-125vh)`;
-        el.classList.remove('is-landed', 'is-dragging');
+        el.style.transform = `translate3d(${posX}px, ${posY}px, 0) rotate(${rot}deg) translateY(-125vh)`;
+        el.classList.remove('is-landed', 'is-dragging', 'is-animating');
       });
     }
 
-    /* --- Hover por foto: resalta frente y despeja suavemente vecinas que se superpongan (sin zoom y sin volver a reunirse) --- */
-    _bindCardHover(el, idx) {
+    /* --- Hover por foto (solo en puntero fino): resalta frente y despeja suavemente vecinas --- */
+    _bindCardHover(el, _idx) {
       el.addEventListener('mouseenter', () => {
-        if (el.classList.contains('is-dragging')) return;
+        if (!hasFineHover() || el.classList.contains('is-dragging')) return;
 
         // Prioridad visual: traer la foto al frente
         this.topZIndex++;
@@ -2092,14 +2749,9 @@
         const curY = parseFloat(el.dataset.posY);
 
         const cardW = el.offsetWidth || 260;
-        const cardH = el.offsetHeight || (cardW * 1.3913);
+        const cardH = el.offsetHeight || (cardW * (parseFloat(el.dataset.ratio) || 1.3913));
         const hcx = curX + cardW / 2;
         const hcy = curY + cardH / 2;
-
-        const minX = parseFloat(el.dataset.minX);
-        const maxX = parseFloat(el.dataset.maxX);
-        const minY = parseFloat(el.dataset.minY);
-        const maxY = parseFloat(el.dataset.maxY);
 
         // Despejar suavemente las fotos contiguas que se estén tapando
         this.items.forEach((other, oIdx) => {
@@ -2108,6 +2760,10 @@
           const ox = parseFloat(other.dataset.posX);
           const oy = parseFloat(other.dataset.posY);
           const oRot = parseFloat(other.dataset.rot);
+          const oMinX = parseFloat(other.dataset.minX);
+          const oMaxX = parseFloat(other.dataset.maxX);
+          const oMinY = parseFloat(other.dataset.minY);
+          const oMaxY = parseFloat(other.dataset.maxY);
 
           const ocx = ox + cardW / 2;
           const ocy = oy + cardH / 2;
@@ -2130,11 +2786,13 @@
             const nx = (dx / dist) * push;
             const ny = (dy / dist) * push;
 
-            const newX = Math.max(minX, Math.min(maxX, Math.round(ox + nx)));
-            const newY = Math.max(minY, Math.min(maxY, Math.round(oy + ny)));
+            const newX = Math.max(oMinX, Math.min(oMaxX, Math.round(ox + nx)));
+            const newY = Math.max(oMinY, Math.min(oMaxY, Math.round(oy + ny)));
 
-            other.style.transition = 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
-            other.style.transform = `translate(${newX}px, ${newY}px) rotate(${oRot}deg)`;
+            other.style.transition = prefersReducedMotion()
+              ? 'none'
+              : 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
+            other.style.transform = `translate3d(${newX}px, ${newY}px, 0) rotate(${oRot}deg)`;
 
             // PERSISTENCIA: Se quedan despejadas donde se movieron, ¡NO SE VUELVEN A REUNIR!
             other.dataset.posX = newX;
@@ -2142,71 +2800,159 @@
           }
         });
       });
-      // NO hay listener de mouseleave que las vuelva a reunir: quedan abiertas sobre la mesa.
     }
 
-    /* --- Drag & Drop: arrastre físico sin zoom que persiste donde se suelte --- */
+    /* --- Drag & Drop: seguimiento 1:1 con límites cacheados, rubber-band e inercia interruptible --- */
     _bindDrag(el, _idx) {
       let startPX = 0, startPY = 0;
       let startEX = 0, startEY = 0;
+      let lastPX = 0, lastPY = 0, lastTime = 0;
+      let vx = 0, vy = 0;
+      let minX = 8, maxX = 400, minY = 8, maxY = 400;
       let dragging = false;
+
+      const rubberBand = (val, min, max) => {
+        if (val < min) return min + (val - min) * 0.22;
+        if (val > max) return max + (val - max) * 0.22;
+        return val;
+      };
 
       el.addEventListener('pointerdown', (e) => {
         e.preventDefault();
+        this._cancelMomentum(el);
+
         this.topZIndex++;
         el.style.zIndex = this.topZIndex;
 
+        // Cachear dimensiones una sola vez al agarrar (cero getBoundingClientRect en pointermove)
+        const stageRect = this.stage.getBoundingClientRect();
+        const cardW = el.offsetWidth || 260;
+        const cardH = el.offsetHeight || (cardW * (parseFloat(el.dataset.ratio) || 1.3913));
+        minX = 8;
+        maxX = Math.max(minX, stageRect.width - cardW - 8);
+        minY = 8;
+        maxY = Math.max(minY, stageRect.height - cardH - 8);
+
+        // Si se atrapó a mitad de caída o transición, tomar su posición visual actual
+        const matrix = new DOMMatrixReadOnly(getComputedStyle(el).transform);
+        startEX = Number.isFinite(matrix.m41) ? matrix.m41 : parseFloat(el.dataset.posX);
+        startEY = Number.isFinite(matrix.m42) ? matrix.m42 : parseFloat(el.dataset.posY);
+        el.dataset.posX = startEX;
+        el.dataset.posY = startEY;
+
         startPX = e.clientX;
         startPY = e.clientY;
+        lastPX = startPX;
+        lastPY = startPY;
+        lastTime = performance.now();
+        vx = 0;
+        vy = 0;
 
-        startEX = parseFloat(el.dataset.posX);
-        startEY = parseFloat(el.dataset.posY);
         const curRot = parseFloat(el.dataset.rot);
-
         dragging = true;
-        el.classList.add('is-dragging');
+        el.classList.add('is-dragging', 'is-landed');
+        el.style.opacity = '1';
         el.setPointerCapture(e.pointerId);
 
-        // Sin zoom, solo resalta la sombra en mano
-        el.style.transition = 'filter 0.2s ease';
-        el.style.transform = `translate(${startEX}px, ${startEY}px) rotate(${curRot}deg)`;
+        el.style.transition = 'none';
+        el.style.transform = `translate3d(${startEX}px, ${startEY}px, 0) rotate(${curRot}deg)`;
       });
 
       el.addEventListener('pointermove', (e) => {
         if (!dragging) return;
-        const dx = e.clientX - startPX;
-        const dy = e.clientY - startPY;
+        const now = performance.now();
+        const dt = Math.max(now - lastTime, 1);
+        const ivx = ((e.clientX - lastPX) / dt) * 1000;
+        const ivy = ((e.clientY - lastPY) / dt) * 1000;
+        vx = vx * 0.6 + ivx * 0.4;
+        vy = vy * 0.6 + ivy * 0.4;
+        lastPX = e.clientX;
+        lastPY = e.clientY;
+        lastTime = now;
 
-        const stageRect = this.stage.getBoundingClientRect();
-        const cardW = el.offsetWidth || 260;
-        const cardH = el.offsetHeight || (cardW * 1.3913);
-        const minX = 8;
-        const maxX = Math.max(minX, stageRect.width - cardW - 8);
-        const minY = 8;
-        const maxY = Math.max(minY, stageRect.height - cardH - 8);
+        const rawX = startEX + (e.clientX - startPX);
+        const rawY = startEY + (e.clientY - startPY);
+        const newX = rubberBand(rawX, minX, maxX);
+        const newY = rubberBand(rawY, minY, maxY);
 
-        const newX = Math.max(minX, Math.min(maxX, Math.round(startEX + dx)));
-        const newY = Math.max(minY, Math.min(maxY, Math.round(startEY + dy)));
-        const curRot = parseFloat(el.dataset.rot);
+        const baseRot = parseFloat(el.dataset.rot);
+        const dynamicTilt = prefersReducedMotion() ? 0 : Math.max(-6, Math.min(6, vx * 0.004));
 
-        el.style.transition = 'none';
-        el.style.transform = `translate(${newX}px, ${newY}px) rotate(${curRot}deg)`;
-
+        el.style.transform = `translate3d(${newX.toFixed(1)}px, ${newY.toFixed(1)}px, 0) rotate(${(baseRot + dynamicTilt).toFixed(2)}deg)`;
         el.dataset.posX = newX;
         el.dataset.posY = newY;
       });
 
-      const endDrag = (e) => {
+      const endDrag = () => {
         if (!dragging) return;
         dragging = false;
         el.classList.remove('is-dragging');
 
-        const finalX = parseFloat(el.dataset.posX);
-        const finalY = parseFloat(el.dataset.posY);
+        let x = parseFloat(el.dataset.posX);
+        let y = parseFloat(el.dataset.posY);
         const curRot = parseFloat(el.dataset.rot);
 
-        el.style.transition = 'transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease';
-        el.style.transform = `translate(${finalX}px, ${finalY}px) rotate(${curRot}deg)`;
+        // Si se quedó quieto antes de soltar, descartar velocidad residual vieja
+        if (performance.now() - lastTime > 80) {
+          vx = 0;
+          vy = 0;
+        }
+
+        const speed = Math.hypot(vx, vy);
+        const outOfBounds = x < minX || x > maxX || y < minY || y > maxY;
+
+        if (prefersReducedMotion() || (speed < 120 && !outOfBounds)) {
+          const clampedX = Math.max(minX, Math.min(maxX, Math.round(x)));
+          const clampedY = Math.max(minY, Math.min(maxY, Math.round(y)));
+          el.dataset.posX = clampedX;
+          el.dataset.posY = clampedY;
+          el.style.transition = prefersReducedMotion()
+            ? 'none'
+            : 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease';
+          el.style.transform = `translate3d(${clampedX}px, ${clampedY}px, 0) rotate(${curRot}deg)`;
+          return;
+        }
+
+        // Deslizamiento físico por inercia (interruptible si el usuario vuelve a agarrar la foto)
+        let prevTime = performance.now();
+        el.classList.add('is-animating');
+        el.style.transition = 'none';
+
+        const glide = (now) => {
+          const dt = Math.min((now - prevTime) / 1000, 0.05);
+          prevTime = now;
+
+          // Amortiguación exponencial independiente del refresh rate (60Hz / 120Hz)
+          const decay = Math.exp(-7.5 * dt);
+          x += vx * dt;
+          y += vy * dt;
+          vx *= decay;
+          vy *= decay;
+
+          // Rebote suave al tocar bordes del stage
+          if (x < minX) { x = minX; vx = -vx * 0.25; }
+          else if (x > maxX) { x = maxX; vx = -vx * 0.25; }
+          if (y < minY) { y = minY; vy = -vy * 0.25; }
+          else if (y > maxY) { y = maxY; vy = -vy * 0.25; }
+
+          el.dataset.posX = x;
+          el.dataset.posY = y;
+          el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${curRot}deg)`;
+
+          if (Math.hypot(vx, vy) > 14) {
+            this.momentumFrames.set(el, requestAnimationFrame(glide));
+          } else {
+            this.momentumFrames.delete(el);
+            el.classList.remove('is-animating');
+            const finalX = Math.round(x);
+            const finalY = Math.round(y);
+            el.dataset.posX = finalX;
+            el.dataset.posY = finalY;
+            el.style.transform = `translate3d(${finalX}px, ${finalY}px, 0) rotate(${curRot}deg)`;
+          }
+        };
+
+        this.momentumFrames.set(el, requestAnimationFrame(glide));
       };
 
       el.addEventListener('pointerup', endDrag);
@@ -2229,7 +2975,6 @@
               el.dataset.minY = l.minY;
               el.dataset.maxY = l.maxY;
 
-              // Mantener la posición relativa o clampear dentro de los nuevos límites
               const curX = parseFloat(el.dataset.posX || l.x);
               const curY = parseFloat(el.dataset.posY || l.y);
               const newX = Math.max(l.minX, Math.min(l.maxX, curX));
@@ -2238,8 +2983,10 @@
               el.dataset.posY = newY;
 
               if (el.classList.contains('is-landed') && !el.classList.contains('is-dragging')) {
-                el.style.transition = 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
-                el.style.transform = `translate(${newX}px, ${newY}px) rotate(${el.dataset.rot}deg)`;
+                el.style.transition = prefersReducedMotion()
+                  ? 'none'
+                  : 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
+                el.style.transform = `translate3d(${newX}px, ${newY}px, 0) rotate(${el.dataset.rot}deg)`;
               }
             });
           }
@@ -2247,11 +2994,13 @@
       });
     }
 
-    /* --- Escuchar cambios de categoría para tirar/resetear --- */
+    /* --- Escuchar cambios de categoría para tirar/resetear (cancelando timers pendientes) --- */
     _bindCategoryChange() {
       document.addEventListener('categorychange', (e) => {
-        if (e.detail.category === 'sobre-mi') {
-          setTimeout(() => this.throw(), 180);
+        this._clearThrowTimers();
+        if (e.detail.category === 'sobre-mi' && document.body.getAttribute('data-frame') === '2') {
+          const delay = prefersReducedMotion() ? 0 : 180;
+          this.pendingThrowTimer = setTimeout(() => this.throw(), delay);
         } else {
           this.reset();
         }
@@ -2259,15 +3008,824 @@
 
       // Transición de frame (Frame 1 → Frame 2 con sobre-mi activo)
       document.addEventListener('framechange', (e) => {
+        this._clearThrowTimers();
         if (e.detail.frame === 2) {
           const active = document.body.getAttribute('data-category');
           if (active === 'sobre-mi') {
-            setTimeout(() => this.throw(), 350);
+            const delay = prefersReducedMotion() ? 0 : 350;
+            this.pendingThrowTimer = setTimeout(() => this.throw(), delay);
           }
         } else {
           this.reset();
         }
       });
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+   * 6B. GESTOR DE MULTIMEDIALES: FICHERO DE CARPETAS MARFIL + SCROLL BEHANCE
+   * -------------------------------------------------------------------------- */
+  class MultimedialesManager {
+    constructor(categoriesController) {
+      this.categoriesController = categoriesController;
+      this.stage = document.getElementById('multimedialesStage');
+      this.stackEl = null;
+      this.projects = FALLBACK_BEHANCE_PROJECTS.slice(); // Más reciente primero
+      this.renderList = []; // De atrás (más antiguo) hacia adelante (más reciente)
+      this.folderNodes = [];
+      this.openIndex = null;
+      this.lastWidth = 0;
+      this.lastHeight = 0;
+      this.entranceTimers = [];
+      this.pendingThrowTimer = null;
+
+      if (!this.stage) return;
+      this.init();
+    }
+
+    init() {
+      this.stackEl = document.createElement('div');
+      this.stackEl.className = 'mm-folders-stack';
+      this.stage.innerHTML = '';
+      this.stage.appendChild(this.stackEl);
+
+      // Clic fuera de la carpeta abierta (en el fondo oscuro) la cierra plegando la tapa
+      document.addEventListener('click', (e) => {
+        if (!this.hasOpenProject()) return;
+        if (this.categoriesController?.activeCategory !== 'multimediales') return;
+        if (
+          e.target.closest('.mm-folder.is-open') ||
+          e.target.closest('#categoryDescPanel') ||
+          e.target.closest('#categoriesNav') ||
+          e.target.closest('#titleHomeBtn')
+        ) {
+          return;
+        }
+        this.closeProject({ restoreFocus: false });
+      });
+
+      // Transición de frame (Frame 1 → Frame 2 con Multimediales activo, idéntico a PolaroidsManager)
+      document.addEventListener('framechange', (e) => {
+        if (e.detail?.frame === 2) {
+          if (this.categoriesController?.activeCategory === 'multimediales') {
+            this.onEnterCategory({ fromFrameTransition: true });
+          }
+        } else {
+          this.reset();
+        }
+      });
+
+      this._buildFolders();
+      this._observeSize();
+      this._syncBehanceData();
+    }
+
+    hasOpenProject() {
+      return this.openIndex !== null;
+    }
+
+    getOpenProject() {
+      if (this.openIndex === null) return null;
+      return this.renderList[this.openIndex] || null;
+    }
+
+    getActiveScrollContainer() {
+      if (this.openIndex === null) return null;
+      const node = this.folderNodes[this.openIndex];
+      return node ? node.scroller : null;
+    }
+
+    async _syncBehanceData() {
+      let currentProjects = this.projects;
+
+      // 1. Cargar assets/data/behance.json (actualizado automáticamente por GitHub Actions)
+      try {
+        const res = await fetch(BEHANCE_DATA_URL, { cache: 'no-cache' });
+        if (res.ok) {
+          const payload = await res.json();
+          if (Array.isArray(payload?.projects) && payload.projects.length > 0) {
+            currentProjects = payload.projects;
+          }
+        }
+      } catch {
+        // Entorno local file:// o sin red: utiliza FALLBACK_BEHANCE_PROJECTS sin errores
+      }
+
+      // 2. Detección complementaria en segundo plano por si un proyecto fue publicado hace minutos
+      try {
+        const cacheKey = `behance_live_rss_${BEHANCE_USER}`;
+        let rssJson = null;
+        const cached = sessionStorage.getItem(cacheKey);
+        if (cached) {
+          rssJson = JSON.parse(cached);
+        } else if (location.protocol.startsWith('http')) {
+          const rssEndpoint = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(`https://www.behance.net/feeds/user?username=${BEHANCE_USER}`)}`;
+          const liveRes = await fetch(rssEndpoint);
+          if (liveRes.ok) {
+            const parsed = await liveRes.json();
+            if (parsed?.status === 'ok' && Array.isArray(parsed.items)) {
+              rssJson = parsed;
+              sessionStorage.setItem(cacheKey, JSON.stringify(parsed));
+            }
+          }
+        }
+
+        if (rssJson?.items?.length) {
+          const knownIds = new Set(currentProjects.map((p) => String(p.id)));
+          const newLiveItems = [];
+
+          rssJson.items.forEach((item) => {
+            const link = item.link || item.guid || '';
+            const idMatch = link.match(/\/gallery\/(\d+)\//);
+            const id = idMatch ? idMatch[1] : link;
+            if (!id || knownIds.has(String(id))) return;
+
+            const imgMatch = String(item.description || '').match(/<img[^>]+src=['"]([^'"]+)['"]/i);
+            const rawCover = item.thumbnail || (imgMatch ? imgMatch[1] : '');
+            const coverHd = rawCover.replace('/projects/404/', '/projects/808/');
+            const cleanText = String(item.description || '')
+              .replace(/<img[^>]*>/gi, '')
+              .replace(/<br\s*\/?>/gi, '\n')
+              .replace(/<[^>]+>/g, '')
+              .trim();
+
+            newLiveItems.push({
+              id: String(id),
+              title: item.title || 'Proyecto Behance',
+              tabTitle: (item.title || 'Proyecto Behance').replace(/["“”]/g, ''),
+              url: link,
+              publishedLabel: '',
+              description: cleanText,
+              tools: [],
+              categories: ['Behance'],
+              canvasBg: '#1B1B1B',
+              coverUrl: coverHd,
+              previewImages: coverHd ? [coverHd] : [],
+              modules: coverHd
+                ? [{ type: 'image', src: coverHd, hdSrc: coverHd, width: 808, height: 632, alt: item.title || '' }]
+                : []
+            });
+          });
+
+          if (newLiveItems.length > 0) {
+            currentProjects = [...newLiveItems, ...currentProjects];
+          }
+        }
+      } catch {
+        // Silencioso: nunca bloquea la carga
+      }
+
+      const prevSig = JSON.stringify(this.projects.map((p) => `${p.id}:${p.modules?.length || 0}:${p.folderTheme?.front || ''}`));
+      const nextSig = JSON.stringify(currentProjects.map((p) => `${p.id}:${p.modules?.length || 0}:${p.folderTheme?.front || ''}`));
+
+      if (prevSig !== nextSig) {
+        this.projects = currentProjects;
+        if (!this.hasOpenProject()) {
+          this._buildFolders();
+        }
+      }
+    }
+
+    _resolveFolderTheme(proj) {
+      if (proj?.folderTheme?.front && proj?.folderTheme?.back) {
+        return {
+          front: proj.folderTheme.front,
+          back: proj.folderTheme.back,
+          text: proj.folderTheme.text || '#FFFEF6',
+          isDark: proj.folderTheme.isDark !== false
+        };
+      }
+      return {
+        front: '#FAF6E8',
+        back: '#D8D0B8',
+        text: '#212121',
+        isDark: false
+      };
+    }
+
+    _buildFolders() {
+      if (!this.stackEl) return;
+
+      // Invertir para apilar los proyectos anteriores atrás y el más reciente al frente
+      this.renderList = this.projects.slice().reverse();
+      this.folderNodes = [];
+      this.openIndex = null;
+      this.stackEl.innerHTML = '';
+
+      const total = this.renderList.length;
+
+      this.renderList.forEach((proj, idx) => {
+        const isFront = (idx === total - 1);
+        const theme = this._resolveFolderTheme(proj);
+        const strokeCol = theme.isDark ? 'rgba(255,254,246,0.18)' : 'rgba(33,33,33,0.17)';
+        const scoreCol = theme.isDark ? 'rgba(255,254,246,0.12)' : 'rgba(33,33,33,0.08)';
+
+        const article = document.createElement('article');
+        article.className = 'mm-folder' + (isFront ? ' is-front' : '') + (theme.isDark ? ' is-dark-folder' : '');
+        article.style.zIndex = String(10 + idx);
+
+        const inner = document.createElement('div');
+        inner.className = 'mm-folder-inner';
+
+        // Carcasa SVG aislada para el drop-shadow (evita re-filtrar el área de scroll a 120Hz)
+        const shell = document.createElement('div');
+        shell.className = 'mm-folder-shell';
+
+        const svgBack = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svgBack.setAttribute('class', 'mm-folder-svg-back');
+        svgBack.setAttribute('aria-hidden', 'true');
+        const pathBack = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        pathBack.setAttribute('fill', theme.back);
+        pathBack.setAttribute('stroke', strokeCol);
+        pathBack.setAttribute('stroke-width', '1');
+        svgBack.appendChild(pathBack);
+
+        const svgFront = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svgFront.setAttribute('class', 'mm-folder-svg-front');
+        svgFront.setAttribute('aria-hidden', 'true');
+        const pathFront = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        pathFront.setAttribute('fill', theme.front);
+        pathFront.setAttribute('stroke', strokeCol);
+        pathFront.setAttribute('stroke-width', '1');
+        const scoreLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        scoreLine.setAttribute('stroke', scoreCol);
+        scoreLine.setAttribute('stroke-width', '1');
+        svgFront.appendChild(pathFront);
+        svgFront.appendChild(scoreLine);
+
+        // Láminas a tamaño original dentro de la carpeta, apenas asomando del bolsillo (como carpeta física)
+        const printsWrap = document.createElement('div');
+        printsWrap.className = 'mm-folder-prints';
+        printsWrap.setAttribute('aria-hidden', 'true');
+
+        const rawSlides = (Array.isArray(proj.previewImages) && proj.previewImages.length > 0)
+          ? proj.previewImages.slice(0, 2)
+          : (proj.coverUrl ? [proj.coverUrl] : []);
+
+        // Renderizar la lámina secundaria atrás y la portada principal adelante
+        const orderedSheets = rawSlides.length > 1 ? [rawSlides[1], rawSlides[0]] : rawSlides;
+
+        orderedSheets.forEach((src) => {
+          const sheet = document.createElement('div');
+          sheet.className = 'mm-print-sheet';
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = '';
+          img.width = 1400;
+          img.height = 788;
+          img.decoding = 'async';
+          img.draggable = false;
+          sheet.appendChild(img);
+          printsWrap.appendChild(sheet);
+        });
+
+        shell.appendChild(svgBack);
+        shell.appendChild(printsWrap);
+
+        // Tapa frontal 3D (hoja con solapa + nombre impreso en la pestaña):
+        // al abrirse la carpeta, toda la tapa se pliega hacia afuera y desaparecen solapa y nombre juntos
+        const flap = document.createElement('div');
+        flap.className = 'mm-folder-flap';
+
+        const flapTabWrap = document.createElement('div');
+        flapTabWrap.className = 'mm-flap-tab-wrap';
+
+        const tabLabel = document.createElement('span');
+        tabLabel.className = 'mm-tab-label';
+        tabLabel.textContent = proj.tabTitle || proj.title;
+        flapTabWrap.appendChild(tabLabel);
+
+        flap.appendChild(svgFront);
+        flap.appendChild(flapTabWrap);
+
+        // Cabecera al abrir: únicamente la cruz limpia de cierre a la derecha (sin título ni contorno)
+        const header = document.createElement('div');
+        header.className = 'mm-folder-header';
+
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'mm-close-btn';
+        closeBtn.setAttribute('aria-label', `Cerrar carpeta ${proj.title}`);
+        closeBtn.innerHTML = SVG_ICON_CLOSE;
+        closeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const viaKeyboard = e.detail === 0;
+          this.closeProject({ restoreFocus: viaKeyboard });
+        });
+
+        header.appendChild(closeBtn);
+
+        // Visor con el scroll completo de todos los módulos del proyecto de Behance
+        const viewer = document.createElement('div');
+        viewer.className = 'mm-folder-viewer';
+
+        const scroller = document.createElement('div');
+        scroller.className = 'mm-project-scroll';
+        scroller.style.backgroundColor = proj.canvasBg || '#1B1B1B';
+        scroller.tabIndex = -1;
+
+        const modulesList = document.createElement('div');
+        modulesList.className = 'mm-modules-list';
+
+        const modules = Array.isArray(proj.modules) && proj.modules.length > 0
+          ? proj.modules
+          : (proj.coverUrl ? [{ type: 'image', src: proj.coverUrl, hdSrc: proj.coverUrl, width: 808, height: 632, alt: proj.title }] : []);
+
+        modules.forEach((mod, mIdx) => {
+          if (mod.type === 'image' && mod.src) {
+            const w = mod.width || 1400;
+            const h = mod.height || 788;
+            const mImg = document.createElement('img');
+            mImg.className = 'mm-module-img';
+            mImg.src = mod.src;
+            if (mod.hdSrc && mod.hdSrc !== mod.src) {
+              mImg.srcset = `${mod.src} 1x, ${mod.hdSrc} 2x`;
+            }
+            mImg.alt = mod.alt || '';
+            mImg.width = w;
+            mImg.height = h;
+            mImg.style.aspectRatio = `${w} / ${h}`;
+            mImg.decoding = 'async';
+            if (mIdx >= 2) {
+              mImg.loading = 'lazy';
+            }
+            mImg.draggable = false;
+            modulesList.appendChild(mImg);
+          }
+        });
+
+        const scrollFooter = document.createElement('div');
+        scrollFooter.className = 'mm-scroll-footer';
+        scrollFooter.innerHTML = `
+          <span>Presentación completa sincronizada con Behance</span>
+          <a href="${proj.url}" target="_blank" rel="noopener noreferrer">Abrir original en Behance</a>
+        `;
+
+        scroller.appendChild(modulesList);
+        scroller.appendChild(scrollFooter);
+
+        // Botón flotante para volver al inicio del proyecto al scrollear hacia abajo
+        const scrollTopBtn = document.createElement('button');
+        scrollTopBtn.type = 'button';
+        scrollTopBtn.className = 'mm-scroll-top-btn';
+        scrollTopBtn.setAttribute('aria-label', 'Volver al inicio del proyecto');
+        scrollTopBtn.innerHTML = SVG_ICON_ARROW_UP;
+        scrollTopBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          scroller.scrollTo({
+            top: 0,
+            behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+          });
+        });
+
+        scroller.addEventListener('scroll', () => {
+          scrollTopBtn.classList.toggle('is-visible', scroller.scrollTop >= 260);
+        }, { passive: true });
+
+        viewer.appendChild(scroller);
+        viewer.appendChild(scrollTopBtn);
+
+        // Botón semántico accesible para abrir la carpeta cerrada (sin anidar botones)
+        const triggerBtn = document.createElement('button');
+        triggerBtn.type = 'button';
+        triggerBtn.className = 'mm-folder-trigger';
+        triggerBtn.setAttribute('aria-label', `Abrir carpeta del proyecto ${proj.title}`);
+        triggerBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.openProject(idx);
+        });
+
+        inner.appendChild(shell);
+        inner.appendChild(viewer);
+        inner.appendChild(flap);
+        inner.appendChild(header);
+        inner.appendChild(triggerBtn);
+        article.appendChild(inner);
+        this.stackEl.appendChild(article);
+
+        this.folderNodes.push({
+          idx,
+          proj,
+          theme,
+          article,
+          svgBack,
+          pathBack,
+          svgFront,
+          pathFront,
+          scoreLine,
+          printsWrap,
+          tabLabel,
+          scroller,
+          scrollTopBtn,
+          triggerBtn,
+          restY: 0
+        });
+      });
+
+      this._updateGeometry(true);
+
+      const isActiveNow = (
+        this.categoriesController?.activeCategory === 'multimediales' &&
+        document.body.getAttribute('data-frame') === '2'
+      );
+      if (!isActiveNow) {
+        this.reset();
+      }
+    }
+
+    _observeSize() {
+      if (!this.stackEl || typeof ResizeObserver === 'undefined') {
+        window.addEventListener('resize', () => this._updateGeometry(false));
+        return;
+      }
+
+      const ro = new ResizeObserver(() => {
+        const w = Math.round(this.stackEl.clientWidth);
+        const h = Math.round(this.stackEl.clientHeight);
+        if (w > 0 && h > 0 && (Math.abs(w - this.lastWidth) > 1 || Math.abs(h - this.lastHeight) > 1)) {
+          this._updateGeometry(false);
+        }
+      });
+      ro.observe(this.stackEl);
+    }
+
+    _computeFolderPaths(W, H, isOpen, isMobile) {
+      const tabEnd = isMobile
+        ? Math.min(Math.round(W * 0.74), Math.max(195, W - 76))
+        : Math.min(450, Math.max(338, Math.round(W * 0.42)));
+
+      // Boca sobria tipo carpeta física real: solo deja asomar una franja sutil de las láminas interiores
+      const shoulderY = isOpen
+        ? (isMobile ? 46 : Math.round(Math.min(62, Math.max(52, H * 0.058))))
+        : (isMobile ? 46 : Math.round(Math.min(62, Math.max(52, H * 0.06))));
+
+      let backD;
+      let frontD;
+
+      if (isMobile) {
+        // En Mobile el panel crema está abajo (Bottom Sheet), por lo que ambos lados tienen radio arquitectónico R=10
+        backD = `M 0,10 Q 0,0 10,0 L ${W - 10},0 Q ${W},0 ${W},10 L ${W},${H - 10} Q ${W},${H} ${W - 10},${H} L 10,${H} Q 0,${H} 0,${H - 10} Z`;
+        frontD = `M 0,15 Q 0,5 10,5 L ${tabEnd},5 C ${tabEnd + 14},5 ${tabEnd + 16},${shoulderY} ${tabEnd + 30},${shoulderY} L ${W - 10},${shoulderY} Q ${W},${shoulderY} ${W},${shoulderY + 10} L ${W},${H - 10} Q ${W},${H} ${W - 10},${H} L 10,${H} Q 0,${H} 0,${H - 10} Z`;
+      } else {
+        // En Desktop y Tablet: borde derecho recto (R=0) acoplado exactamente a ras con el panel #FFFEF6
+        backD = `M 0,12 Q 0,0 12,0 L ${W},0 L ${W},${H} L 0,${H} Z`;
+        frontD = `M 0,18 Q 0,6 12,6 L ${tabEnd},6 C ${tabEnd + 18},6 ${tabEnd + 22},${shoulderY} ${tabEnd + 42},${shoulderY} L ${W},${shoulderY} L ${W},${H} L 0,${H} Z`;
+      }
+
+      return { tabEnd, shoulderY, backD, frontD };
+    }
+
+    _updateGeometry(forceImmediate = false) {
+      if (!this.stackEl || this.folderNodes.length === 0) return;
+
+      // Lectura única de layout (evita layout thrashing)
+      const W = Math.max(240, Math.round(this.stackEl.clientWidth || 720));
+      const H = Math.max(260, Math.round(this.stackEl.clientHeight || 620));
+      const isMobile = window.innerWidth <= 768;
+      const stackTop = isMobile ? Math.round(this.stackEl.getBoundingClientRect().top) : 0;
+
+      this.lastWidth = W;
+      this.lastHeight = H;
+
+      const count = this.folderNodes.length;
+      const stepY = isMobile
+        ? Math.min(96, Math.max(58, Math.round((H * 0.40) / Math.max(1, count))))
+        : Math.min(182, Math.max(104, Math.round((H * 0.44) / Math.max(1, count))));
+
+      // Carpetas grandes con presencia protagonista desde el reposo
+      const startY = count <= 2
+        ? Math.round(H * (isMobile ? 0.04 : 0.07))
+        : (count <= 4 ? Math.round(H * (isMobile ? 0.02 : 0.04)) : Math.round(H * 0.02));
+
+      // Asegurar cero offset residual en contenedores
+      this.stage.scrollTop = 0;
+      this.stackEl.scrollTop = 0;
+
+      // Escrituras DOM agrupadas
+      this.folderNodes.forEach((node, idx) => {
+        const isOpen = (this.openIndex === idx);
+        const isCovered = (this.openIndex !== null && !isOpen);
+        const isFront = (idx === count - 1);
+        const restY = startY + idx * stepY;
+        node.restY = restY;
+
+        const { tabEnd, shoulderY, backD, frontD } = this._computeFolderPaths(W, H, isOpen, isMobile);
+
+        node.svgBack.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        node.svgFront.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        node.pathBack.setAttribute('d', backD);
+        node.pathFront.setAttribute('d', frontD);
+        node.pathBack.setAttribute('fill', node.theme.back);
+        node.pathFront.setAttribute('fill', node.theme.front);
+
+        node.scoreLine.setAttribute('x1', '22');
+        node.scoreLine.setAttribute('y1', String(shoulderY + 14));
+        node.scoreLine.setAttribute('x2', String(W - 22));
+        node.scoreLine.setAttribute('y2', String(shoulderY + 14));
+
+        node.tabLabel.style.maxWidth = `${Math.max(140, tabEnd - 22)}px`;
+
+        // Hit-box exacto a la franja expuesta (en carpetas traseras y en Mobile sobre el Bottom Sheet)
+        if (!isOpen && !isFront) {
+          node.triggerBtn.style.height = `${stepY + 10}px`;
+        } else if (!isOpen && isMobile) {
+          const sheetClearH = Math.max(120, Math.round(window.innerHeight * 0.56 - (stackTop + restY)));
+          node.triggerBtn.style.height = `${sheetClearH}px`;
+        } else {
+          node.triggerBtn.style.height = '100%';
+        }
+
+        const isParkedOffscreen = node.article.classList.contains('is-entering');
+        const isThrowing = node.article.classList.contains('is-animating');
+
+        if (isParkedOffscreen) {
+          const throwPose = this._computeThrowStartPose(idx, W, isMobile);
+          node.article.style.transition = 'none';
+          node.article.style.opacity = '0';
+          node.article.style.transformOrigin = throwPose.origin;
+          node.article.style.transform = `translate3d(${throwPose.x}px, ${restY + throwPose.offsetY}px, 0) rotate(${throwPose.rot}deg)`;
+          return;
+        }
+
+        if (forceImmediate && !isThrowing) {
+          node.article.style.transition = 'none';
+        }
+
+        if (isOpen) {
+          node.article.style.transformOrigin = '';
+          node.article.style.opacity = '1';
+          node.article.style.transform = 'translate3d(0, 0px, 0)';
+        } else if (isCovered) {
+          node.article.style.transformOrigin = '';
+          node.article.style.transform = `translate3d(0, ${restY + 42}px, 0)`;
+        } else if (isThrowing) {
+          node.article.style.transform = `translate3d(0px, ${restY}px, 0) rotate(0deg)`;
+        } else {
+          node.article.style.transformOrigin = '';
+          node.article.style.opacity = '1';
+          node.article.style.transform = `translate3d(0, ${restY}px, 0)`;
+        }
+
+        if (forceImmediate && !isThrowing) {
+          requestAnimationFrame(() => {
+            if (!node.article.classList.contains('is-animating') && !node.article.classList.contains('is-entering')) {
+              node.article.style.transition = '';
+            }
+          });
+        }
+      });
+    }
+
+    /**
+     * Calcula la pose inicial fuera de pantalla sobre el costado derecho para cada carpeta:
+     * - Parte justo detrás del borde físico derecho del viewport para que el impulso inicial
+     *   de cubic-bezier(0.22, 1, 0.36, 1) sea 100% visible cruzando la mesa (como el -125vh de Polaroids).
+     * - Alterna ángulos orgánicos sutiles y arcos diagonales que se cuadran a 0deg al acoplarse a ras con el panel crema.
+     */
+    _computeThrowStartPose(idx, stackWidth, isMobile) {
+      const tiltPattern = [2.8, -2.4, 2.1, -2.6, 2.5, -2.0];
+      const offsetYPattern = [-34, 28, -22, 26, -28, 22];
+
+      const rawRot = tiltPattern[idx % tiltPattern.length];
+      const rot = isMobile ? +(rawRot * 0.65).toFixed(2) : rawRot;
+      const offsetY = Math.round(offsetYPattern[idx % offsetYPattern.length] * (isMobile ? 0.58 : 1));
+
+      // Pivote derecho superior/inferior según el signo del giro: garantiza que el borde derecho
+      // nunca se separe hacia la izquierda dejando una cuña oscura junto al panel #FFFEF6
+      const origin = rot >= 0 ? '100% 100%' : '100% 0%';
+
+      let stackLeft = 0;
+      if (this.stackEl) {
+        const rect = this.stackEl.getBoundingClientRect();
+        stackLeft = rect.left > 0 ? rect.left : 0;
+      }
+      const fallbackLeft = isMobile ? Math.round(window.innerWidth * 0.04) : Math.round(window.innerWidth * 0.26);
+      const effectiveLeft = stackLeft || fallbackLeft;
+      const toViewportRight = Math.max(stackWidth + 80, Math.round(window.innerWidth - effectiveLeft + 44));
+      const x = toViewportRight + idx * (isMobile ? 24 : 42);
+
+      return { x, offsetY, rot, origin };
+    }
+
+    _clearEntranceTimers({ normalizeStyles = false } = {}) {
+      if (this.pendingThrowTimer) {
+        clearTimeout(this.pendingThrowTimer);
+        this.pendingThrowTimer = null;
+      }
+      this.entranceTimers.forEach((id) => clearTimeout(id));
+      this.entranceTimers = [];
+
+      if (normalizeStyles) {
+        this.folderNodes.forEach((node) => {
+          node.article.classList.remove('is-entering', 'is-animating');
+          node.article.classList.add('is-landed');
+          node.article.style.transition = '';
+          node.article.style.transitionDelay = '';
+          node.article.style.transformOrigin = '';
+          node.article.style.opacity = '1';
+          if (node.printsWrap) {
+            node.printsWrap.style.transitionDelay = '';
+          }
+        });
+      }
+    }
+
+    /**
+     * Resetea las carpetas fuera de pantalla en el costado derecho (homólogo a PolaroidsManager.reset),
+     * evitando cualquier destello previo antes de lanzar la tirada al entrar a Multimediales.
+     */
+    reset() {
+      this._clearEntranceTimers({ normalizeStyles: false });
+      if (!this.stackEl || this.folderNodes.length === 0) return;
+
+      const W = Math.max(240, Math.round(this.stackEl.clientWidth || this.lastWidth || 720));
+      const isMobile = window.innerWidth <= 768;
+
+      this.folderNodes.forEach((node, idx) => {
+        const throwPose = this._computeThrowStartPose(idx, W, isMobile);
+        node.article.style.transition = 'none';
+        node.article.style.opacity = '0';
+        node.article.style.transformOrigin = throwPose.origin;
+        node.article.style.transform = `translate3d(${throwPose.x}px, ${node.restY + throwPose.offsetY}px, 0) rotate(${throwPose.rot}deg)`;
+        node.article.classList.remove('is-landed', 'is-animating', 'is-open', 'is-covered');
+        node.article.classList.add('is-entering');
+        if (node.printsWrap) {
+          node.printsWrap.style.transitionDelay = '0ms';
+        }
+      });
+    }
+
+    /**
+     * Lanza la tirada de carpetas sobre la mesa desde el costado derecho
+     * (homólogo directo a PolaroidsManager.throw: misma curva 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+     * opacidad rápida 0.15s, stagger rítmico y física orgánica programada en compositor).
+     */
+    throw({ baseDelayMs = 0 } = {}) {
+      this._clearEntranceTimers({ normalizeStyles: false });
+      this._updateGeometry(true);
+
+      if (this.folderNodes.length === 0) return;
+
+      const reduced = prefersReducedMotion();
+      const W = Math.max(240, Math.round(this.stackEl.clientWidth || this.lastWidth || 720));
+      const isMobile = window.innerWidth <= 768;
+
+      this.folderNodes.forEach((node, idx) => {
+        node.article.style.transition = 'none';
+        node.article.classList.remove('is-animating');
+
+        if (reduced) {
+          node.article.classList.remove('is-entering');
+          node.article.classList.add('is-landed');
+          node.article.style.transformOrigin = '';
+          node.article.style.opacity = '1';
+          node.article.style.transform = `translate3d(0, ${node.restY}px, 0)`;
+          if (node.printsWrap) {
+            node.printsWrap.style.transitionDelay = '';
+          }
+        } else {
+          const throwPose = this._computeThrowStartPose(idx, W, isMobile);
+          node.article.classList.add('is-entering');
+          node.article.classList.remove('is-landed');
+          node.article.style.transformOrigin = throwPose.origin;
+          node.article.style.opacity = '0';
+          node.article.style.transform = `translate3d(${throwPose.x}px, ${node.restY + throwPose.offsetY}px, 0) rotate(${throwPose.rot}deg)`;
+          if (node.printsWrap) {
+            node.printsWrap.style.transitionDelay = '0ms';
+          }
+        }
+      });
+
+      if (reduced) return;
+
+      // Flush único de layout para fijar la pose inicial en el borde derecho antes de lanzar en el compositor
+      void this.stackEl.offsetWidth;
+
+      const count = this.folderNodes.length;
+      const stepDelay = Math.min(105, Math.max(65, Math.round(420 / Math.max(1, count - 1))));
+
+      this.folderNodes.forEach((node, i) => {
+        const delayMs = baseDelayMs + i * stepDelay;
+        node.article.classList.add('is-animating', 'is-landed');
+        node.article.classList.remove('is-entering');
+        node.article.style.transition = `transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms, opacity 0.15s ease ${delayMs}ms`;
+        node.article.style.opacity = '1';
+        node.article.style.transform = `translate3d(0px, ${node.restY}px, 0) rotate(0deg)`;
+        if (node.printsWrap) {
+          node.printsWrap.style.transitionDelay = `${delayMs + 45}ms`;
+        }
+      });
+
+      const totalSettleMs = baseDelayMs + (count - 1) * stepDelay + 900;
+      const cleanId = setTimeout(() => {
+        this.folderNodes.forEach((node) => {
+          node.article.classList.remove('is-animating');
+          if (node.printsWrap) {
+            node.printsWrap.style.transitionDelay = '';
+          }
+          if (this.openIndex === null && !node.article.classList.contains('is-entering')) {
+            node.article.style.transition = '';
+            node.article.style.transformOrigin = '';
+            node.article.style.transform = `translate3d(0, ${node.restY}px, 0)`;
+          }
+        });
+      }, totalSettleMs);
+      this.entranceTimers.push(cleanId);
+    }
+
+    /**
+     * Entrada estilo Polaroids desde el costado derecho al activar la categoría Multimediales:
+     * programa en el compositor la tirada escalonada desde el borde derecho (160ms en cambio de categoría,
+     * 340ms desde Frame 1), 100% interruptible.
+     */
+    onEnterCategory({ fromFrameTransition = false } = {}) {
+      this._clearEntranceTimers({ normalizeStyles: false });
+
+      if (this.folderNodes.length === 0) return;
+
+      if (prefersReducedMotion()) {
+        this.throw({ baseDelayMs: 0 });
+        return;
+      }
+
+      if (document.body.getAttribute('data-frame') !== '2') {
+        this.reset();
+        return;
+      }
+
+      const baseDelayMs = fromFrameTransition ? 340 : 160;
+      this.throw({ baseDelayMs });
+    }
+
+    openProject(idx) {
+      if (idx < 0 || idx >= this.folderNodes.length) return;
+      if (this.openIndex === idx) return;
+
+      // Interruptibilidad inmediata si el usuario abre una carpeta durante la entrada
+      this._clearEntranceTimers({ normalizeStyles: true });
+
+      this.openIndex = idx;
+      const targetNode = this.folderNodes[idx];
+
+      // Resetear scroll al tope del proyecto antes de desplegar
+      if (targetNode.scroller) {
+        targetNode.scroller.scrollTop = 0;
+      }
+      if (targetNode.scrollTopBtn) {
+        targetNode.scrollTopBtn.classList.remove('is-visible');
+      }
+
+      this.folderNodes.forEach((node, i) => {
+        const isSelected = (i === idx);
+        node.article.classList.toggle('is-open', isSelected);
+        node.article.classList.toggle('is-covered', !isSelected);
+      });
+
+      this._updateGeometry(false);
+
+      // En mobile: plegar suavemente el Bottom Sheet a su barra de título de 74px para dejar máximo alto al scroll del proyecto
+      if (window.innerWidth <= 768) {
+        document.body.classList.add('panel-mobile-collapsed');
+        const dragHandle = document.getElementById('panelDragHandle');
+        if (dragHandle) dragHandle.setAttribute('aria-expanded', 'false');
+      }
+
+      if (this.categoriesController?.activeCategory === 'multimediales') {
+        this.categoriesController.showMultimedialesDetail(targetNode.proj);
+      }
+    }
+
+    closeProject({ restoreFocus = false, silentPanel = false } = {}) {
+      if (this.openIndex === null) return;
+
+      const prevIdx = this.openIndex;
+      const prevNode = this.folderNodes[prevIdx];
+      this.openIndex = null;
+
+      this.folderNodes.forEach((node) => {
+        node.article.classList.remove('is-open', 'is-covered');
+        if (node.scrollTopBtn) {
+          node.scrollTopBtn.classList.remove('is-visible');
+        }
+      });
+
+      this._updateGeometry(false);
+
+      if (!silentPanel && this.categoriesController?.activeCategory === 'multimediales') {
+        this.categoriesController.showMultimedialesIntro();
+      }
+
+      if (restoreFocus && prevNode?.triggerBtn) {
+        prevNode.triggerBtn.focus({ preventScroll: true });
+      }
+    }
+
+    onLeaveCategory() {
+      this._clearEntranceTimers({ normalizeStyles: false });
+      if (this.hasOpenProject()) {
+        this.closeProject({ restoreFocus: false, silentPanel: true });
+      }
+      this.reset();
     }
   }
 
@@ -2280,7 +3838,9 @@
 
     const categoriesController = new CategoriesMenuController();
     const flyersManager = new FlyersGalleryManager(categoriesController);
+    const multimedialesManager = new MultimedialesManager(categoriesController);
     categoriesController.flyersManager = flyersManager;
+    categoriesController.multimedialesManager = multimedialesManager;
 
     const frameController = new FrameTransitionController(categoriesController);
     const polaroidsManager = new PolaroidsManager();
@@ -2290,6 +3850,7 @@
       frameController,
       categoriesController,
       flyersManager,
+      multimedialesManager,
       polaroidsManager
     };
   };

@@ -1,0 +1,190 @@
+{
+  "profile": {
+    "username": "tabbidm02",
+    "name": "Agustin Tabbita",
+    "url": "https://www.behance.net/tabbidm02"
+  },
+  "updatedAt": "2026-12-18T20:30:00Z",
+  "projects": [
+    {
+      "id": "258383987",
+      "title": "Fanzine — “La Juventud de Hierro”",
+      "tabTitle": "Fanzine — La Juventud de Hierro",
+      "url": "https://www.behance.net/gallery/258383987/Fanzine-La-Juventud-de-Hierro",
+      "publishedIso": "2026-11-12",
+      "publishedLabel": "Noviembre 2026",
+      "description": "Un pequeño Fanzine basado en un proyecto de estudio de Danna Cipollone sobre el libro y película “Sin Novedades en el Frente”.",
+      "tools": [
+        "Illustrator"
+      ],
+      "categories": [
+        "Dirección artística",
+        "Diseño gráfico",
+        "Ilustración"
+      ],
+      "canvasBg": "#1B1B1B",
+      "folderTheme": {
+        "front": "#6E302C",
+        "back": "#52211E",
+        "text": "#FFFEF6",
+        "isDark": true
+      },
+      "moduleGap": 0,
+      "coverUrl": "https://mir-s3-cdn-cf.behance.net/projects/808/13d714258383987.Y3JvcCwxMzgwLDEwODAsMjQ5LDA.jpg",
+      "previewImages": [
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/127859258383987.6af5618a792ae.jpg",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/cf20ba258383987.6af5618a7a0e5.jpg",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/efa5a1258383987.6af5618a7ae2f.jpg",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/35125d258383987.6af5618a784b8.jpg"
+      ],
+      "modules": [
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/127859258383987.6af5618a792ae.jpg",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/127859258383987.6af5618a792ae.jpg",
+          "width": 1400,
+          "height": 788,
+          "alt": "Fanzine La Juventud de Hierro — Portada y presentación"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9c9d9f258383987.6af5618a7bb4a.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/9c9d9f258383987.6af5618a7bb4a.png",
+          "width": 1400,
+          "height": 108,
+          "alt": "Separador de sección"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/cf20ba258383987.6af5618a7a0e5.jpg",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/cf20ba258383987.6af5618a7a0e5.jpg",
+          "width": 1400,
+          "height": 788,
+          "alt": "Fanzine La Juventud de Hierro — Apertura editorial"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/efa5a1258383987.6af5618a7ae2f.jpg",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/efa5a1258383987.6af5618a7ae2f.jpg",
+          "width": 1400,
+          "height": 788,
+          "alt": "Fanzine La Juventud de Hierro — Pliego interior"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/35125d258383987.6af5618a784b8.jpg",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/35125d258383987.6af5618a784b8.jpg",
+          "width": 1400,
+          "height": 788,
+          "alt": "Fanzine La Juventud de Hierro — Composición gráfica"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/c19382258383987.6af5618a7a747.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/c19382258383987.6af5618a7a747.png",
+          "width": 1400,
+          "height": 108,
+          "alt": "Separador de sección"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/939f2f258383987.6af5618a7b4ae.jpg",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/939f2f258383987.6af5618a7b4ae.jpg",
+          "width": 1400,
+          "height": 788,
+          "alt": "Fanzine La Juventud de Hierro — Detalle de puesta"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/edc22f258383987.6af5618a78c72.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/edc22f258383987.6af5618a78c72.png",
+          "width": 1400,
+          "height": 108,
+          "alt": "Separador de cierre"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/94aa77258383987.6af5618a799e1.jpg",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/94aa77258383987.6af5618a799e1.jpg",
+          "width": 1400,
+          "height": 788,
+          "alt": "Fanzine La Juventud de Hierro — Cierre"
+        }
+      ]
+    },
+    {
+      "id": "258156263",
+      "title": "Paren las Notis",
+      "tabTitle": "Paren las Notis",
+      "url": "https://www.behance.net/gallery/258156263/Paren-las-Notis",
+      "publishedIso": "2026-11-06",
+      "publishedLabel": "Noviembre 2026",
+      "description": "Paren las Notis es una extensión para navegadores, creada por un fan neurótico que quiere SOLO recibir las notificaciones del programa de Paren La Mano del canal de Vorterix y no de todos sus programas o recortes. (Siempre desde el respeto con sus demás programas).\n\nNotificaciones en tiempo real apenas suben un nuevo video, pestaña de favoritos para guardar programas épicos y buscador inteligente por título o mes.",
+      "repoUrl": "https://github.com/tabbidm02/extension-paren-la-mano",
+      "tools": [
+        "Antigravity",
+        "Figma"
+      ],
+      "categories": [
+        "Diseño web",
+        "UI/UX"
+      ],
+      "canvasBg": "#212121",
+      "folderTheme": {
+        "front": "#473866",
+        "back": "#33274B",
+        "text": "#FFFEF6",
+        "isDark": true
+      },
+      "moduleGap": 0,
+      "coverUrl": "https://mir-s3-cdn-cf.behance.net/projects/808/241da8258156263.Y3JvcCw5NTYsNzQ3LDEyNSw3NQ.png",
+      "previewImages": [
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/6324dc258156263.6aee63ca6b5d1.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/cda3f8258156263.6aee63ca6aee4.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/d64e74258156263.6aee63ca6a7c7.png"
+      ],
+      "modules": [
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/6324dc258156263.6aee63ca6b5d1.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/6324dc258156263.6aee63ca6b5d1.png",
+          "width": 1400,
+          "height": 788,
+          "alt": "Paren las Notis — Vista principal en navegador"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/c5bc27258156263.6aee63ca697de.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/c5bc27258156263.6aee63ca697de.png",
+          "width": 1400,
+          "height": 108,
+          "alt": "Separador de sección"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/cda3f8258156263.6aee63ca6aee4.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/cda3f8258156263.6aee63ca6aee4.png",
+          "width": 1400,
+          "height": 788,
+          "alt": "Paren las Notis — Interfaz y funcionalidades"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/528476258156263.6aee63ca69fc0.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/528476258156263.6aee63ca69fc0.png",
+          "width": 1400,
+          "height": 108,
+          "alt": "Separador de sección"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/d64e74258156263.6aee63ca6a7c7.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/d64e74258156263.6aee63ca6a7c7.png",
+          "width": 1400,
+          "height": 788,
+          "alt": "Paren las Notis — Detalle de extensión"
+        }
+      ]
+    }
+  ]
+}

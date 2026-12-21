@@ -3,22 +3,26 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#212121">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Agustin Tabbita | Portfolio</title>
   <meta name="description"
     content="Portfolio de Agustin Tabbita, Multimedial Designer. Exploración de diseño, interacción y experiencias digitales.">
 
   <!-- Favicon con el isotipo bb -->
-  <link rel="icon" type="image/svg+xml" href="svg/favicon.svg">
-  <link rel="shortcut icon" href="svg/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/svg/favicon.svg">
+  <link rel="shortcut icon" href="assets/svg/favicon.svg">
 
-  <!-- Google Fonts: Montserrat variable (200 a 400) -->
+  <!-- Google Fonts y CDN de imágenes de Behance (preconnect para menor latencia en 4G) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200..400&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://mir-s3-cdn-cf.behance.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200..600&display=swap" rel="stylesheet">
 
   <!-- Estilos principales con cache-busting -->
-  <link rel="stylesheet" href="css/style.css?v=2.4">
+  <link rel="stylesheet" href="css/style.css?v=4.9">
 </head>
 
 <body data-frame="1" data-category="sobre-mi">
@@ -94,16 +98,7 @@
           </button>
         </li>
 
-        <!-- 4. Logofolio -->
-        <li class="category-wrapper" role="presentation">
-          <button class="category-item" role="tab" aria-selected="false" aria-controls="panel-logofolio"
-            id="tab-logofolio" data-category="logofolio">
-            <span class="category-label">Logofolio</span>
-            <span class="category-hover-line" aria-hidden="true"></span>
-          </button>
-        </li>
-
-        <!-- 5. Contacto -->
+        <!-- 4. Contacto -->
         <li class="category-wrapper" role="presentation">
           <button class="category-item" role="tab" aria-selected="false" aria-controls="panel-contacto" id="tab-contacto"
             data-category="contacto">
@@ -126,9 +121,7 @@
 
       <!-- 2. Multimediales -->
       <section class="category-panel" id="panel-multimediales" role="tabpanel" aria-labelledby="tab-multimediales">
-        <div class="category-panel-placeholder" data-panel="multimediales">
-          <span class="in-progress-label">EN PROCESO</span>
-        </div>
+        <div class="mm-stage" id="multimedialesStage"></div>
       </section>
 
       <!-- 3. Flyers -->
@@ -142,14 +135,7 @@
         </div>
       </section>
 
-      <!-- 4. Logofolio -->
-      <section class="category-panel" id="panel-logofolio" role="tabpanel" aria-labelledby="tab-logofolio">
-        <div class="category-panel-placeholder" data-panel="logofolio">
-          <span class="in-progress-label">EN PROCESO</span>
-        </div>
-      </section>
-
-      <!-- 5. Contacto -->
+      <!-- 4. Contacto -->
       <section class="category-panel" id="panel-contacto" role="tabpanel" aria-labelledby="tab-contacto">
         <div class="category-panel-placeholder" data-panel="contacto">
           <span class="in-progress-label">EN PROCESO</span>
@@ -159,12 +145,13 @@
 
     <!-- FRAME 2: Panel Lateral Derecho de Descripción (top: 0, right: 0, 100vh, ~20vw) -->
     <aside class="category-desc-panel" id="categoryDescPanel" data-panel-category="sobre-mi" aria-label="Descripción de categoría">
-      <!-- Fondo claro con formato fichero/archivero de rectangulo nuevo.svg -->
+      <!-- Fondo claro con formato fichero/archivero -->
       <div class="desc-panel-bg" aria-hidden="true">
-        <img src="svg/rectangulo nuevo.svg" alt="" class="desc-panel-grid" draggable="false">
+        <img src="assets/svg/panel-tab.svg" alt="" class="desc-panel-grid" draggable="false">
       </div>
       <!-- Barra / Tirador táctil interactiva para mobile -->
-      <div class="panel-drag-handle" id="panelDragHandle" role="button" tabindex="0" aria-label="Desplegar o replegar información">
+      <div class="panel-drag-handle" id="panelDragHandle" role="button" tabindex="0" aria-expanded="true"
+        aria-label="Desplegar o replegar información">
         <div class="panel-drag-bar" aria-hidden="true"></div>
       </div>
       <!-- Contenedor de contenido y texto -->
@@ -191,42 +178,30 @@
               demuestro en este portfolio.
             </p>
             <div class="apps-section">
-              <p class="apps-title">Aplicaciones que realmente sé usar:</p>
-              <div class="apps-grid">
-                <!-- Fila 1 -->
-                <div class="app-item" data-app="Resolume Arena">
-                  <div class="app-icon-box">
-                    <img src="svg/image 2.svg" alt="Resolume Arena" class="app-icon" draggable="false">
-                  </div>
-                  <span class="app-name">Resolume Arena</span>
-                </div>
-                <div class="app-item" data-app="TouchDesigner">
-                  <div class="app-icon-box">
-                    <img src="svg/image 1.svg" alt="TouchDesigner" class="app-icon" draggable="false">
-                  </div>
-                  <span class="app-name">TouchDesigner</span>
-                </div>
-                <div class="app-item" data-app="Figma">
-                  <div class="app-icon-box">
-                    <img src="svg/image 3.svg" alt="Figma" class="app-icon" draggable="false">
-                  </div>
-                  <span class="app-name">Figma</span>
-                </div>
-
-                <!-- Fila 2 -->
-                <div class="app-item" data-app="Illustrator">
-                  <div class="app-icon-box">
-                    <img src="svg/image 4.svg" alt="Illustrator" class="app-icon" draggable="false">
-                  </div>
-                  <span class="app-name">Illustrator</span>
-                </div>
-                <div class="app-item" data-app="Antigravity">
-                  <div class="app-icon-box">
-                    <img src="svg/image 5.svg" alt="Antigravity" class="app-icon" draggable="false">
-                  </div>
-                  <span class="app-name">Antigravity</span>
-                </div>
-              </div>
+              <p class="apps-title">Softwares en los cuales me destaco</p>
+              <ul class="software-list">
+                <li class="software-item" data-software="resolume">
+                  <span class="software-name">Resolume Arena</span>
+                </li>
+                <li class="software-item" data-software="touchdesigner">
+                  <span class="software-name">TouchDesigner</span>
+                </li>
+                <li class="software-item" data-software="figma">
+                  <span class="software-name">Figma</span>
+                </li>
+                <li class="software-item" data-software="illustrator">
+                  <span class="software-name">Illustrator</span>
+                </li>
+                <li class="software-item" data-software="premiere">
+                  <span class="software-name">Premiere</span>
+                </li>
+                <li class="software-item" data-software="audition">
+                  <span class="software-name">Adobe Audition</span>
+                </li>
+                <li class="software-item" data-software="antigravity">
+                  <span class="software-name">Antigravity</span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -237,13 +212,13 @@
     <aside class="hero-logo-wrapper" id="heroLogoWrapper">
       <div class="hero-logo-link" aria-label="Isotipo Agustin Tabbita">
         <img src="assets/svg/logo.svg" alt="Isotipo bb (claro)" class="hero-logo hero-logo-light" draggable="false">
-        <img src="svg/Capa 3.svg" alt="Isotipo bb (oscuro)" class="hero-logo hero-logo-dark" draggable="false">
+        <img src="assets/svg/logo-dark.svg" alt="Isotipo bb (oscuro)" class="hero-logo hero-logo-dark" draggable="false">
       </div>
     </aside>
   </div>
 
   <!-- Script modular con cache-busting -->
-  <script src="js/main.js?v=2.4"></script>
+  <script src="js/main.js?v=4.6"></script>
 </body>
 
 </html>
