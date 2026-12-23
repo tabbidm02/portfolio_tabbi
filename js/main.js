@@ -42,6 +42,33 @@
   const SVG_ICON_CLOSE = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
   const SVG_ICON_ARROW_UP = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>`;
 
+  /* ==========================================================================
+   * === ZONA EDITABLE DE CONTACTO ============================================
+   * ========================================================================== */
+  const TITULO_CONTACTO = "Laburemos juntos";
+  const TEXTO_INTRO_CONTACTO = "¿Tenés un proyecto, una idea o ganas de colaborar? Escribime por cualquiera de estos canales.";
+
+  const CONTACTO_ICONS = {
+    email: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>`,
+    whatsapp: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"></path></svg>`,
+    instagram: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`,
+    behance: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5.5a2.5 2.5 0 0 1 0 5H3V7z"></path><path d="M3 12h6a2.5 2.5 0 0 1 0 5H3v-5z"></path><path d="M14.5 14h6.5a3.25 3.25 0 1 0-.8 2.4"></path><line x1="15.5" y1="8.5" x2="19.5" y2="8.5"></line></svg>`,
+    linktree: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"></path><path d="M12 10V3"></path><path d="M4.5 10h15"></path><path d="M6.8 5.2 12 10.4l5.2-5.2"></path><path d="M7.2 14.8 12 10l4.8 4.8"></path></svg>`,
+    linkedin: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>`,
+    github: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>`
+  };
+
+  // Canales de contacto definitivos
+  const CANALES_CONTACTO = [
+    { id: 'email', label: 'Email', value: 'agustintabbita@gmail.com', href: 'https://mail.google.com/mail/?view=cm&fs=1&to=agustintabbita@gmail.com' },
+    { id: 'whatsapp', label: 'WhatsApp', value: '221-6135854', href: 'https://wa.me/5492216135854' },
+    { id: 'instagram', label: 'Instagram', value: '@tabbidm02', href: URL_INSTAGRAM },
+    { id: 'behance', label: 'Behance', value: `behance.net/${BEHANCE_USER}`, href: URL_BEHANCE },
+    { id: 'linktree', label: 'Linktree', value: 'linktr.ee/tabbidm02', href: 'https://linktr.ee/tabbidm02' },
+    { id: 'linkedin', label: 'LinkedIn', value: 'linkedin.com/in/agustin-tabbita', href: 'https://www.linkedin.com/in/agustin-tabbita' },
+    { id: 'github', label: 'GitHub', value: 'github.com/tabbidm02', href: 'https://github.com/tabbidm02' }
+  ];
+
   // Respaldo instantáneo (0ms y compatible incluso abriendo index.html en file://)
   const FALLBACK_BEHANCE_PROJECTS = [
     {
@@ -56,21 +83,21 @@
       categories: ["Dirección artística", "Diseño gráfico", "Ilustración"],
       canvasBg: "#1B1B1B",
       folderTheme: { front: "#6E302C", back: "#52211E", text: "#FFFEF6", isDark: true },
-      coverUrl: "https://mir-s3-cdn-cf.behance.net/projects/808/13d714258383987.Y3JvcCwxMzgwLDEwODAsMjQ5LDA.jpg",
+      coverUrl: "https://mir-s3-cdn-cf.behance.net/projects/808/68bb23258383987.Y3JvcCwxMDA3LDc4OCwxOTcsMA.png",
       previewImages: [
-        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/127859258383987.6af5618a792ae.jpg",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/761743258383987.6b295c717af3d.png",
         "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/cf20ba258383987.6af5618a7a0e5.jpg",
         "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/efa5a1258383987.6af5618a7ae2f.jpg",
         "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/35125d258383987.6af5618a784b8.jpg"
       ],
       modules: [
-        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/127859258383987.6af5618a792ae.jpg", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/127859258383987.6af5618a792ae.jpg", width: 1400, height: 788, alt: "Fanzine La Juventud de Hierro — Portada y presentación" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/761743258383987.6b295c717af3d.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/761743258383987.6b295c717af3d.png", width: 1400, height: 788, alt: "Fanzine La Juventud de Hierro — Portada y presentación" },
         { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9c9d9f258383987.6af5618a7bb4a.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/9c9d9f258383987.6af5618a7bb4a.png", width: 1400, height: 108, alt: "" },
         { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/cf20ba258383987.6af5618a7a0e5.jpg", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/cf20ba258383987.6af5618a7a0e5.jpg", width: 1400, height: 788, alt: "Fanzine La Juventud de Hierro — Apertura editorial" },
         { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/efa5a1258383987.6af5618a7ae2f.jpg", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/efa5a1258383987.6af5618a7ae2f.jpg", width: 1400, height: 788, alt: "Fanzine La Juventud de Hierro — Pliego interior" },
         { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/35125d258383987.6af5618a784b8.jpg", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/35125d258383987.6af5618a784b8.jpg", width: 1400, height: 788, alt: "Fanzine La Juventud de Hierro — Composición gráfica" },
         { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/c19382258383987.6af5618a7a747.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/c19382258383987.6af5618a7a747.png", width: 1400, height: 108, alt: "" },
-        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/939f2f258383987.6af5618a7b4ae.jpg", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/939f2f258383987.6af5618a7b4ae.jpg", width: 1400, height: 788, alt: "Fanzine La Juventud de Hierro — Detalle de puesta" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/d61db7258383987.6b295c717a897.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/d61db7258383987.6b295c717a897.png", width: 1400, height: 788, alt: "Fanzine La Juventud de Hierro — Detalle de puesta" },
         { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/edc22f258383987.6af5618a78c72.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/edc22f258383987.6af5618a78c72.png", width: 1400, height: 108, alt: "" },
         { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/94aa77258383987.6af5618a799e1.jpg", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/94aa77258383987.6af5618a799e1.jpg", width: 1400, height: 788, alt: "Fanzine La Juventud de Hierro — Cierre" }
       ]
@@ -647,6 +674,7 @@
       // 1. Navegación por rueda del ratón / trackpad (wheel)
       window.addEventListener('wheel', (e) => {
         if (this.isThrottled) return;
+        if (document.getElementById('cvDialog')?.open) return;
 
         // Zona activa de Flyers: en Frame 2 y categoría "flyers", toda la zona derecha
         // de la pantalla (feed de flyers + panel de descripción blanco) scrollea la cinta continua de flyers.
@@ -773,6 +801,7 @@
 
       window.addEventListener('touchend', (e) => {
         if (this.isThrottled || e.changedTouches.length === 0) return;
+        if (document.getElementById('cvDialog')?.open) return;
 
         // En mobile (<= 768px), en Frame 2 se desactiva totalmente el paso de sección por swipe/scroll.
         // La navegación entre categorías en mobile es 100% por tap en el menú horizontal.
@@ -857,6 +886,7 @@
 
       // 5. Teclado accesible (Flechas, Espacio, PageUp/PageDown, Escape) — siempre interruptible, sin bloqueo por throttle
       window.addEventListener('keydown', (e) => {
+        if (document.getElementById('cvDialog')?.open) return;
         if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
 
         const mmManager = this.categoriesController?.multimedialesManager;
@@ -949,8 +979,20 @@
     return `
       <p>Holaa, me dicen Tabbi, tengo <span id="userAge">${edad}</span> años y actualmente estudio Licenciatura en Diseño Multimedial en la Facultad de Artes UNLP.</p>
       <p>Me considero una persona muy creativa y predispuesta para cualquier tipo de proyecto. Elegí Diseño Multimedial porque me cuesta quedarme con una sola área del diseño y arte, siento que siempre hay algo innovador para hacer.</p>
-      <p>Me gustan mucho los videojuegos, la musica y el cine. No me encasillo en un solo genero, siento que todo tiene algo bueno para ofrecer.</p>
+      <p>Me gustan mucho los videojuegos, la música y el cine. No me encasillo en un solo género, siento que todo tiene algo bueno para ofrecer.</p>
       <p>Por ese mismo motivo creo que Diseño Multimedial es la carrera perfecta para mí, y es un poco lo que demuestro en este portfolio.</p>
+      <button type="button" class="panel-btn-cv" data-open-cv aria-haspopup="dialog" aria-controls="cvDialog">
+        <span class="btn-cv-icon-box" aria-hidden="true">
+          <svg class="btn-cv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <line x1="10" y1="9" x2="8" y2="9"></line>
+          </svg>
+        </span>
+        <span class="btn-cv-text">ver curriculum vitae</span>
+      </button>
       <div class="apps-section">
         <p class="apps-title">Softwares en los cuales me destaco</p>
         <ul class="software-list">
@@ -964,19 +1006,46 @@
             <span class="software-name">Figma</span>
           </li>
           <li class="software-item" data-software="illustrator">
-            <span class="software-name">Illustrator</span>
+            <span class="software-name">Adobe Illustrator</span>
           </li>
           <li class="software-item" data-software="premiere">
-            <span class="software-name">Premiere</span>
+            <span class="software-name">Adobe Premiere Pro</span>
           </li>
           <li class="software-item" data-software="audition">
             <span class="software-name">Adobe Audition</span>
           </li>
           <li class="software-item" data-software="antigravity">
-            <span class="software-name">Antigravity</span>
+            <span class="software-name">Google Antigravity</span>
           </li>
         </ul>
       </div>
+    `;
+  };
+
+  const getTextoContacto = () => {
+    const itemsHtml = CANALES_CONTACTO.map((canal) => {
+      const icon = CONTACTO_ICONS[canal.id] || SVG_ICON_EXTERNAL;
+      const inner = `
+        <span class="contacto-icon">${icon}</span>
+        <span class="contacto-meta">
+          <span class="contacto-label">${canal.label}</span>
+          <span class="contacto-value">${canal.value}</span>
+        </span>
+      `;
+      if (canal.href) {
+        const isDirect = canal.href.startsWith('mailto:') || canal.href.startsWith('tel:');
+        const attrs = isDirect ? '' : ' target="_blank" rel="noopener noreferrer"';
+        return `<li class="contacto-item"><a class="contacto-link" href="${canal.href}"${attrs}>${inner}</a></li>`;
+      }
+      return `<li class="contacto-item"><div class="contacto-link is-placeholder" aria-disabled="true">${inner}</div></li>`;
+    }).join('');
+
+    return `
+      <p>${TEXTO_INTRO_CONTACTO}</p>
+      <ul class="contacto-list" aria-label="Canales de contacto">
+        ${itemsHtml}
+      </ul>
+      <p class="contacto-thanks">Muchas gracias!</p>
     `;
   };
 
@@ -994,8 +1063,8 @@
       desc: ''
     },
     'contacto': {
-      title: 'Contacto',
-      desc: 'Canales directos de comunicación, colaboraciones y proyectos. Disponible para propuestas de diseño, desarrollo interactivo y experiencias digitales.'
+      title: TITULO_CONTACTO,
+      desc: getTextoContacto
     }
   };
 
@@ -1497,9 +1566,8 @@
       }
 
       // Otras categorías:
-      // - "Sobre mi" muestra "Agustin Tabbita" (aporta información nueva, no repite la categoría)
-      // - "Contacto" oculta en Desktop el título redundante del panel crema (conservándolo en Mobile)
-      const hideRedundantDesktopTitle = (categoryName !== 'sobre-mi');
+      // - "Sobre mi" ("Agustin Tabbita") y "Contacto" ("Laburemos juntos") muestran título en Desktop
+      const hideRedundantDesktopTitle = (categoryName !== 'sobre-mi' && categoryName !== 'contacto');
       if (this.panelTitle) {
         this.panelTitle.classList.remove('is-hidden');
         this.panelTitle.classList.toggle('is-intro-hidden', hideRedundantDesktopTitle);
@@ -1533,6 +1601,14 @@
      */
     triggerPanelSequence(categoryName, immediate = false) {
       if (!this.panel) return;
+
+      // Mobile: en galerías (Multimediales y Flyers) el cajón arranca plegado para que se vea primero la obra
+      if (window.innerWidth <= 768) {
+        const startsCollapsed = (categoryName === 'multimediales' || categoryName === 'flyers');
+        document.body.classList.toggle('panel-mobile-collapsed', startsCollapsed);
+        const handle = document.getElementById('panelDragHandle');
+        if (handle) handle.setAttribute('aria-expanded', startsCollapsed ? 'false' : 'true');
+      }
 
       clearTimeout(this.panelTimer);
       clearTimeout(this.descTextTimer);
@@ -1865,6 +1941,18 @@
       frame.appendChild(media);
       frame.appendChild(counter);
       frame.appendChild(seriesUi);
+
+      // Botón de cierre explícito (visible en desktop y mobile)
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'flyer-lightbox-close';
+      closeBtn.setAttribute('aria-label', 'Cerrar flyer');
+      closeBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.deselectAll();
+      });
+      frame.appendChild(closeBtn);
       overlay.appendChild(frame);
       root.appendChild(overlay);
 
@@ -2508,6 +2596,7 @@
   class PolaroidsManager {
     constructor() {
       this.stage = document.getElementById('polaroidsStage');
+      this.moodboard = document.getElementById('polaroidsMoodboard');
       this.files = [
         { src: 'assets/polaroids/polaroid-01.webp', w: 700, h: 974 },
         { src: 'assets/polaroids/polaroid-02.webp', w: 700, h: 974 },
@@ -2528,6 +2617,7 @@
 
       if (!this.stage) return;
       this._build();
+      this._bindMoodboardHover();
       this._bindCategoryChange();
       this._bindResize();
     }
@@ -2675,6 +2765,14 @@
 
       const reduced = prefersReducedMotion();
 
+      if (this.moodboard) {
+        this.moodboard.classList.remove('is-landed', 'is-animating');
+        this.moodboard.classList.add('is-instant');
+        if (reduced) {
+          this.moodboard.classList.add('is-landed');
+        }
+      }
+
       this.items.forEach((el) => {
         this._cancelMomentum(el);
         const posX = parseFloat(el.dataset.posX);
@@ -2696,6 +2794,20 @@
       });
 
       if (reduced) return;
+
+      // El moodboard entra junto con la tirada inicial usando la misma curva y duración
+      if (this.moodboard) {
+        void this.moodboard.offsetWidth;
+        const tMood = setTimeout(() => {
+          this.moodboard.classList.remove('is-instant');
+          this.moodboard.classList.add('is-animating', 'is-landed');
+          const clearMoodPromote = setTimeout(() => {
+            this.moodboard.classList.remove('is-animating');
+          }, 880);
+          this.throwTimers.push(clearMoodPromote);
+        }, 0);
+        this.throwTimers.push(tMood);
+      }
 
       // Stagger de caída: caen en la mesa
       this.items.forEach((el, i) => {
@@ -2722,6 +2834,12 @@
     /* --- Resetear al estado inicial (fuera de pantalla arriba) --- */
     reset() {
       this._clearThrowTimers();
+
+      if (this.moodboard) {
+        this.moodboard.classList.remove('is-landed', 'is-animating');
+        this.moodboard.classList.add('is-instant');
+        this._setMoodboardHover(0, 0, 1);
+      }
 
       this.items.forEach(el => {
         this._cancelMomentum(el);
@@ -2802,6 +2920,99 @@
       });
     }
 
+    /* --- Hover sobre el moodboard (solo puntero fino): las polaroids cercanas al cursor se apartan de a poco --- */
+    _bindMoodboardHover() {
+      if (!this.moodboard) return;
+      let rafId = 0;
+      let lastEvent = null;
+
+      const process = () => {
+        rafId = 0;
+        const e = lastEvent;
+        if (!e || !hasFineHover() || !this.moodboard.classList.contains('is-landed')) return;
+
+        const moodRect = this.moodboard.getBoundingClientRect();
+        const inside = e.clientX >= moodRect.left && e.clientX <= moodRect.right &&
+            e.clientY >= moodRect.top && e.clientY <= moodRect.bottom;
+        const anyDragging = this.items.some((el) => el.classList.contains('is-dragging'));
+
+        // Movimiento mínimo del moodboard al hover: solo un leve agrandado, sin seguir al cursor
+        if (inside && !anyDragging && !prefersReducedMotion()) {
+          this._setMoodboardHover(0, 0, 1.012);
+        } else {
+          this._setMoodboardHover(0, 0, 1);
+        }
+
+        // La dispersión solo ocurre sobre la parte visible del moodboard (no sobre una polaroid)
+        if (!inside || e.target !== this.stage) return;
+
+        const stageRect = this.stage.getBoundingClientRect();
+        const px = e.clientX - stageRect.left;
+        const py = e.clientY - stageRect.top;
+        const reduced = prefersReducedMotion();
+
+        this.items.forEach((el) => {
+          if (el.classList.contains('is-dragging') ||
+              el.classList.contains('is-animating') ||
+              !el.classList.contains('is-landed')) return;
+
+          const cardW = el.offsetWidth || 260;
+          const cardH = el.offsetHeight || (cardW * (parseFloat(el.dataset.ratio) || 1.3913));
+          const ox = parseFloat(el.dataset.posX);
+          const oy = parseFloat(el.dataset.posY);
+          const rot = parseFloat(el.dataset.rot);
+
+          let dx = (ox + cardW / 2) - px;
+          let dy = (oy + cardH / 2) - py;
+          let dist = Math.hypot(dx, dy);
+          const radius = Math.max(cardW, cardH) * 0.85;
+          if (dist >= radius) return;
+          if (dist < 1) { dx = 0; dy = -1; dist = 1; }
+
+          // Paso chico por movimiento: el moodboard se descubre de a poco mientras se recorre con el cursor
+          const step = Math.max(6, (radius - dist) * 0.12);
+          const b = this._getDragBounds(stageRect.width, stageRect.height, cardW, cardH);
+          const newX = Math.max(b.minX, Math.min(b.maxX, Math.round(ox + (dx / dist) * step)));
+          const newY = Math.max(b.minY, Math.min(b.maxY, Math.round(oy + (dy / dist) * step)));
+          if (newX === ox && newY === oy) return;
+
+          el.style.transition = reduced ? 'none' : 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
+          el.style.transform = `translate3d(${newX}px, ${newY}px, 0) rotate(${rot}deg)`;
+          // PERSISTENCIA: quedan despejadas donde se movieron
+          el.dataset.posX = newX;
+          el.dataset.posY = newY;
+        });
+      };
+
+      this.stage.addEventListener('pointermove', (e) => {
+        lastEvent = e;
+        if (!rafId) rafId = requestAnimationFrame(process);
+      });
+
+      this.stage.addEventListener('pointerleave', () => {
+        lastEvent = null;
+        this._setMoodboardHover(0, 0, 1);
+      });
+    }
+
+    _setMoodboardHover(x, y, scale) {
+      if (!this.moodboard) return;
+      this.moodboard.style.setProperty('--mb-hover-x', `${x.toFixed(2)}px`);
+      this.moodboard.style.setProperty('--mb-hover-y', `${y.toFixed(2)}px`);
+      this.moodboard.style.setProperty('--mb-hover-scale', scale.toString());
+    }
+
+    /* --- Límites de arrastre: permiten despejar el moodboard central manteniendo cada polaroid alcanzable --- */
+    _getDragBounds(stageW, stageH, cardW, cardH) {
+      const overhangX = Math.round(cardW * 0.45);
+      const overhangY = Math.round(cardH * 0.32);
+      const minX = -overhangX;
+      const maxX = Math.max(minX, stageW - cardW + overhangX);
+      const minY = -overhangY;
+      const maxY = Math.max(minY, stageH - cardH + overhangY);
+      return { minX, maxX, minY, maxY };
+    }
+
     /* --- Drag & Drop: seguimiento 1:1 con límites cacheados, rubber-band e inercia interruptible --- */
     _bindDrag(el, _idx) {
       let startPX = 0, startPY = 0;
@@ -2828,10 +3039,11 @@
         const stageRect = this.stage.getBoundingClientRect();
         const cardW = el.offsetWidth || 260;
         const cardH = el.offsetHeight || (cardW * (parseFloat(el.dataset.ratio) || 1.3913));
-        minX = 8;
-        maxX = Math.max(minX, stageRect.width - cardW - 8);
-        minY = 8;
-        maxY = Math.max(minY, stageRect.height - cardH - 8);
+        const bounds = this._getDragBounds(stageRect.width, stageRect.height, cardW, cardH);
+        minX = bounds.minX;
+        maxX = bounds.maxX;
+        minY = bounds.minY;
+        maxY = bounds.maxY;
 
         // Si se atrapó a mitad de caída o transición, tomar su posición visual actual
         const matrix = new DOMMatrixReadOnly(getComputedStyle(el).transform);
@@ -2968,6 +3180,7 @@
           if (document.body.getAttribute('data-category') === 'sobre-mi' &&
               document.body.getAttribute('data-frame') === '2') {
             const layouts = this._calculateLayouts();
+            const stageRect = this.stage.getBoundingClientRect();
             this.items.forEach((el, i) => {
               const l = layouts[i];
               el.dataset.minX = l.minX;
@@ -2975,10 +3188,14 @@
               el.dataset.minY = l.minY;
               el.dataset.maxY = l.maxY;
 
+              const cardW = el.offsetWidth || 260;
+              const cardH = el.offsetHeight || (cardW * (parseFloat(el.dataset.ratio) || 1.3913));
+              const dragBounds = this._getDragBounds(stageRect.width, stageRect.height, cardW, cardH);
+
               const curX = parseFloat(el.dataset.posX || l.x);
               const curY = parseFloat(el.dataset.posY || l.y);
-              const newX = Math.max(l.minX, Math.min(l.maxX, curX));
-              const newY = Math.max(l.minY, Math.min(l.maxY, curY));
+              const newX = Math.max(dragBounds.minX, Math.min(dragBounds.maxX, curX));
+              const newY = Math.max(dragBounds.minY, Math.min(dragBounds.maxY, curY));
               el.dataset.posX = newX;
               el.dataset.posY = newY;
 
@@ -3830,9 +4047,54 @@
   }
 
   /* --------------------------------------------------------------------------
+   * 6B. CONTROLADOR DE MODAL NATIVO PARA CURRICULUM VITAE
+   * -------------------------------------------------------------------------- */
+  const initCvDialog = () => {
+    const dialog = document.getElementById('cvDialog');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+
+    const bodyEl = dialog.querySelector('.cv-dialog-body');
+
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-open-cv]');
+      if (!trigger || dialog.open) return;
+      if (bodyEl) bodyEl.scrollTop = 0;
+      dialog.showModal();
+    });
+
+    dialog.addEventListener('close', () => {
+      dialog.returnValue = '';
+    });
+
+    // Fallback de light-dismiss para navegadores sin soporte de closedby (ej. Safari)
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const isOutside = (e) => {
+        const rect = dialog.getBoundingClientRect();
+        return (
+          e.clientX < rect.left ||
+          e.clientX > rect.right ||
+          e.clientY < rect.top ||
+          e.clientY > rect.bottom
+        );
+      };
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (e) => {
+        pressedOutside = isOutside(e);
+      });
+      dialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && isOutside(e)) {
+          dialog.close();
+        }
+        pressedOutside = false;
+      });
+    }
+  };
+
+  /* --------------------------------------------------------------------------
    * 7. BOOTSTRAP DE LA APLICACIÓN
    * -------------------------------------------------------------------------- */  const init = () => {
     initLoadAnimation();
+    initCvDialog();
     new TechGrid('techGridCanvas');
     new ContinuousInkAnimation();
 

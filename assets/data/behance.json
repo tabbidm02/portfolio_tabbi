@@ -4,7 +4,7 @@
     "name": "Agustin Tabbita",
     "url": "https://www.behance.net/tabbidm02"
   },
-  "updatedAt": "2026-12-18T20:30:00Z",
+  "updatedAt": "2026-12-21T17:51:00.000Z",
   "projects": [
     {
       "id": "258383987",
@@ -30,9 +30,9 @@
         "isDark": true
       },
       "moduleGap": 0,
-      "coverUrl": "https://mir-s3-cdn-cf.behance.net/projects/808/13d714258383987.Y3JvcCwxMzgwLDEwODAsMjQ5LDA.jpg",
+      "coverUrl": "https://mir-s3-cdn-cf.behance.net/projects/808/68bb23258383987.Y3JvcCwxMDA3LDc4OCwxOTcsMA.png",
       "previewImages": [
-        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/127859258383987.6af5618a792ae.jpg",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/761743258383987.6b295c717af3d.png",
         "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/cf20ba258383987.6af5618a7a0e5.jpg",
         "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/efa5a1258383987.6af5618a7ae2f.jpg",
         "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/35125d258383987.6af5618a784b8.jpg"
@@ -40,8 +40,8 @@
       "modules": [
         {
           "type": "image",
-          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/127859258383987.6af5618a792ae.jpg",
-          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/127859258383987.6af5618a792ae.jpg",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/761743258383987.6b295c717af3d.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/761743258383987.6b295c717af3d.png",
           "width": 1400,
           "height": 788,
           "alt": "Fanzine La Juventud de Hierro — Portada y presentación"
@@ -88,8 +88,8 @@
         },
         {
           "type": "image",
-          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/939f2f258383987.6af5618a7b4ae.jpg",
-          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/939f2f258383987.6af5618a7b4ae.jpg",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/d61db7258383987.6b295c717a897.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/d61db7258383987.6b295c717a897.png",
           "width": 1400,
           "height": 788,
           "alt": "Fanzine La Juventud de Hierro — Detalle de puesta"

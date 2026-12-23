@@ -13,47 +13,50 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  /* Proporciones Desktop Frame 1 */
-  --margin-left-axis-f1: 4.58vw; /* ~88px en FHD */
-  --top-title-f1: 16.5vh;
-  --top-subtitle-f1: 43vh;
-  --top-author-f1: 61.5vh;
-
-  --width-title-f1: 56vw;
+  /* Proporciones Desktop Frame 1 (calculadas con aspect ratio real de los SVG para evitar solapamientos) */
+  --margin-left-axis-f1: clamp(28px, 4.58vw, 88px);
+  --top-title-f1: clamp(56px, 16dvh, 185px);
+  --width-title-f1: min(56vw, 96dvh, 1140px);
   --max-width-title-f1: 1140px;
-  --width-subtitle: 33vw;
+
+  --width-subtitle: min(33vw, 56dvh, 670px);
   --max-width-subtitle: 670px;
+  --top-subtitle-f1: calc(var(--top-title-f1) + var(--width-title-f1) * 203 / 856 + clamp(14px, 3dvh, 40px));
+  --top-author-f1: calc(var(--top-subtitle-f1) + var(--width-subtitle) * 70 / 500 + clamp(22px, 7.5dvh, 96px));
 
-  /* Proporciones Desktop Frame 2 (left: 1.2vw, top: 3.43vh) */
-  --margin-left-axis-f2: 1.2vw;  /* Más pegado a la izquierda */
-  --top-title-f2: 3.43vh;        /* ~37px en FHD */
-  --width-title-f2: 23vw;        /* ~442px en FHD */
-  --max-width-title-f2: 445px;
+  /* Proporciones Desktop Frame 2 */
+  --margin-left-axis-f2: clamp(14px, 1.4vw, 28px);
+  --top-title-f2: clamp(16px, 3.4dvh, 38px);
+  --width-title-f2: min(21vw, 38dvh, 420px);
+  --max-width-title-f2: 420px;
 
-  --top-categories-f2: 19.8vh;   /* Separado cómodamente del título */
+  --top-categories-f2: calc(var(--top-title-f2) + var(--width-title-f2) * 203 / 856 + clamp(24px, 5dvh, 64px));
 
-  /* Isotipo Esquina Inferior Derecha (Común a ambos frames) */
-  --pos-logo-right: 4.57vw;
-  --pos-logo-bottom: 4.5vh;
-  --width-logo: 3.5vw;
-  --max-width-logo: 67px;
-  --min-width-logo: 44px;
+  /* Isotipo Esquina Inferior Derecha (proporcional en todas las resoluciones) */
+  --pos-logo-right: clamp(20px, 2.8vw, 52px);
+  --pos-logo-bottom: clamp(16px, 3.2dvh, 38px);
+  --width-logo: clamp(26px, 2.2vw, 42px);
+  --max-width-logo: 42px;
+  --min-width-logo: 26px;
 
   /* Tipografía */
-  --font-size-author: clamp(1.25rem, 2.3vw, 44px);
-  --font-size-cat-active: clamp(1.2rem, 1.5vw, 28px);
-  --font-size-cat-inactive: clamp(0.9rem, 1.05vw, 20px);
-  --line-active-width: 64px;     /* Barra activa con mayor presencia jerárquica */
+  --font-size-author: clamp(1rem, min(2.2vw, 3.8dvh), 42px);
+  --font-size-cat-active: clamp(1.1rem, min(1.5vw, 2.6dvh), 28px);
+  --font-size-cat-inactive: clamp(0.88rem, min(1.05vw, 1.9dvh), 20px);
+  --line-active-width: clamp(42px, 3.4vw, 64px);
 
   /* Panel Lateral Derecho (Descripción) */
   --panel-delay: 0.6s;           /* Delay configurable antes de que aparezca el panel */
-  --panel-tab-protrusion: calc(100vh * 28 / 1079); /* Saliente de 28px en FHD según rectangulo nuevo.svg (solo Multimediales) */
-  --panel-tab-height: calc(100vh * 143 / 1079);    /* Alto de 143px de la pestaña en FHD */
-  --panel-body-pad-left: clamp(1.35rem, 1.7vw, 2rem);
-  --panel-width: 20vw;           /* Ancho estándar del panel */
-  --panel-max-width: 420px;
-  --panel-width-sobre-mi: clamp(420px, 30vw, 620px); /* Ancho exclusivo para 'Sobre mí' */
-  --panel-max-width-sobre-mi: 620px;
+  --panel-tab-protrusion: calc(100dvh * 28 / 1079); /* Saliente de 28px en FHD según rectangulo nuevo.svg (solo Multimediales) */
+  --panel-tab-height: calc(100dvh * 143 / 1079);    /* Alto de 143px de la pestaña en FHD */
+  --panel-body-pad-left: clamp(1.2rem, 1.7vw, 2rem);
+  --panel-width: clamp(270px, 21vw, 400px);         /* Ancho estándar del panel */
+  --panel-max-width: 400px;
+  --panel-width-sobre-mi: clamp(320px, 30vw, 560px); /* Ancho exclusivo para 'Sobre mí' */
+  --panel-max-width-sobre-mi: 560px;
+  --panel-width-contacto: clamp(340px, 34vw, 600px); /* Ancho editorial para 'Contacto' */
+  --panel-max-width-contacto: 600px;
+  --contacto-photo-opacity: 0.58; /* Opacidad ajustable de la foto de Contacto */
   --panel-color: #FFFEF6;        /* Crema claro del rectángulo */
 
   /* Escala de flyer al ser seleccionado */
@@ -66,8 +69,19 @@ body[data-category="sobre-mi"] {
   --panel-max-width: var(--panel-max-width-sobre-mi);
 }
 
-body[data-category="sobre-mi"] .panel-text-container {
+/* Ancho editorial para la categoría "Contacto" */
+body[data-category="contacto"] {
+  --panel-width: var(--panel-width-contacto);
+  --panel-max-width: var(--panel-max-width-contacto);
+}
+
+/* En Contacto, el padding inferior coincide con --pos-logo-bottom para alinear "Muchas gracias!" al centro vertical del isotipo */
+body[data-category="contacto"] .panel-text-container {
   padding-bottom: var(--pos-logo-bottom);
+}
+
+body[data-category="sobre-mi"] .panel-text-container {
+  padding-bottom: clamp(1.25rem, 3.2dvh, 2.75rem);
 }
 
 *, *::before, *::after {
@@ -120,8 +134,11 @@ a,
 
 .panel-drag-handle:focus-visible,
 .panel-btn-instagram:focus-visible,
-.panel-btn-behance:focus-visible {
-  outline-color: rgba(33, 33, 33, 0.75);
+.panel-btn-behance:focus-visible,
+.contacto-link:focus-visible {
+  outline: 2px solid rgba(33, 33, 33, 0.75);
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 
 /* Clases de accesibilidad */
@@ -426,7 +443,7 @@ body[data-frame="2"] .category-wrapper:nth-child(4) .category-item {
 .category-label {
   display: inline-block;
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(1.32rem, 1.56vw, 30px);
+  font-size: clamp(1.1rem, min(1.56vw, 2.8dvh), 30px);
   line-height: 1.22;
   transform-origin: left 72%;
   transition: 
@@ -440,7 +457,7 @@ body[data-frame="2"] .category-wrapper:nth-child(4) .category-item {
 .category-item:not(.is-active) .category-label {
   font-weight: 200;
   font-variation-settings: 'wght' 200;
-  opacity: 0.42;
+  opacity: 0.66;
   transform: scale(0.72) translateX(0);
 }
 
@@ -522,8 +539,8 @@ body[data-frame="2"] .category-active-line {
    ========================================================================== */
 .category-display {
   position: absolute;
-  left: 25.5vw;
-  right: calc(var(--panel-width) + 2.5vw);
+  left: clamp(200px, 23vw, 460px);
+  right: calc(min(var(--panel-width), var(--panel-max-width)) + 2vw);
   width: auto;
   top: 0;
   bottom: 0;
@@ -542,8 +559,8 @@ body[data-frame="2"] .category-active-line {
 
 /* Área de visualización expandida exclusivamente para Sobre Mí */
 body[data-category="sobre-mi"] .category-display {
-  left: clamp(140px, 11vw, 200px);
-  right: calc(var(--panel-width) + 1.2vw);
+  left: clamp(135px, 12vw, 210px);
+  right: calc(min(var(--panel-width), var(--panel-max-width)) + 1.2vw);
   top: 0;
   bottom: 0;
 }
@@ -551,7 +568,15 @@ body[data-category="sobre-mi"] .category-display {
 /* Área de Multimediales acoplada exactamente a ras (pegada) al borde izquierdo del panel crema derecho,
    aprovechando todo el ancho útil a la derecha de "PORTFOLIO" sin límite artificial de 960px */
 body[data-category="multimediales"] .category-display {
-  left: clamp(295px, 26.2vw, 505px);
+  left: clamp(220px, 23.5vw, 480px);
+  right: min(var(--panel-width), var(--panel-max-width));
+  top: 0;
+  bottom: 0;
+}
+
+/* Área de Contacto: foto acoplada a ras contra el borde izquierdo del panel crema derecho, de techo a piso */
+body[data-category="contacto"] .category-display {
+  left: clamp(220px, 23.5vw, 460px);
   right: min(var(--panel-width), var(--panel-max-width));
   top: 0;
   bottom: 0;
@@ -608,6 +633,164 @@ body[data-frame="2"] .category-display {
 }
 
 /* ==========================================================================
+   PANEL "CONTACTO": FOTOGRAFÍA A RAS DEL PANEL DERECHO + CANALES CON ICONOS
+   ========================================================================== */
+#panel-contacto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(100vw, 0, 0);
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.22s ease;
+  will-change: transform;
+}
+
+body.panel-open #panel-contacto.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.35s ease;
+}
+
+.contacto-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-color);
+}
+
+.contacto-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: var(--contacto-photo-opacity, 1);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  transition: opacity 0.4s ease;
+}
+
+/* Listado de canales de contacto dentro del panel derecho (#FFFEF6) */
+.contacto-list {
+  list-style: none;
+  margin: clamp(0.85rem, 1.9dvh, 1.5rem) 0 clamp(1rem, 2.4dvh, 2rem) 0;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.2rem, 0.55dvh, 0.45rem);
+}
+
+.contacto-item {
+  width: 100%;
+}
+
+.contacto-link {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1vw, 1rem);
+  padding: clamp(0.45rem, 0.85dvh, 0.68rem) 0;
+  color: #212121;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(33, 33, 33, 0.1);
+  transition:
+    transform 0.28s var(--ease-out-expo),
+    border-color 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.contacto-item:last-child .contacto-link {
+  border-bottom-color: transparent;
+}
+
+.contacto-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #242424;
+  border: 1px solid #242424;
+  color: #FFFFFF;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.contacto-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+
+.contacto-label {
+  font-size: clamp(0.68rem, 0.78vw, 11.5px);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(33, 33, 33, 0.55);
+  line-height: 1.2;
+}
+
+.contacto-value {
+  font-size: clamp(0.84rem, min(1vw, 1.65dvh), 16px);
+  font-weight: 400;
+  color: #212121;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contacto-link.is-placeholder {
+  cursor: default;
+  opacity: 0.68;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contacto-link:not(.is-placeholder):hover {
+    transform: translateX(5px);
+    border-bottom-color: rgba(33, 33, 33, 0.35);
+  }
+
+  .contacto-link:not(.is-placeholder):hover .contacto-icon {
+    background-color: transparent;
+    border-color: #242424;
+    color: #212121;
+  }
+}
+
+.contacto-thanks {
+  margin-top: auto !important;
+  margin-bottom: 0 !important;
+  padding: 0 calc(var(--width-logo) + var(--pos-logo-right)) 0 0;
+  min-height: calc(var(--width-logo) * 1.03);
+  display: flex;
+  align-items: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.15rem, min(1.5vw, 2.5dvh), 26px);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: #212121;
+  opacity: 0.9;
+}
+
+/* ==========================================================================
    PANEL "SOBRE MÍ": TIRADA DE POLAROIDS SOBRE LA MESA
    ========================================================================== */
 
@@ -619,12 +802,83 @@ body[data-frame="2"] .category-display {
   overflow: visible;
 }
 
+/* Moodboard estilo Polaroid fijo al fondo de la mesa (debajo de todas las polaroids, inmóvil tras aterrizar) */
+.polaroids-moodboard {
+  --moodboard-y: -50%;
+  --moodboard-rot: -1.5deg;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(76%, 60dvh, 650px);
+  aspect-ratio: 1000 / 1260;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.62));
+  opacity: 0;
+  transform: translate3d(-50%, var(--moodboard-y), 0) rotate(var(--moodboard-rot)) translateY(-125vh);
+  /* Movimiento mínimo al hover (propiedades individuales, independientes de la caída) */
+  translate: var(--mb-hover-x, 0px) var(--mb-hover-y, 0px);
+  scale: var(--mb-hover-scale, 1);
+  transition: none;
+}
+
+.polaroids-moodboard.is-animating {
+  will-change: transform;
+}
+
+.polaroids-moodboard.is-landed {
+  opacity: 1;
+  transform: translate3d(-50%, var(--moodboard-y), 0) rotate(var(--moodboard-rot));
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.15s ease,
+    translate 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    scale 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.polaroids-moodboard.is-instant {
+  transition: none;
+}
+
+.polaroids-moodboard-photo {
+  position: absolute;
+  top: 2.222%;
+  left: 2.8%;
+  width: 94.4%;
+  height: 93.651%;
+  overflow: hidden;
+  background-color: #181818;
+}
+
+.polaroids-moodboard-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.polaroids-moodboard-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
 /* Stage: ocupa todo el panel central y actúa como "mesa" amplia */
 .polaroids-stage {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  z-index: 2;
   overflow: visible;
   pointer-events: auto;
 }
@@ -632,7 +886,7 @@ body[data-frame="2"] .category-display {
 /* Polaroid individual */
 .polaroid-item {
   position: absolute;
-  width: clamp(245px, 21vw, 350px);
+  width: clamp(175px, min(19vw, 30dvh), 335px);
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
@@ -890,10 +1144,10 @@ body[data-frame="2"] .category-display {
    ========================================================================== */
 .flyer-lightbox {
   position: fixed;
-  top: 4vh;
-  bottom: 4vh;
-  left: 22.5vw;
-  right: calc(var(--panel-width, 20vw) + 2.5vw);
+  top: 4dvh;
+  bottom: 4dvh;
+  left: clamp(200px, 22vw, 440px);
+  right: calc(min(var(--panel-width, 21vw), var(--panel-max-width, 400px)) + 2vw);
   z-index: 70;
   display: flex;
   align-items: center;
@@ -939,8 +1193,8 @@ body[data-frame="2"] .category-display {
   display: block;
   width: auto;
   height: auto;
-  max-width: calc(100vw - 25vw - var(--panel-width, 20vw));
-  max-height: 86vh;
+  max-width: calc(100vw - clamp(200px, 22vw, 440px) - min(var(--panel-width, 21vw), var(--panel-max-width, 400px)) - 4vw);
+  max-height: 86dvh;
   object-fit: contain;
   user-select: none;
   -webkit-user-select: none;
@@ -1320,7 +1574,7 @@ body.panel-open .description-panel {
 .description-text-inner {
   min-height: 100%;
   box-sizing: border-box;
-  padding: clamp(3rem, 4.5vh, 4rem) clamp(1.75rem, 2.2vw, 2.75rem) calc(var(--pos-logo-bottom) + clamp(4.75rem, 9vh, 6.5rem)) clamp(1.75rem, 2.2vw, 2.75rem);
+  padding: clamp(1.4rem, 3.6dvh, 3.5rem) clamp(1.35rem, 2.1vw, 2.5rem) calc(var(--pos-logo-bottom) + clamp(3rem, 6.5dvh, 5rem)) clamp(1.35rem, 2.1vw, 2.5rem);
   color: #212121;
   font-family: 'Montserrat', sans-serif;
   display: flex;
@@ -1356,13 +1610,13 @@ body.panel-open .description-panel {
 .panel-category-title,
 .desc-title {
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(1.8rem, 2.2vw, 38px);
+  font-size: clamp(1.35rem, min(2vw, 3.4dvh), 36px);
   font-weight: 300;
   line-height: 1.15;
   color: #212121;
   letter-spacing: -0.015em;
   text-wrap: balance;
-  margin-bottom: 1.2rem;
+  margin-bottom: clamp(0.65rem, 1.5dvh, 1.2rem);
   margin-left: 0;
 }
 
@@ -1372,16 +1626,16 @@ body.panel-open .description-panel {
   height: 2px;
   background-color: #212121;
   border-radius: 999px;
-  margin-bottom: 1.8rem;
+  margin-bottom: clamp(0.8rem, 1.8dvh, 1.6rem);
   margin-left: 0;
   opacity: 0.75;
 }
 
 .panel-category-desc,
 .desc-paragraph {
-  font-size: clamp(0.9rem, 1vw, 16px);
+  font-size: clamp(0.78rem, min(0.95vw, 1.55dvh), 15.5px);
   font-weight: 300;
-  line-height: 1.75;
+  line-height: 1.62;
   color: #212121;
   opacity: 0.85;
   display: flex;
@@ -1391,8 +1645,8 @@ body.panel-open .description-panel {
 }
 
 .panel-category-desc p {
-  margin: 0 0 1.15rem 0;
-  line-height: 1.75;
+  margin: 0 0 clamp(0.55rem, 1.2dvh, 1.05rem) 0;
+  line-height: inherit;
 }
 
 .panel-category-desc p:last-child {
@@ -1405,19 +1659,19 @@ body.panel-open .description-panel {
    ========================================================================== */
 .apps-section {
   margin-top: auto;
-  padding-top: clamp(2rem, 3.5vh, 3.5rem);
+  padding-top: clamp(0.9rem, 2.2dvh, 2.5rem);
   width: 100%;
   box-sizing: border-box;
 }
 
 .apps-title {
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(0.9rem, 1vw, 16px);
+  font-size: clamp(0.78rem, min(0.95vw, 1.55dvh), 15.5px);
   font-weight: 300;
-  line-height: 1.5;
+  line-height: 1.45;
   color: #212121;
   opacity: 0.85;
-  margin: 0 0 0.75rem 0 !important;
+  margin: 0 0 clamp(0.4rem, 0.9dvh, 0.75rem) 0 !important;
   padding: 0;
   text-align: left;
   letter-spacing: normal;
@@ -1426,11 +1680,11 @@ body.panel-open .description-panel {
 .software-list {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 calc(var(--width-logo) + 1.5rem) 0 0;
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: clamp(0.15rem, 0.35dvh, 0.35rem);
 }
 
 .software-item {
@@ -1472,9 +1726,9 @@ body.panel-open .description-panel {
 
 .software-name {
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(0.9rem, 1vw, 16px);
+  font-size: clamp(0.78rem, min(0.95vw, 1.55dvh), 15.5px);
   font-weight: 500;
-  line-height: 1.5;
+  line-height: 1.4;
   letter-spacing: normal;
   color: var(--sw-color);
 }
@@ -1498,11 +1752,12 @@ body.panel-open .description-panel {
   text-decoration: none;
   text-transform: lowercase;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid #242424;
   box-shadow: none;
   transition: 
-    background-color 0.16s ease-out,
-    border-color 0.16s ease-out,
+    background-color 0.2s ease-out,
+    border-color 0.2s ease-out,
+    color 0.2s ease-out,
     transform 0.12s ease-out;
   cursor: pointer;
   user-select: none;
@@ -1510,9 +1765,9 @@ body.panel-open .description-panel {
 
 @media (hover: hover) and (pointer: fine) {
   .panel-btn-instagram:hover {
-    background-color: #383838;
-    border-color: rgba(255, 255, 255, 0.18);
-    color: #FFFFFF;
+    background-color: transparent;
+    border-color: #242424;
+    color: #212121;
     box-shadow: none;
   }
 }
@@ -1542,6 +1797,256 @@ body.panel-open .description-panel {
 .panel-btn-instagram .btn-ig-text {
   display: inline-block;
   line-height: 1;
+}
+
+/* Botón de Curriculum Vitae en Sobre mí (misma estética plana y minimalista que Instagram) */
+.panel-btn-cv {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  margin-top: clamp(0.65rem, 1.5dvh, 1.2rem);
+  padding: clamp(0.7rem, 1.3dvh, 0.92rem) 1.2rem;
+  background-color: #242424;
+  color: #FFFFFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.82rem, 0.9vw, 14px);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  text-transform: lowercase;
+  border-radius: 10px;
+  border: 1px solid #242424;
+  box-shadow: none;
+  transition:
+    background-color 0.2s ease-out,
+    border-color 0.2s ease-out,
+    color 0.2s ease-out,
+    transform 0.12s ease-out;
+  cursor: pointer;
+  user-select: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .panel-btn-cv:hover {
+    background-color: transparent;
+    border-color: #242424;
+    color: #212121;
+  }
+}
+
+.panel-btn-cv:active {
+  background-color: #1a1a1a;
+  color: #FFFFFF;
+  transform: scale(0.98);
+}
+
+.panel-btn-cv:focus-visible {
+  outline: 2px solid #212121;
+  outline-offset: 3px;
+}
+
+.panel-btn-cv .btn-cv-icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.panel-btn-cv .btn-cv-icon {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.panel-btn-cv .btn-cv-text {
+  display: inline-block;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   POPUP / MODAL NATIVO DEL CURRICULUM VITAE (<dialog>)
+   ========================================================================== */
+.cv-dialog {
+  padding: 0;
+  margin: auto;
+  width: min(92vw, 760px);
+  max-width: min(92vw, 760px);
+  max-height: 92dvh;
+  border: 1px solid rgba(255, 254, 246, 0.16);
+  border-radius: 12px;
+  background-color: #181818;
+  color: #FFFEF6;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 28px 80px rgba(0, 0, 0, 0.85),
+    0 10px 28px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.cv-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.cv-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.cv-dialog::backdrop {
+  background-color: rgba(14, 14, 14, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.cv-dialog-surface {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 92dvh;
+  min-height: 0;
+}
+
+.cv-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background-color: #181818;
+  border-bottom: 1px solid rgba(255, 254, 246, 0.1);
+  flex-shrink: 0;
+}
+
+.cv-dialog-title {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.95rem, 1.1vw, 17px);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  color: #FFFEF6;
+}
+
+.cv-dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cv-dialog-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 254, 246, 0.24);
+  background-color: transparent;
+  color: #FFFEF6;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12.5px;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  text-transform: lowercase;
+  transition:
+    background-color 0.2s ease-out,
+    border-color 0.2s ease-out,
+    color 0.2s ease-out,
+    transform 0.12s ease-out;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cv-dialog-download:hover {
+    background-color: #FFFEF6;
+    border-color: #FFFEF6;
+    color: #212121;
+  }
+}
+
+.cv-dialog-download:active {
+  transform: scale(0.97);
+}
+
+.cv-dialog-download:focus-visible,
+.cv-dialog-close:focus-visible {
+  outline: 2px solid #FFFEF6;
+  outline-offset: 2px;
+}
+
+.cv-dialog-close-form {
+  margin: 0;
+  display: flex;
+}
+
+.cv-dialog-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 254, 246, 0.16);
+  background-color: transparent;
+  color: #FFFEF6;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease-out,
+    border-color 0.2s ease-out,
+    transform 0.12s ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cv-dialog-close:hover {
+    background-color: rgba(255, 254, 246, 0.12);
+    border-color: rgba(255, 254, 246, 0.35);
+  }
+}
+
+.cv-dialog-close:active {
+  transform: scale(0.95);
+}
+
+.cv-dialog-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  background-color: #141414;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 254, 246, 0.22) transparent;
+}
+
+.cv-dialog-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cv-dialog-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cv-dialog-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 254, 246, 0.22);
+  border-radius: 4px;
+}
+
+.cv-dialog-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
 }
 
 /* ==========================================================================
@@ -2100,10 +2605,11 @@ body.panel-open .description-panel {
   text-decoration: none;
   text-transform: lowercase;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid #242424;
   transition:
-    background-color 0.16s ease-out,
-    border-color 0.16s ease-out,
+    background-color 0.2s ease-out,
+    border-color 0.2s ease-out,
+    color 0.2s ease-out,
     transform 0.12s ease-out;
   cursor: pointer;
   user-select: none;
@@ -2111,9 +2617,9 @@ body.panel-open .description-panel {
 
 @media (hover: hover) and (pointer: fine) {
   .panel-btn-behance:hover {
-    background-color: #383838;
-    border-color: rgba(255, 255, 255, 0.18);
-    color: #FFFFFF;
+    background-color: transparent;
+    border-color: #242424;
+    color: #212121;
   }
 }
 
@@ -2130,63 +2636,82 @@ body.panel-open .description-panel {
 }
 
 /* ==========================================================================
+   RESPONSIVIDAD: NOTEBOOKS / VIEWPORTS BAJOS (<= 780px alto en Desktop)
+   Ajusta interlineado para que Sobre mí entre holgado sin recortes ni scroll forzado
+   ========================================================================== */
+@media (max-height: 780px) and (min-width: 769px) {
+  .panel-category-desc,
+  .desc-paragraph {
+    line-height: 1.48;
+  }
+
+  .software-name {
+    line-height: 1.32;
+  }
+}
+
+/* ==========================================================================
    RESPONSIVIDAD: TABLETS (<= 1024px)
    ========================================================================== */
 @media (max-width: 1024px) {
   :root {
-    --margin-left-axis-f1: 6vw;
-    --width-title-f1: 56vw;
-    --width-subtitle: 34vw;
-    --font-size-author: clamp(1.1rem, 2.8vw, 32px);
+    --margin-left-axis-f1: clamp(24px, 5.5vw, 56px);
+    --width-title-f1: min(58vw, 90dvh, 620px);
+    --width-subtitle: min(35vw, 54dvh, 380px);
+    --font-size-author: clamp(1rem, min(2.6vw, 3.6dvh), 30px);
 
-    --margin-left-axis-f2: 4vw;
-    --width-title-f2: 29.5vw;
-    --top-categories-f2: 13.8vh;
-    --font-size-cat-active: 30px;
-    --font-size-cat-inactive: 20px;
-    --panel-width: 25vw;
-    --panel-max-width: 420px;
-    --panel-width-sobre-mi: clamp(340px, 34vw, 460px);
-    --panel-max-width-sobre-mi: 460px;
+    --margin-left-axis-f2: clamp(16px, 3vw, 32px);
+    --width-title-f2: min(26vw, 34dvh, 280px);
+    --max-width-title-f2: 280px;
+    --top-categories-f2: calc(var(--top-title-f2) + var(--width-title-f2) * 203 / 856 + clamp(18px, 3.8dvh, 40px));
+    --font-size-cat-active: clamp(1.1rem, 2.4vw, 24px);
+    --font-size-cat-inactive: clamp(0.88rem, 1.8vw, 18px);
+    --panel-width: clamp(250px, 27vw, 340px);
+    --panel-max-width: 340px;
+    --panel-width-sobre-mi: clamp(290px, 35vw, 400px);
+    --panel-max-width-sobre-mi: 400px;
+    --panel-width-contacto: clamp(300px, 36vw, 420px);
+    --panel-max-width-contacto: 420px;
     --flyer-selected-scale: 1.55;
   }
 
   .category-display {
-    left: 26vw;
-    right: calc(var(--panel-width) + 2vw);
+    left: clamp(175px, 24vw, 250px);
+    right: calc(min(var(--panel-width), var(--panel-max-width)) + 1.8vw);
     width: auto;
   }
 
   body[data-category="sobre-mi"] .category-display {
-    left: clamp(120px, 13vw, 170px);
-    right: calc(var(--panel-width) + 1vw);
+    left: clamp(120px, 13vw, 165px);
+    right: calc(min(var(--panel-width), var(--panel-max-width)) + 1vw);
     top: 0;
     bottom: 0;
   }
 
-  body[data-category="multimediales"] .category-display {
-    left: 28vw;
+  body[data-category="multimediales"] .category-display,
+  body[data-category="contacto"] .category-display {
+    left: clamp(190px, 26vw, 270px);
     right: min(var(--panel-width), var(--panel-max-width));
     top: 0;
     bottom: 0;
   }
 
   .flyers-col-2 {
-    padding-top: clamp(100px, 14vh, 160px);
+    padding-top: clamp(90px, 13dvh, 150px);
   }
 
   .flyers-col-3 {
-    padding-top: clamp(50px, 7vh, 80px);
+    padding-top: clamp(45px, 6.5dvh, 75px);
   }
 
   .flyer-lightbox {
-    left: 25vw;
-    right: calc(var(--panel-width, 25vw) + 2vw);
+    left: clamp(175px, 24vw, 250px);
+    right: calc(min(var(--panel-width, 27vw), var(--panel-max-width, 340px)) + 1.8vw);
   }
 
   .flyer-lightbox-img {
-    max-width: calc(100vw - 27vw - var(--panel-width, 25vw));
-    max-height: 84vh;
+    max-width: calc(100vw - clamp(175px, 24vw, 250px) - min(var(--panel-width, 27vw), var(--panel-max-width, 340px)) - 3.6vw);
+    max-height: 84dvh;
   }
 }
 
@@ -2196,27 +2721,27 @@ body.panel-open .description-panel {
 @media (max-width: 768px) {
   :root {
     --margin-left-axis-f1: 8.8vw;
-    --top-title-f1: 19.3vh;
-    --top-subtitle-f1: 30.2vh;
-    --top-author-f1: 40.1vh;
-    --width-title-f1: 84vw;
+    --top-title-f1: clamp(52px, 18.5dvh, 175px);
+    --width-title-f1: min(84vw, 82dvh, 380px);
     --max-width-title-f1: 380px;
-    --width-subtitle: 49.2vw;
+    --width-subtitle: min(49.2vw, 48dvh, 230px);
     --max-width-subtitle: 230px;
+    --top-subtitle-f1: calc(var(--top-title-f1) + var(--width-title-f1) * 203 / 856 + clamp(12px, 2.5dvh, 28px));
+    --top-author-f1: calc(var(--top-subtitle-f1) + var(--width-subtitle) * 70 / 500 + clamp(18px, 4.5dvh, 48px));
     --font-size-author: clamp(0.95rem, 4.2vw, 17px);
 
     --pos-logo-right: 5.5vw;
-    --pos-logo-bottom: 2vh;
-    --width-logo: 34px;
-    --max-width-logo: 34px;
-    --min-width-logo: 30px;
+    --pos-logo-bottom: 2dvh;
+    --width-logo: 24px;
+    --max-width-logo: 24px;
+    --min-width-logo: 24px;
 
     /* Frame 2 Mobile */
     --margin-left-axis-f2: 6vw;
-    --top-title-f2: 2.5vh;
-    --width-title-f2: 48vw;
-    --max-width-title-f2: 218px;
-    --top-categories-f2: 10vh;
+    --top-title-f2: clamp(14px, 2.4dvh, 24px);
+    --width-title-f2: min(46vw, 210px);
+    --max-width-title-f2: 210px;
+    --top-categories-f2: calc(var(--top-title-f2) + var(--width-title-f2) * 203 / 856 + clamp(10px, 2dvh, 18px));
     --font-size-cat-active: clamp(1rem, 4vw, 18px);
     --font-size-cat-inactive: clamp(0.88rem, 3.6vw, 16px);
     --line-active-width: 32px;
@@ -2234,7 +2759,7 @@ body.panel-open .description-panel {
      -------------------------------------------------------------------------- */
   .categories-nav {
     position: absolute;
-    top: calc(9.5vh + env(safe-area-inset-top, 0px));
+    top: calc(var(--top-categories-f2) + env(safe-area-inset-top, 0px));
     left: 0;
     width: 100vw;
     height: auto;
@@ -2320,12 +2845,28 @@ body.panel-open .description-panel {
      -------------------------------------------------------------------------- */
   .category-display,
   body[data-category="sobre-mi"] .category-display,
-  body[data-category="multimediales"] .category-display {
+  body[data-category="multimediales"] .category-display,
+  body[data-category="contacto"] .category-display {
     left: 4vw !important;
     right: 4vw !important;
-    top: 16vh !important;
+    top: calc(var(--top-categories-f2) + env(safe-area-inset-top, 0px) + 56px) !important;
     bottom: 0 !important;
     width: auto !important;
+  }
+
+  body[data-category="contacto"] .category-display {
+    left: 0 !important;
+    right: 0 !important;
+  }
+
+  .contacto-link {
+    min-height: 44px;
+    padding: 0.45rem 0;
+  }
+
+  .contacto-icon {
+    width: 32px;
+    height: 32px;
   }
 
   /* Adaptación de carpetas Marfil y visor de Behance en Mobile */
@@ -2621,6 +3162,33 @@ body.panel-open .description-panel {
     font-size: 13px !important;
   }
 
+  .panel-btn-cv {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-top: 1.05rem !important;
+    padding: 0.72rem 1rem !important;
+    font-size: 13px !important;
+  }
+
+  .cv-dialog {
+    width: 94vw;
+    max-width: 94vw;
+    max-height: 90dvh;
+    border-radius: 10px;
+  }
+
+  .cv-dialog-surface {
+    max-height: 90dvh;
+  }
+
+  .cv-dialog-header {
+    padding: 12px 14px;
+  }
+
+  .cv-dialog-body {
+    padding: 10px;
+  }
+
   .apps-section {
     margin-top: 1.35rem !important;
     padding-top: 0 !important;
@@ -2632,6 +3200,7 @@ body.panel-open .description-panel {
 
   .software-list {
     gap: 0.25rem !important;
+    padding-right: 44px !important;
   }
 
   .software-name {
@@ -2716,10 +3285,10 @@ body.panel-open .description-panel {
     position: fixed !important;
     right: 5.5vw !important;
     bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
-    width: 32px !important;
-    height: 33px !important;
-    max-width: 32px !important;
-    min-width: 32px !important;
+    width: 24px !important;
+    height: 25px !important;
+    max-width: 24px !important;
+    min-width: 24px !important;
     z-index: 250 !important;
     pointer-events: none !important;
     display: block !important;
@@ -2727,8 +3296,8 @@ body.panel-open .description-panel {
 
   .hero-logo-link {
     display: block !important;
-    width: 32px !important;
-    height: 33px !important;
+    width: 24px !important;
+    height: 25px !important;
     position: relative !important;
   }
 
@@ -2737,8 +3306,8 @@ body.panel-open .description-panel {
     position: absolute !important;
     top: 0 !important;
     left: 0 !important;
-    width: 32px !important;
-    height: 33px !important;
+    width: 24px !important;
+    height: 25px !important;
     display: block !important;
     transform: translateY(0%) !important;
     will-change: opacity, transform;
@@ -2780,6 +3349,15 @@ body.panel-open .description-panel {
     pointer-events: none !important;
   }
 
+  /* Moodboard Polaroid fijo en mobile: detrás de las polaroids sobre la zona visible de la mesa */
+  .polaroids-moodboard {
+    --moodboard-y: 0%;
+    --moodboard-rot: -1.2deg;
+    top: clamp(12px, 3dvh, 26px);
+    left: 50%;
+    width: min(88%, 43dvh, 345px);
+  }
+
   /* Polaroids en Sobre mí adaptadas para mobile (ampliadas para gran legibilidad y presencia) */
   .polaroid-item {
     width: clamp(205px, 60vw, 255px) !important;
@@ -2806,5 +3384,170 @@ body.panel-open .description-panel {
   .mm-folder.is-open .mm-folder-flap {
     transform: none !important;
     opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   AJUSTES UX (revisión Impeccable): cierre de lightbox y menú mobile
+   ========================================================================== */
+
+/* Botón de cierre del lightbox de flyers (arriba a la derecha); el contador pasa a la izquierda */
+.flyer-lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 6;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(18, 18, 18, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.14s ease-out, border-color 0.16s ease;
+}
+
+.flyer-lightbox-close:active {
+  transform: scale(0.92);
+}
+
+.flyer-lightbox-close:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .flyer-lightbox-close:hover {
+    background: rgba(34, 34, 34, 0.92);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+}
+
+.flyer-lightbox-counter {
+  right: auto;
+  left: 12px;
+}
+
+@media (max-width: 768px) {
+  .flyer-lightbox-close {
+    width: 44px;
+    height: 44px;
+    top: 8px;
+    right: 8px;
+  }
+
+  /* Menú de categorías: entran las 4 opciones en 360-430px sin cortar "Contacto" */
+  .categories-list {
+    gap: clamp(12px, 4vw, 20px);
+    padding-left: 5vw;
+    padding-right: 5vw;
+  }
+
+  .category-label {
+    font-size: clamp(0.98rem, 4.1vw, 18px);
+  }
+}
+
+/* ==========================================================================
+   PISTA DE SCROLL EN EL HERO (Frame 1): aparece a los 2.5s, sutil
+   ========================================================================== */
+.hero-scroll-hint-wrapper {
+  top: auto;
+  bottom: clamp(24px, 6dvh, 56px);
+  left: 0;
+  overflow: visible;
+}
+
+.hero-scroll-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px 0 0;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.9s ease 2.5s;
+}
+
+body.loaded .hero-scroll-hint {
+  opacity: 0.62;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-scroll-hint:hover {
+    opacity: 0.95;
+    transition-delay: 0s;
+  }
+}
+
+.hero-scroll-hint:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.78);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.hero-scroll-hint-mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .hero-scroll-hint-desktop {
+    display: none;
+  }
+
+  .hero-scroll-hint-mobile {
+    display: inline;
+  }
+}
+
+.hero-scroll-hint-arrow {
+  animation: heroHintNudge 1.8s ease-in-out 3.4s infinite;
+}
+
+@keyframes heroHintNudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-hint-arrow {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   AJUSTES UX (revisión Impeccable): estabilidad de viewport y legibilidad
+   ========================================================================== */
+
+/* overflow: clip impide incluso el scroll programático (foco, scrollTo) que corría el título fuera de pantalla en mobile */
+@supports (overflow: clip) {
+  html,
+  body,
+  .portfolio-app {
+    overflow: clip;
+  }
+}
+
+/* Texto del panel crema (desktop): un poco más grande y firme (Montserrat variable admite pesos intermedios) */
+@media (min-width: 769px) {
+  .panel-category-desc,
+  .desc-paragraph,
+  .apps-title {
+    font-size: clamp(0.84rem, min(1vw, 1.65dvh), 16px);
+    font-weight: 380;
+    opacity: 0.92;
   }
 }
