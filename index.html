@@ -22,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200..600&display=swap" rel="stylesheet">
 
   <!-- Estilos principales con cache-busting -->
-  <link rel="stylesheet" href="css/style.css?v=4.9">
+  <link rel="stylesheet" href="css/style.css?v=6.5">
 </head>
 
 <body data-frame="1" data-category="sobre-mi">
@@ -65,6 +65,16 @@
         <p class="hero-author">
           by Agustin Tabbita
         </p>
+      </div>
+
+      <!-- Pista para avanzar al Frame 2 (aparece unos segundos después de cargar; el clic también avanza) -->
+      <div class="hero-item hero-scroll-hint-wrapper">
+        <button type="button" class="hero-scroll-hint" id="heroScrollHint" aria-label="Ver el portfolio">
+          <svg class="hero-scroll-hint-arrow" width="14" height="18" viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="1" x2="7" y2="16"></line>
+            <polyline points="2 11 7 16 12 11"></polyline>
+          </svg>
+        </button>
       </div>
     </div>
 
@@ -116,6 +126,25 @@
     <main class="category-display" id="categoryDisplay" aria-live="polite">
       <!-- 1. Sobre mi (Activa por defecto) -->
       <section class="category-panel is-active" id="panel-sobre-mi" role="tabpanel" aria-labelledby="tab-sobre-mi">
+        <figure class="polaroids-moodboard" id="polaroidsMoodboard">
+          <div class="polaroids-moodboard-photo">
+            <img src="assets/polaroids/moodboard.webp" width="1024" height="1280" alt="Moodboard personal de Agustin Tabbita" decoding="async" loading="eager" draggable="false">
+          </div>
+          <svg class="polaroids-moodboard-frame" viewBox="0 0 1000 1260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Papel Polaroid (#F2F2F2) con marco fino y ventana transparente exacta 4:5 (944x1180) -->
+            <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M6 7 L994 4 L996 1254 L4 1256 Z M28 28 L972 28 L972 1208 L28 1208 Z"
+              fill="#F2F2F2" />
+            <!-- Sombra interna sutil en el borde superior e izquierdo de la foto -->
+            <path d="M28 28 L972 28 L972 37 L37 37 L37 1208 L28 1208 Z" fill="rgba(0, 0, 0, 0.22)" />
+            <!-- Trazo negro orgánico exterior -->
+            <path d="M6 7 C335 5 665 6 994 4 C995 420 995 838 996 1254 C666 1255 334 1257 4 1256 C5 840 7 423 6 7 Z"
+              stroke="#000000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+            <!-- Trazo negro orgánico de la ventana interior -->
+            <path d="M28 28 C343 27 657 29 972 28 C973 421 971 815 972 1208 C657 1207 343 1209 28 1208 C27 815 29 421 28 28 Z"
+              stroke="#000000" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" />
+          </svg>
+        </figure>
         <div class="polaroids-stage" id="polaroidsStage"></div>
       </section>
 
@@ -137,9 +166,11 @@
 
       <!-- 4. Contacto -->
       <section class="category-panel" id="panel-contacto" role="tabpanel" aria-labelledby="tab-contacto">
-        <div class="category-panel-placeholder" data-panel="contacto">
-          <span class="in-progress-label">EN PROCESO</span>
-        </div>
+        <figure class="contacto-stage" id="contactoStage">
+          <img src="assets/contacto-setup.webp" width="1200" height="1600"
+            alt="Espacio de trabajo de Agustin Tabbita" class="contacto-photo"
+            decoding="async" loading="lazy" draggable="false">
+        </figure>
       </section>
     </main>
 
@@ -170,13 +201,25 @@
               innovador para hacer.
             </p>
             <p>
-              Me gustan mucho los videojuegos, la musica y el cine. No me encasillo en un solo genero, siento que todo
+              Me gustan mucho los videojuegos, la música y el cine. No me encasillo en un solo género, siento que todo
               tiene algo bueno para ofrecer.
             </p>
             <p>
               Por ese mismo motivo creo que Diseño Multimedial es la carrera perfecta para mí, y es un poco lo que
               demuestro en este portfolio.
             </p>
+            <button type="button" class="panel-btn-cv" data-open-cv aria-haspopup="dialog" aria-controls="cvDialog">
+              <span class="btn-cv-icon-box" aria-hidden="true">
+                <svg class="btn-cv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <line x1="10" y1="9" x2="8" y2="9"></line>
+                </svg>
+              </span>
+              <span class="btn-cv-text">ver curriculum vitae</span>
+            </button>
             <div class="apps-section">
               <p class="apps-title">Softwares en los cuales me destaco</p>
               <ul class="software-list">
@@ -190,16 +233,16 @@
                   <span class="software-name">Figma</span>
                 </li>
                 <li class="software-item" data-software="illustrator">
-                  <span class="software-name">Illustrator</span>
+                  <span class="software-name">Adobe Illustrator</span>
                 </li>
                 <li class="software-item" data-software="premiere">
-                  <span class="software-name">Premiere</span>
+                  <span class="software-name">Adobe Premiere Pro</span>
                 </li>
                 <li class="software-item" data-software="audition">
                   <span class="software-name">Adobe Audition</span>
                 </li>
                 <li class="software-item" data-software="antigravity">
-                  <span class="software-name">Antigravity</span>
+                  <span class="software-name">Google Antigravity</span>
                 </li>
               </ul>
             </div>
@@ -217,8 +260,40 @@
     </aside>
   </div>
 
+  <!-- Popup / Modal nativo del Curriculum Vitae -->
+  <dialog id="cvDialog" class="cv-dialog" closedby="any" aria-labelledby="cvDialogTitle">
+    <div class="cv-dialog-surface">
+      <header class="cv-dialog-header">
+        <h1 id="cvDialogTitle" class="cv-dialog-title">Curriculum Vitae</h1>
+        <div class="cv-dialog-actions">
+          <a href="assets/cv-agustin-tabbita.pdf" download="CV - Agustin Tabbita.pdf" class="cv-dialog-download">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>descargar pdf</span>
+          </a>
+          <form method="dialog" class="cv-dialog-close-form">
+            <button type="submit" class="cv-dialog-close" aria-label="Cerrar Curriculum Vitae" autofocus>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </header>
+      <div class="cv-dialog-body">
+        <img src="assets/cv-agustin-tabbita.webp" width="1786" height="2526"
+          alt="Curriculum Vitae de Agustin Tabbita" class="cv-dialog-img"
+          decoding="async" loading="lazy" draggable="false">
+      </div>
+    </div>
+  </dialog>
+
   <!-- Script modular con cache-busting -->
-  <script src="js/main.js?v=4.6"></script>
+  <script src="js/main.js?v=5.9"></script>
 </body>
 
 </html>
