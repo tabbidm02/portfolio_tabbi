@@ -72,6 +72,96 @@
   // Respaldo instantáneo (0ms y compatible incluso abriendo index.html en file://)
   const FALLBACK_BEHANCE_PROJECTS = [
     {
+      id: "260393023",
+      title: "Laguna Mapping",
+      tabTitle: "Laguna Mapping",
+      url: "https://www.behance.net/gallery/260393023/Laguna-Mapping",
+      publishedIso: "2026-12-24",
+      publishedLabel: "Diciembre 2026",
+      description: "Trabajo final de la materia Tecno 3, en la cual realizamos un mapping interactivo de una laguna, sobre la cual se proyectaban peces y corales. Al pasar la mano por los diferentes corales de colores los peces adquirían el color del mismo.\n\nEste fue un trabajo en un grupo grande, yo me centré en la realización del mapeo.",
+      tools: ["Resolume Arena", "Unity 3D", "Python"],
+      categories: ["Técnicas de proyección visual", "Diseño interactivo"],
+      canvasBg: "#383937",
+      folderTheme: { front: "#265963", back: "#1B4048", text: "#FFFEF6", isDark: true },
+      coverUrl: "https://mir-s3-cdn-cf.behance.net/projects/808/b2dc90260393023.Y3JvcCwxOTMzLDE1MTIsMCww.jpeg",
+      previewImages: [
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/b2d074260393023.6b2c161be82af.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9c451e260393023.6b2c161be88e1.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/77759e260393023.6b2c161be9548.jpeg"
+      ],
+      modules: [
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/b2d074260393023.6b2c161be82af.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/b2d074260393023.6b2c161be82af.png", width: 1400, height: 788, alt: "Laguna Mapping — Portada y presentación" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/852788260393023.6b2c161be7c08.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/852788260393023.6b2c161be7c08.png", width: 1400, height: 108, alt: "" },
+        { type: "embed", src: "https://www-ccv.adobe.io/v1/player/ccv/4FdVrF4ffik/embed?api_key=behance1&bgcolor=%23191919", width: 975, height: 1200, maxWidth: 975, title: "Laguna Mapping — Video de instalación 1" },
+        { type: "embed", src: "https://www-ccv.adobe.io/v1/player/ccv/D8L7WiToyua/embed?api_key=behance1&bgcolor=%23191919", width: 975, height: 1200, maxWidth: 975, title: "Laguna Mapping — Video de instalación 2" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/8fd1fd260393023.6b2c93b487254.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/8fd1fd260393023.6b2c93b487254.png", width: 1400, height: 108, alt: "" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9c451e260393023.6b2c161be88e1.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/9c451e260393023.6b2c161be88e1.png", width: 1400, height: 788, alt: "Laguna Mapping — Proceso de mapeo y proyección" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/320964260393023.6b2c93b487ec7.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/320964260393023.6b2c93b487ec7.png", width: 1400, height: 108, alt: "" },
+        { type: "embed", src: "https://www-ccv.adobe.io/v1/player/ccv/CMunZMzCoFM/embed?api_key=behance1&bgcolor=%23191919", width: 1200, height: 1182, maxWidth: 1200, title: "Laguna Mapping — Video de interacción 1" },
+        { type: "embed", src: "https://www-ccv.adobe.io/v1/player/ccv/J6aiRPsPNHF/embed?api_key=behance1&bgcolor=%23191919", width: 1200, height: 1182, maxWidth: 1200, title: "Laguna Mapping — Video de interacción 2" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/1e5308260393023.6b2c93b4878b0.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/1e5308260393023.6b2c93b4878b0.png", width: 1400, height: 108, alt: "" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/77759e260393023.6b2c161be9548.jpeg", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/77759e260393023.6b2c161be9548.jpeg", width: 1400, height: 788, alt: "Laguna Mapping — Registro final" }
+      ]
+    },
+    {
+      id: "260392257",
+      title: "Signo Tipográfico",
+      tabTitle: "Signo Tipográfico",
+      url: "https://www.behance.net/gallery/260392257/Signo-Tipografico",
+      publishedIso: "2026-12-23",
+      publishedLabel: "Diciembre 2026",
+      description: "Este fue el Trabajo practico 2 para la materia Arte, Diseño, Genero y Diversidad de la carrera de Diseño Multimedial. La consigna pedía crear un singo tipográfico en base a las cosas que cada uno creen que lo definían.",
+      tools: ["Illustrator"],
+      categories: ["Diseño gráfico", "Tipografía"],
+      canvasBg: "#1B1B1B",
+      folderTheme: { front: "#2C4A6E", back: "#1E3552", text: "#FFFEF6", isDark: true },
+      coverUrl: "https://mir-s3-cdn-cf.behance.net/projects/808/7e2b3b260392257.Y3JvcCwxMDA3LDc4OCwxOTcsMA.jpeg",
+      previewImages: [
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9f2141260392257.6b2c114705c0d.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/6a0d74260392257.6b2c114704967.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/8ac02e260392257.6b2c11470444d.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/59f3b8260392257.6b2c114704d4d.png"
+      ],
+      modules: [
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9f2141260392257.6b2c114705c0d.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/9f2141260392257.6b2c114705c0d.png", width: 1400, height: 788, alt: "Signo Tipográfico — Portada y presentación" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/54062a260392257.6b2c114705874.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/54062a260392257.6b2c114705874.png", width: 1400, height: 108, alt: "" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/6a0d74260392257.6b2c114704967.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/6a0d74260392257.6b2c114704967.png", width: 1400, height: 788, alt: "Signo Tipográfico — Desarrollo y concepto" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/8ac02e260392257.6b2c11470444d.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/8ac02e260392257.6b2c11470444d.png", width: 1400, height: 788, alt: "Signo Tipográfico — Construcción del signo" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/59f3b8260392257.6b2c114704d4d.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/59f3b8260392257.6b2c114704d4d.png", width: 1400, height: 788, alt: "Signo Tipográfico — Variaciones y aplicaciones" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/5a7da3260392257.6b2c114705484.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/5a7da3260392257.6b2c114705484.png", width: 1400, height: 108, alt: "" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/42e1fa260392257.6b2c114705104.jpeg", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/42e1fa260392257.6b2c114705104.jpeg", width: 1400, height: 788, alt: "Signo Tipográfico — Cierre y pieza final" }
+      ]
+    },
+    {
+      id: "260391635",
+      title: "Babasonicos Vinilo - Mucho",
+      tabTitle: "Babasonicos Vinilo — Mucho",
+      url: "https://www.behance.net/gallery/260391635/Babasonicos-Vinilo-Mucho",
+      publishedIso: "2026-12-23",
+      publishedLabel: "Diciembre 2026",
+      description: "Este es el trabajo final de la materia Lenguaje Visual 1 de la carrera Diseño Multimedial. En el se pedía trabajar con la textura de manera tanto digital como física.\nMi idea fue recrear la tapa del disco de Babasonicos \"Mucho\" con sus ilustraciones distinguidas por las propias letras de las canciones que este incluye. Trabajando con un tamaño de fuente muy pequeña y robusta, para ocupar la mayor parte del espacio.",
+      tools: ["Illustrator"],
+      categories: ["Diseño gráfico", "Música", "Tipografía"],
+      canvasBg: "#1B1B1B",
+      folderTheme: { front: "#4C433B", back: "#362F29", text: "#FFFEF6", isDark: true },
+      coverUrl: "https://mir-s3-cdn-cf.behance.net/projects/808/cadc9c260391635.Y3JvcCwxOTMzLDE1MTIsMzY4LDA.jpeg",
+      previewImages: [
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/e16bad260391635.6b2c0d7d4400c.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/d033a5260391635.6b2c0d7d457fe.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9af689260391635.6b2c0d7d4501d.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/ea0566260391635.6b2c0d7d45f91.png"
+      ],
+      modules: [
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/e16bad260391635.6b2c0d7d4400c.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/e16bad260391635.6b2c0d7d4400c.png", width: 1400, height: 788, alt: "Babasonicos Vinilo Mucho — Portada y presentación" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/e42a14260391635.6b2c0d7d4385e.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/e42a14260391635.6b2c0d7d4385e.png", width: 1400, height: 108, alt: "" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/d033a5260391635.6b2c0d7d457fe.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/d033a5260391635.6b2c0d7d457fe.png", width: 1400, height: 788, alt: "Babasonicos Vinilo Mucho — Tapa y texturas tipográficas" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9af689260391635.6b2c0d7d4501d.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/9af689260391635.6b2c0d7d4501d.png", width: 1400, height: 788, alt: "Babasonicos Vinilo Mucho — Detalle de trama y letras" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/ea0566260391635.6b2c0d7d45f91.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/ea0566260391635.6b2c0d7d45f91.png", width: 1400, height: 788, alt: "Babasonicos Vinilo Mucho — Edición física" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/ded790260391635.6b2c0d7d43073.png", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/ded790260391635.6b2c0d7d43073.png", width: 1400, height: 108, alt: "" },
+        { type: "image", src: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/90c458260391635.6b2c0d7d447ed.jpeg", hdSrc: "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/90c458260391635.6b2c0d7d447ed.jpeg", width: 1400, height: 788, alt: "Babasonicos Vinilo Mucho — Cierre y fotografía final" }
+      ]
+    },
+    {
       id: "258383987",
       title: "Fanzine — “La Juventud de Hierro”",
       tabTitle: "Fanzine — La Juventud de Hierro",
@@ -1137,6 +1227,8 @@
         if (expand) {
           document.body.classList.remove('panel-mobile-collapsed');
         } else {
+          const contentWrapper = document.getElementById('panelContentWrapper');
+          if (contentWrapper) contentWrapper.scrollTop = 0;
           document.body.classList.add('panel-mobile-collapsed');
         }
         if (dragHandle) {
@@ -1544,6 +1636,9 @@
     updateDescContent(categoryName) {
       clearTimeout(this.descTextTimer);
 
+      const contentWrapper = document.getElementById('panelContentWrapper');
+      if (contentWrapper) contentWrapper.scrollTop = 0;
+
       if (this.panel) {
         this.panel.setAttribute('data-panel-category', categoryName);
       }
@@ -1605,6 +1700,10 @@
       // Mobile: en galerías (Multimediales y Flyers) el cajón arranca plegado para que se vea primero la obra
       if (window.innerWidth <= 768) {
         const startsCollapsed = (categoryName === 'multimediales' || categoryName === 'flyers');
+        if (startsCollapsed) {
+          const contentWrapper = document.getElementById('panelContentWrapper');
+          if (contentWrapper) contentWrapper.scrollTop = 0;
+        }
         document.body.classList.toggle('panel-mobile-collapsed', startsCollapsed);
         const handle = document.getElementById('panelDragHandle');
         if (handle) handle.setAttribute('aria-expanded', startsCollapsed ? 'false' : 'true');
@@ -2392,6 +2491,8 @@
       }
       document.body.classList.add('flyer-selected');
       if (window.innerWidth <= 768) {
+        const contentWrapper = document.getElementById('panelContentWrapper');
+        if (contentWrapper) contentWrapper.scrollTop = 0;
         document.body.classList.add('panel-mobile-collapsed');
       }
 
@@ -2485,6 +2586,8 @@
 
       // En mobile (<= 768px): al salir del flyer, mantener el panel general colapsado (74px) para no tapar los flyers
       if (window.innerWidth <= 768) {
+        const contentWrapper = document.getElementById('panelContentWrapper');
+        if (contentWrapper) contentWrapper.scrollTop = 0;
         document.body.classList.add('panel-mobile-collapsed');
       }
 
@@ -2611,6 +2714,7 @@
       ];
       this.items = [];
       this.topZIndex = 10;
+      this.isMoodboardFront = false;
       this.throwTimers = [];
       this.pendingThrowTimer = null;
       this.momentumFrames = new WeakMap();
@@ -2618,6 +2722,7 @@
       if (!this.stage) return;
       this._build();
       this._bindMoodboardHover();
+      this._bindMoodboardToggle();
       this._bindCategoryChange();
       this._bindResize();
     }
@@ -2696,7 +2801,7 @@
             : Math.min(350, Math.max(245, stageW * 0.22)));
 
       const padX = isMobile ? 12 : 18;
-      const padY = isMobile ? 14 : 22;
+      const padY = isMobile ? 14 : 34;
 
       // 10 posiciones armónicas y variadas para que aterricen orgánicamente sobre la mesa
       const baseConfig = [
@@ -2836,10 +2941,12 @@
       this._clearThrowTimers();
 
       if (this.moodboard) {
+        this._setMoodboardFront(false);
         this.moodboard.classList.remove('is-landed', 'is-animating');
         this.moodboard.classList.add('is-instant');
         this._setMoodboardHover(0, 0, 1);
       }
+      this.stage.classList.remove('is-moodboard-hover');
 
       this.items.forEach(el => {
         this._cancelMomentum(el);
@@ -2854,69 +2961,91 @@
       });
     }
 
+    /* --- Despejar suavemente las polaroids vecinas que se tapan con la foto activa (hover desktop / tap mobile) --- */
+    _repelNeighbors(el) {
+      if (!el || el.classList.contains('is-dragging')) return;
+
+      // Prioridad visual: traer la foto al frente
+      this.topZIndex++;
+      el.style.zIndex = this.topZIndex;
+
+      const curX = parseFloat(el.dataset.posX);
+      const curY = parseFloat(el.dataset.posY);
+
+      const cardW = el.offsetWidth || 260;
+      const cardH = el.offsetHeight || (cardW * (parseFloat(el.dataset.ratio) || 1.3913));
+      const hcx = curX + cardW / 2;
+      const hcy = curY + cardH / 2;
+
+      const isMobile = window.innerWidth <= 768;
+      const stageRect = isMobile ? this.stage.getBoundingClientRect() : null;
+      const mobileStageH = isMobile ? Math.max(380, window.innerHeight * 0.56) : 0;
+
+      // Despejar suavemente las fotos contiguas que se estén tapando
+      this.items.forEach((other, oIdx) => {
+        if (other === el || other.classList.contains('is-dragging')) return;
+
+        const ox = parseFloat(other.dataset.posX);
+        const oy = parseFloat(other.dataset.posY);
+        const oRot = parseFloat(other.dataset.rot);
+        const oW = other.offsetWidth || cardW;
+        const oH = other.offsetHeight || (oW * (parseFloat(other.dataset.ratio) || 1.3913));
+
+        let oMinX = parseFloat(other.dataset.minX);
+        let oMaxX = parseFloat(other.dataset.maxX);
+        let oMinY = parseFloat(other.dataset.minY);
+        let oMaxY = parseFloat(other.dataset.maxY);
+
+        // En mobile, ampliar límites laterales e inferiores sin invadir el menú superior de categorías
+        if (isMobile && stageRect) {
+          const mb = this._getDragBounds(stageRect.width, mobileStageH, oW, oH);
+          oMinX = mb.minX;
+          oMaxX = mb.maxX;
+          oMinY = 8;
+          oMaxY = mb.maxY;
+        }
+
+        const ocx = ox + oW / 2;
+        const ocy = oy + oH / 2;
+
+        let dx = ocx - hcx;
+        let dy = ocy - hcy;
+        let dist = Math.sqrt(dx * dx + dy * dy);
+
+        // Si están próximas y se tapan (distancia menor al ancho de la tarjeta)
+        if (dist < cardW * 0.90) {
+          if (dist < 10) {
+            const angle = (oIdx * (Math.PI * 2 / this.items.length));
+            dx = Math.cos(angle);
+            dy = Math.sin(angle);
+            dist = 1;
+          }
+
+          // Despeje moderado (30px a 50px de apartamiento para ver lo de abajo, no se van a los bordes)
+          const push = Math.max(30, Math.min(50, (cardW * 0.90 - dist) * 0.35));
+          const nx = (dx / dist) * push;
+          const ny = (dy / dist) * push;
+
+          const newX = Math.max(oMinX, Math.min(oMaxX, Math.round(ox + nx)));
+          const newY = Math.max(oMinY, Math.min(oMaxY, Math.round(oy + ny)));
+
+          other.style.transition = prefersReducedMotion()
+            ? 'none'
+            : 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
+          other.style.transform = `translate3d(${newX}px, ${newY}px, 0) rotate(${oRot}deg)`;
+
+          // PERSISTENCIA: Se quedan despejadas donde se movieron, ¡NO SE VUELVEN A REUNIR!
+          other.dataset.posX = newX;
+          other.dataset.posY = newY;
+        }
+      });
+    }
+
     /* --- Hover por foto (solo en puntero fino): resalta frente y despeja suavemente vecinas --- */
     _bindCardHover(el, _idx) {
       el.addEventListener('mouseenter', () => {
         if (!hasFineHover() || el.classList.contains('is-dragging')) return;
-
-        // Prioridad visual: traer la foto al frente
-        this.topZIndex++;
-        el.style.zIndex = this.topZIndex;
-
-        const curX = parseFloat(el.dataset.posX);
-        const curY = parseFloat(el.dataset.posY);
-
-        const cardW = el.offsetWidth || 260;
-        const cardH = el.offsetHeight || (cardW * (parseFloat(el.dataset.ratio) || 1.3913));
-        const hcx = curX + cardW / 2;
-        const hcy = curY + cardH / 2;
-
-        // Despejar suavemente las fotos contiguas que se estén tapando
-        this.items.forEach((other, oIdx) => {
-          if (other === el || other.classList.contains('is-dragging')) return;
-
-          const ox = parseFloat(other.dataset.posX);
-          const oy = parseFloat(other.dataset.posY);
-          const oRot = parseFloat(other.dataset.rot);
-          const oMinX = parseFloat(other.dataset.minX);
-          const oMaxX = parseFloat(other.dataset.maxX);
-          const oMinY = parseFloat(other.dataset.minY);
-          const oMaxY = parseFloat(other.dataset.maxY);
-
-          const ocx = ox + cardW / 2;
-          const ocy = oy + cardH / 2;
-
-          let dx = ocx - hcx;
-          let dy = ocy - hcy;
-          let dist = Math.sqrt(dx * dx + dy * dy);
-
-          // Si están próximas y se tapan (distancia menor al ancho de la tarjeta)
-          if (dist < cardW * 0.90) {
-            if (dist < 10) {
-              const angle = (oIdx * (Math.PI * 2 / this.items.length));
-              dx = Math.cos(angle);
-              dy = Math.sin(angle);
-              dist = 1;
-            }
-
-            // Despeje moderado (30px a 50px de apartamiento para ver lo de abajo, no se van a los bordes)
-            const push = Math.max(30, Math.min(50, (cardW * 0.90 - dist) * 0.35));
-            const nx = (dx / dist) * push;
-            const ny = (dy / dist) * push;
-
-            const newX = Math.max(oMinX, Math.min(oMaxX, Math.round(ox + nx)));
-            const newY = Math.max(oMinY, Math.min(oMaxY, Math.round(oy + ny)));
-
-            other.style.transition = prefersReducedMotion()
-              ? 'none'
-              : 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
-            other.style.transform = `translate3d(${newX}px, ${newY}px, 0) rotate(${oRot}deg)`;
-
-            // PERSISTENCIA: Se quedan despejadas donde se movieron, ¡NO SE VUELVEN A REUNIR!
-            other.dataset.posX = newX;
-            other.dataset.posY = newY;
-          }
-        });
+        this._repelNeighbors(el);
       });
     }
 
@@ -2929,12 +3058,14 @@
       const process = () => {
         rafId = 0;
         const e = lastEvent;
-        if (!e || !hasFineHover() || !this.moodboard.classList.contains('is-landed')) return;
+        if (!e || !hasFineHover() || !this.moodboard.classList.contains('is-landed') || this.isMoodboardFront) return;
 
         const moodRect = this.moodboard.getBoundingClientRect();
         const inside = e.clientX >= moodRect.left && e.clientX <= moodRect.right &&
             e.clientY >= moodRect.top && e.clientY <= moodRect.bottom;
         const anyDragging = this.items.some((el) => el.classList.contains('is-dragging'));
+
+        this.stage.classList.toggle('is-moodboard-hover', inside && e.target === this.stage && !anyDragging);
 
         // Movimiento mínimo del moodboard al hover: solo un leve agrandado, sin seguir al cursor
         if (inside && !anyDragging && !prefersReducedMotion()) {
@@ -2991,7 +3122,84 @@
 
       this.stage.addEventListener('pointerleave', () => {
         lastEvent = null;
+        this.stage.classList.remove('is-moodboard-hover');
+        if (!this.isMoodboardFront) {
+          this._setMoodboardHover(0, 0, 1);
+        }
+      });
+    }
+
+    /* --- Click/Tap en el moodboard: traer adelante y devolver atrás (desktop y mobile) --- */
+    _setMoodboardFront(front) {
+      if (!this.moodboard) return;
+      this.isMoodboardFront = Boolean(front);
+      this.moodboard.classList.toggle('is-front', this.isMoodboardFront);
+      if (this.isMoodboardFront) {
+        this.stage.classList.remove('is-moodboard-hover');
+        this._setMoodboardHover(0, 0, prefersReducedMotion() ? 1 : 1.025);
+      } else {
         this._setMoodboardHover(0, 0, 1);
+      }
+    }
+
+    _bindMoodboardToggle() {
+      if (!this.moodboard) return;
+
+      const isInsideMoodboard = (e) => {
+        const rect = this.moodboard.getBoundingClientRect();
+        return e.clientX >= rect.left && e.clientX <= rect.right &&
+          e.clientY >= rect.top && e.clientY <= rect.bottom;
+      };
+
+      let stageDown = null;
+      this.stage.addEventListener('pointerdown', (e) => {
+        if (this.isMoodboardFront || e.target !== this.stage || !this.moodboard.classList.contains('is-landed')) {
+          stageDown = null;
+          return;
+        }
+        if (isInsideMoodboard(e)) {
+          stageDown = { x: e.clientX, y: e.clientY };
+        } else {
+          stageDown = null;
+        }
+      });
+
+      this.stage.addEventListener('pointerup', (e) => {
+        if (!stageDown || this.isMoodboardFront) {
+          stageDown = null;
+          return;
+        }
+        const moved = Math.hypot(e.clientX - stageDown.x, e.clientY - stageDown.y);
+        stageDown = null;
+        if (moved < 12 && e.target === this.stage && isInsideMoodboard(e)) {
+          this._setMoodboardFront(true);
+        }
+      });
+
+      this.stage.addEventListener('pointercancel', () => {
+        stageDown = null;
+      });
+
+      let moodDown = null;
+      this.moodboard.addEventListener('pointerdown', (e) => {
+        if (!this.isMoodboardFront) return;
+        moodDown = { x: e.clientX, y: e.clientY };
+      });
+
+      this.moodboard.addEventListener('pointerup', (e) => {
+        if (!moodDown || !this.isMoodboardFront) {
+          moodDown = null;
+          return;
+        }
+        const moved = Math.hypot(e.clientX - moodDown.x, e.clientY - moodDown.y);
+        moodDown = null;
+        if (moved < 12) {
+          this._setMoodboardFront(false);
+        }
+      });
+
+      this.moodboard.addEventListener('pointercancel', () => {
+        moodDown = null;
       });
     }
 
@@ -3021,6 +3229,7 @@
       let vx = 0, vy = 0;
       let minX = 8, maxX = 400, minY = 8, maxY = 400;
       let dragging = false;
+      let maxMove = 0;
 
       const rubberBand = (val, min, max) => {
         if (val < min) return min + (val - min) * 0.22;
@@ -3059,6 +3268,7 @@
         lastTime = performance.now();
         vx = 0;
         vy = 0;
+        maxMove = 0;
 
         const curRot = parseFloat(el.dataset.rot);
         dragging = true;
@@ -3084,6 +3294,7 @@
 
         const rawX = startEX + (e.clientX - startPX);
         const rawY = startEY + (e.clientY - startPY);
+        maxMove = Math.max(maxMove, Math.hypot(e.clientX - startPX, e.clientY - startPY));
         const newX = rubberBand(rawX, minX, maxX);
         const newY = rubberBand(rawY, minY, maxY);
 
@@ -3095,7 +3306,7 @@
         el.dataset.posY = newY;
       });
 
-      const endDrag = () => {
+      const endDrag = (e, cancelled = false) => {
         if (!dragging) return;
         dragging = false;
         el.classList.remove('is-dragging');
@@ -3112,6 +3323,8 @@
 
         const speed = Math.hypot(vx, vy);
         const outOfBounds = x < minX || x > maxX || y < minY || y > maxY;
+        const isTap = !cancelled && maxMove < 10;
+        const isTouchOrMobile = (e && e.pointerType === 'touch') || !hasFineHover() || window.innerWidth <= 768;
 
         if (prefersReducedMotion() || (speed < 120 && !outOfBounds)) {
           const clampedX = Math.max(minX, Math.min(maxX, Math.round(x)));
@@ -3122,6 +3335,9 @@
             ? 'none'
             : 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease';
           el.style.transform = `translate3d(${clampedX}px, ${clampedY}px, 0) rotate(${curRot}deg)`;
+          if (isTap && isTouchOrMobile) {
+            this._repelNeighbors(el);
+          }
           return;
         }
 
@@ -3167,8 +3383,8 @@
         this.momentumFrames.set(el, requestAnimationFrame(glide));
       };
 
-      el.addEventListener('pointerup', endDrag);
-      el.addEventListener('pointercancel', endDrag);
+      el.addEventListener('pointerup', (e) => endDrag(e, false));
+      el.addEventListener('pointercancel', (e) => endDrag(e, true));
     }
 
     /* --- Recalcular dinámicamente si cambia el tamaño de la ventana --- */
@@ -3548,6 +3764,14 @@
           ? proj.modules
           : (proj.coverUrl ? [{ type: 'image', src: proj.coverUrl, hdSrc: proj.coverUrl, width: 808, height: 632, alt: proj.title }] : []);
 
+        // Proporción de diapositiva de referencia del proyecto (descarta separadores angostos como 1400×108)
+        const refSlide = modules.find(
+          (m) => m.type === 'image' && m.width > 0 && m.height > 0 && (m.height / m.width) >= 0.25
+        );
+        const slideW = refSlide ? refSlide.width : 1400;
+        const slideH = refSlide ? refSlide.height : 788;
+        const slideRatio = slideW / slideH;
+
         modules.forEach((mod, mIdx) => {
           if (mod.type === 'image' && mod.src) {
             const w = mod.width || 1400;
@@ -3568,6 +3792,34 @@
             }
             mImg.draggable = false;
             modulesList.appendChild(mImg);
+          } else if (mod.type === 'embed' && mod.src) {
+            const w = mod.width || 16;
+            const h = mod.height || 9;
+            const videoRatio = w / h;
+
+            const stage = document.createElement('div');
+            stage.className = 'mm-module-embed-stage';
+            stage.style.aspectRatio = `${slideW} / ${slideH}`;
+
+            const wrap = document.createElement('div');
+            wrap.className = 'mm-module-embed';
+            wrap.style.aspectRatio = `${w} / ${h}`;
+            if (videoRatio < slideRatio) {
+              wrap.classList.add('is-fit-height');
+            } else {
+              wrap.classList.add('is-fit-width');
+            }
+
+            const iframe = document.createElement('iframe');
+            iframe.src = mod.src;
+            iframe.title = mod.title || `${proj.title} — Video ${mIdx + 1}`;
+            iframe.loading = 'lazy';
+            iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+            iframe.allowFullscreen = true;
+            iframe.referrerPolicy = 'no-referrer-when-downgrade';
+            wrap.appendChild(iframe);
+            stage.appendChild(wrap);
+            modulesList.appendChild(stage);
           }
         });
 
@@ -4002,6 +4254,8 @@
 
       // En mobile: plegar suavemente el Bottom Sheet a su barra de título de 74px para dejar máximo alto al scroll del proyecto
       if (window.innerWidth <= 768) {
+        const contentWrapper = document.getElementById('panelContentWrapper');
+        if (contentWrapper) contentWrapper.scrollTop = 0;
         document.body.classList.add('panel-mobile-collapsed');
         const dragHandle = document.getElementById('panelDragHandle');
         if (dragHandle) dragHandle.setAttribute('aria-expanded', 'false');

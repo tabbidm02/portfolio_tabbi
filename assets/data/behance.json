@@ -4,8 +4,309 @@
     "name": "Agustin Tabbita",
     "url": "https://www.behance.net/tabbidm02"
   },
-  "updatedAt": "2026-12-21T17:51:00.000Z",
+  "updatedAt": "2026-12-24T03:45:00.000Z",
   "projects": [
+    {
+      "id": "260393023",
+      "title": "Laguna Mapping",
+      "tabTitle": "Laguna Mapping",
+      "url": "https://www.behance.net/gallery/260393023/Laguna-Mapping",
+      "publishedIso": "2026-12-24",
+      "publishedLabel": "Diciembre 2026",
+      "description": "Trabajo final de la materia Tecno 3, en la cual realizamos un mapping interactivo de una laguna, sobre la cual se proyectaban peces y corales. Al pasar la mano por los diferentes corales de colores los peces adquirían el color del mismo.\n\nEste fue un trabajo en un grupo grande, yo me centré en la realización del mapeo.",
+      "tools": [
+        "Resolume Arena",
+        "Unity 3D",
+        "Python"
+      ],
+      "categories": [
+        "Técnicas de proyección visual",
+        "Diseño interactivo"
+      ],
+      "canvasBg": "#383937",
+      "folderTheme": {
+        "front": "#265963",
+        "back": "#1B4048",
+        "text": "#FFFEF6",
+        "isDark": true
+      },
+      "moduleGap": 0,
+      "coverUrl": "https://mir-s3-cdn-cf.behance.net/projects/808/b2dc90260393023.Y3JvcCwxOTMzLDE1MTIsMCww.jpeg",
+      "previewImages": [
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/b2d074260393023.6b2c161be82af.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9c451e260393023.6b2c161be88e1.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/77759e260393023.6b2c161be9548.jpeg"
+      ],
+      "modules": [
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/b2d074260393023.6b2c161be82af.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/b2d074260393023.6b2c161be82af.png",
+          "width": 1400,
+          "height": 788,
+          "alt": "Laguna Mapping — Portada y presentación"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/852788260393023.6b2c161be7c08.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/852788260393023.6b2c161be7c08.png",
+          "width": 1400,
+          "height": 108,
+          "alt": "Separador de sección"
+        },
+        {
+          "type": "embed",
+          "src": "https://www-ccv.adobe.io/v1/player/ccv/4FdVrF4ffik/embed?api_key=behance1&bgcolor=%23191919",
+          "width": 975,
+          "height": 1200,
+          "maxWidth": 975,
+          "title": "Laguna Mapping — Video de instalación 1"
+        },
+        {
+          "type": "embed",
+          "src": "https://www-ccv.adobe.io/v1/player/ccv/D8L7WiToyua/embed?api_key=behance1&bgcolor=%23191919",
+          "width": 975,
+          "height": 1200,
+          "maxWidth": 975,
+          "title": "Laguna Mapping — Video de instalación 2"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/8fd1fd260393023.6b2c93b487254.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/8fd1fd260393023.6b2c93b487254.png",
+          "width": 1400,
+          "height": 108,
+          "alt": "Separador de sección"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9c451e260393023.6b2c161be88e1.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/9c451e260393023.6b2c161be88e1.png",
+          "width": 1400,
+          "height": 788,
+          "alt": "Laguna Mapping — Proceso de mapeo y proyección"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/320964260393023.6b2c93b487ec7.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/320964260393023.6b2c93b487ec7.png",
+          "width": 1400,
+          "height": 108,
+          "alt": "Separador de sección"
+        },
+        {
+          "type": "embed",
+          "src": "https://www-ccv.adobe.io/v1/player/ccv/CMunZMzCoFM/embed?api_key=behance1&bgcolor=%23191919",
+          "width": 1200,
+          "height": 1182,
+          "maxWidth": 1200,
+          "title": "Laguna Mapping — Video de interacción 1"
+        },
+        {
+          "type": "embed",
+          "src": "https://www-ccv.adobe.io/v1/player/ccv/J6aiRPsPNHF/embed?api_key=behance1&bgcolor=%23191919",
+          "width": 1200,
+          "height": 1182,
+          "maxWidth": 1200,
+          "title": "Laguna Mapping — Video de interacción 2"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/1e5308260393023.6b2c93b4878b0.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/1e5308260393023.6b2c93b4878b0.png",
+          "width": 1400,
+          "height": 108,
+          "alt": "Separador de cierre"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/77759e260393023.6b2c161be9548.jpeg",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/77759e260393023.6b2c161be9548.jpeg",
+          "width": 1400,
+          "height": 788,
+          "alt": "Laguna Mapping — Registro final"
+        }
+      ]
+    },
+    {
+      "id": "260392257",
+      "title": "Signo Tipográfico",
+      "tabTitle": "Signo Tipográfico",
+      "url": "https://www.behance.net/gallery/260392257/Signo-Tipografico",
+      "publishedIso": "2026-12-23",
+      "publishedLabel": "Diciembre 2026",
+      "description": "Este fue el Trabajo practico 2 para la materia Arte, Diseño, Genero y Diversidad de la carrera de Diseño Multimedial. La consigna pedía crear un singo tipográfico en base a las cosas que cada uno creen que lo definían.",
+      "tools": [
+        "Illustrator"
+      ],
+      "categories": [
+        "Diseño gráfico",
+        "Tipografía"
+      ],
+      "canvasBg": "#1B1B1B",
+      "folderTheme": {
+        "front": "#2C4A6E",
+        "back": "#1E3552",
+        "text": "#FFFEF6",
+        "isDark": true
+      },
+      "moduleGap": 0,
+      "coverUrl": "https://mir-s3-cdn-cf.behance.net/projects/808/7e2b3b260392257.Y3JvcCwxMDA3LDc4OCwxOTcsMA.jpeg",
+      "previewImages": [
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9f2141260392257.6b2c114705c0d.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/6a0d74260392257.6b2c114704967.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/8ac02e260392257.6b2c11470444d.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/59f3b8260392257.6b2c114704d4d.png"
+      ],
+      "modules": [
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9f2141260392257.6b2c114705c0d.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/9f2141260392257.6b2c114705c0d.png",
+          "width": 1400,
+          "height": 788,
+          "alt": "Signo Tipográfico — Portada y presentación"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/54062a260392257.6b2c114705874.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/54062a260392257.6b2c114705874.png",
+          "width": 1400,
+          "height": 108,
+          "alt": "Separador de sección"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/6a0d74260392257.6b2c114704967.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/6a0d74260392257.6b2c114704967.png",
+          "width": 1400,
+          "height": 788,
+          "alt": "Signo Tipográfico — Desarrollo y concepto"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/8ac02e260392257.6b2c11470444d.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/8ac02e260392257.6b2c11470444d.png",
+          "width": 1400,
+          "height": 788,
+          "alt": "Signo Tipográfico — Construcción del signo"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/59f3b8260392257.6b2c114704d4d.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/59f3b8260392257.6b2c114704d4d.png",
+          "width": 1400,
+          "height": 788,
+          "alt": "Signo Tipográfico — Variaciones y aplicaciones"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/5a7da3260392257.6b2c114705484.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/5a7da3260392257.6b2c114705484.png",
+          "width": 1400,
+          "height": 108,
+          "alt": "Separador de cierre"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/42e1fa260392257.6b2c114705104.jpeg",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/42e1fa260392257.6b2c114705104.jpeg",
+          "width": 1400,
+          "height": 788,
+          "alt": "Signo Tipográfico — Cierre y pieza final"
+        }
+      ]
+    },
+    {
+      "id": "260391635",
+      "title": "Babasonicos Vinilo - Mucho",
+      "tabTitle": "Babasonicos Vinilo — Mucho",
+      "url": "https://www.behance.net/gallery/260391635/Babasonicos-Vinilo-Mucho",
+      "publishedIso": "2026-12-23",
+      "publishedLabel": "Diciembre 2026",
+      "description": "Este es el trabajo final de la materia Lenguaje Visual 1 de la carrera Diseño Multimedial. En el se pedía trabajar con la textura de manera tanto digital como física.\nMi idea fue recrear la tapa del disco de Babasonicos \"Mucho\" con sus ilustraciones distinguidas por las propias letras de las canciones que este incluye. Trabajando con un tamaño de fuente muy pequeña y robusta, para ocupar la mayor parte del espacio.",
+      "tools": [
+        "Illustrator"
+      ],
+      "categories": [
+        "Diseño gráfico",
+        "Música",
+        "Tipografía"
+      ],
+      "canvasBg": "#1B1B1B",
+      "folderTheme": {
+        "front": "#4C433B",
+        "back": "#362F29",
+        "text": "#FFFEF6",
+        "isDark": true
+      },
+      "moduleGap": 0,
+      "coverUrl": "https://mir-s3-cdn-cf.behance.net/projects/808/cadc9c260391635.Y3JvcCwxOTMzLDE1MTIsMzY4LDA.jpeg",
+      "previewImages": [
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/e16bad260391635.6b2c0d7d4400c.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/d033a5260391635.6b2c0d7d457fe.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9af689260391635.6b2c0d7d4501d.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/ea0566260391635.6b2c0d7d45f91.png"
+      ],
+      "modules": [
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/e16bad260391635.6b2c0d7d4400c.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/e16bad260391635.6b2c0d7d4400c.png",
+          "width": 1400,
+          "height": 788,
+          "alt": "Babasonicos Vinilo Mucho — Portada y presentación"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/e42a14260391635.6b2c0d7d4385e.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/e42a14260391635.6b2c0d7d4385e.png",
+          "width": 1400,
+          "height": 108,
+          "alt": "Separador de sección"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/d033a5260391635.6b2c0d7d457fe.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/d033a5260391635.6b2c0d7d457fe.png",
+          "width": 1400,
+          "height": 788,
+          "alt": "Babasonicos Vinilo Mucho — Tapa y texturas tipográficas"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9af689260391635.6b2c0d7d4501d.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/9af689260391635.6b2c0d7d4501d.png",
+          "width": 1400,
+          "height": 788,
+          "alt": "Babasonicos Vinilo Mucho — Detalle de trama y letras"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/ea0566260391635.6b2c0d7d45f91.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/ea0566260391635.6b2c0d7d45f91.png",
+          "width": 1400,
+          "height": 788,
+          "alt": "Babasonicos Vinilo Mucho — Edición física"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/ded790260391635.6b2c0d7d43073.png",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/ded790260391635.6b2c0d7d43073.png",
+          "width": 1400,
+          "height": 108,
+          "alt": "Separador de cierre"
+        },
+        {
+          "type": "image",
+          "src": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/90c458260391635.6b2c0d7d447ed.jpeg",
+          "hdSrc": "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/90c458260391635.6b2c0d7d447ed.jpeg",
+          "width": 1400,
+          "height": 788,
+          "alt": "Babasonicos Vinilo Mucho — Cierre y fotografía final"
+        }
+      ]
+    },
     {
       "id": "258383987",
       "title": "Fanzine — “La Juventud de Hierro”",
