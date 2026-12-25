@@ -34,6 +34,30 @@
   const URL_BEHANCE = `https://www.behance.net/${BEHANCE_USER}`;
   const BEHANCE_DATA_URL = "./assets/data/behance.json";
 
+  // Allowlists y sanitización estricta de URLs externas (defensa contra XSS / javascript: / iframes no confiables)
+  const BEHANCE_ALLOWED_HOSTS = ['www.behance.net', 'behance.net'];
+  const BEHANCE_CDN_HOSTS = ['mir-s3-cdn-cf.behance.net'];
+  const EMBED_ALLOWED_HOSTS = [
+    'www-ccv.adobe.io',
+    'player.vimeo.com',
+    'www.youtube.com',
+    'www.youtube-nocookie.com'
+  ];
+
+  const sanitizeSafeUrl = (rawUrl, allowedHosts = null) => {
+    if (typeof rawUrl !== 'string' || !rawUrl.trim()) return '';
+    try {
+      const parsed = new URL(rawUrl.trim());
+      if (parsed.protocol !== 'https:') return '';
+      if (Array.isArray(allowedHosts) && !allowedHosts.includes(parsed.hostname)) {
+        return '';
+      }
+      return parsed.href;
+    } catch {
+      return '';
+    }
+  };
+
   const TEXTO_INTRO_MULTIMEDIALES = "Instalaciones interactivas, desarrollos digitales, motion graphics y proyectos integrales donde cruzo diseño, código y experiencias visuales.";
   const TEXTO_BEHANCE_MULTIMEDIALES = "Cada carpeta guarda un proyecto sincronizado desde mi cuenta de Behance. Seleccioná cualquiera para desplegar y recorrer la presentación completa.";
 
@@ -1608,10 +1632,11 @@
             .map((p) => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`)
             .join('');
 
+          const safeProjectUrl = sanitizeSafeUrl(project.url, BEHANCE_ALLOWED_HOSTS) || URL_BEHANCE;
           this.panelDesc.innerHTML = `
             ${chipsHtml}
             ${paragraphs}
-            <a href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer" class="panel-btn-behance" aria-label="Abrir ${escapeHtml(project.title)} en Behance">
+            <a href="${escapeHtml(safeProjectUrl)}" target="_blank" rel="noopener noreferrer" class="panel-btn-behance" aria-label="Abrir ${escapeHtml(project.title)} en Behance">
               ${SVG_ICON_EXTERNAL}
               <span>ver en behance</span>
             </a>
@@ -3568,13 +3593,13 @@
           const newLiveItems = [];
 
           rssJson.items.forEach((item) => {
-            const link = item.link || item.guid || '';
+            const link = sanitizeSafeUrl(item.link || item.guid || '', BEHANCE_ALLOWED_HOSTS);
             const idMatch = link.match(/\/gallery\/(\d+)\//);
-            const id = idMatch ? idMatch[1] : link;
-            if (!id || knownIds.has(String(id))) return;
+            const id = idMatch ? idMatch[1] : '';
+            if (!id || !link || knownIds.has(String(id))) return;
 
             const imgMatch = String(item.description || '').match(/<img[^>]+src=['"]([^'"]+)['"]/i);
-            const rawCover = item.thumbnail || (imgMatch ? imgMatch[1] : '');
+            const rawCover = sanitizeSafeUrl(item.thumbnail || (imgMatch ? imgMatch[1] : ''), BEHANCE_CDN_HOSTS);
             const coverHd = rawCover.replace('/projects/404/', '/projects/808/');
             const cleanText = String(item.description || '')
               .replace(/<img[^>]*>/gi, '')
@@ -3793,6 +3818,8 @@
             mImg.draggable = false;
             modulesList.appendChild(mImg);
           } else if (mod.type === 'embed' && mod.src) {
+            const safeEmbedUrl = sanitizeSafeUrl(mod.src, EMBED_ALLOWED_HOSTS);
+            if (!safeEmbedUrl) return;
             const w = mod.width || 16;
             const h = mod.height || 9;
             const videoRatio = w / h;
@@ -3811,11 +3838,12 @@
             }
 
             const iframe = document.createElement('iframe');
-            iframe.src = mod.src;
+            iframe.src = safeEmbedUrl;
             iframe.title = mod.title || `${proj.title} — Video ${mIdx + 1}`;
             iframe.loading = 'lazy';
             iframe.allow = 'autoplay; fullscreen; picture-in-picture';
             iframe.allowFullscreen = true;
+            iframe.sandbox = 'allow-scripts allow-same-origin allow-presentation';
             iframe.referrerPolicy = 'no-referrer-when-downgrade';
             wrap.appendChild(iframe);
             stage.appendChild(wrap);
@@ -3825,10 +3853,14 @@
 
         const scrollFooter = document.createElement('div');
         scrollFooter.className = 'mm-scroll-footer';
-        scrollFooter.innerHTML = `
-          <span>Presentación completa sincronizada con Behance</span>
-          <a href="${proj.url}" target="_blank" rel="noopener noreferrer">Abrir original en Behance</a>
-        `;
+        const footerLabel = document.createElement('span');
+        footerLabel.textContent = 'Presentación completa sincronizada con Behance';
+        const footerLink = document.createElement('a');
+        footerLink.href = sanitizeSafeUrl(proj.url, BEHANCE_ALLOWED_HOSTS) || URL_BEHANCE;
+        footerLink.target = '_blank';
+        footerLink.rel = 'noopener noreferrer';
+        footerLink.textContent = 'Abrir original en Behance';
+        scrollFooter.append(footerLabel, footerLink);
 
         scroller.appendChild(modulesList);
         scroller.appendChild(scrollFooter);
