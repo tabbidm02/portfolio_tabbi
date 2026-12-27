@@ -3234,9 +3234,10 @@ body.panel-open .description-panel {
     height: 32px;
   }
 
-  /* Adaptación de carpetas y barra inferior persistente en Mobile */
+  /* Adaptación de carpetas y barra inferior persistente en Mobile:
+     muestra todos los proyectos inactivos a la vez en el ancho completo, sin cortar ninguno */
   .mm-folders-stack {
-    --mm-dock-h: 62px;
+    --mm-dock-h: 66px;
     top: 1.5vh;
     bottom: calc(74px + env(safe-area-inset-bottom, 0px));
     width: 100%;
@@ -3264,41 +3265,45 @@ body.panel-open .description-panel {
   }
 
   .mm-bottom-dock {
-    padding: 0 6px;
+    padding: 0 8px;
+    background: linear-gradient(to top, rgba(14, 14, 14, 0.78) 0%, rgba(14, 14, 14, 0.36) 58%, transparent 100%);
   }
 
   .mm-dock-track {
-    overflow-x: auto;
-    overflow-y: visible;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    pointer-events: auto;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    width: 100%;
+    overflow: visible;
+    pointer-events: none;
     padding-top: 6px;
   }
 
-  .mm-dock-track::-webkit-scrollbar {
-    display: none;
-  }
-
   .mm-dock-folder {
-    flex: 0 0 auto;
-    min-width: 136px;
-    max-width: 172px;
-    height: 54px;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+    height: 56px;
   }
 
   .mm-dock-folder-inner {
-    height: calc(100% + 22px);
+    height: calc(100% + 26px);
+    transform: translate3d(0, 4px, 0);
   }
 
   .mm-dock-folder:not([hidden]) ~ .mm-dock-folder:not([hidden]) {
-    margin-left: -10px;
+    margin-left: 0;
   }
 
   .mm-dock-label {
-    padding: 14px 10px 0 11px;
-    font-size: 11.5px;
-    max-width: 78%;
+    padding: 13px 6px 0 7px;
+    max-width: 92%;
+    font-size: 10px;
+    line-height: 1.18;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
   }
 
   .mm-folder-prints {
@@ -3692,17 +3697,20 @@ body.panel-open .description-panel {
     transition: opacity 0.3s ease !important;
   }
 
-  /* Switch de idioma en Mobile: siempre en zona superior derecha oscura */
+  /* Switch de idioma en Mobile: compacto y siempre en zona superior derecha oscura */
   .lang-switch {
     position: fixed !important;
     top: calc(var(--top-title-f2) + env(safe-area-inset-top, 0px)) !important;
     right: 5.5vw !important;
+    padding: 2px;
+    gap: 1px;
     z-index: 260 !important;
   }
 
   .lang-btn {
-    padding: 6px 10px;
-    font-size: 0.75rem;
+    padding: 3px 6px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
   }
 
   /* --------------------------------------------------------------------------
