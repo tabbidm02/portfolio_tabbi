@@ -1380,6 +1380,101 @@ body.panel-open #panel-contacto.is-active {
 }
 
 /* ==========================================================================
+   SWITCH DE IDIOMA ES / EN (Esquina Superior Derecha)
+   Contraste dinámico sincronizado con el panel claro derecho en Desktop
+   ========================================================================== */
+.lang-switch {
+  position: absolute;
+  top: clamp(18px, 2.6vh, 28px);
+  right: var(--pos-logo-right);
+  z-index: 260;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 254, 246, 0.22);
+  background: rgba(33, 33, 33, 0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.6s var(--ease-out-expo) 0.45s,
+    transform 0.6s var(--ease-out-expo) 0.45s,
+    background-color 0.24s ease 0.12s,
+    border-color 0.24s ease 0.12s;
+}
+
+body.loaded .lang-switch {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lang-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: rgba(255, 254, 246, 0.62);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background-color 0.24s var(--ease-out-expo),
+    color 0.24s ease;
+}
+
+.lang-btn:hover:not(.is-active) {
+  color: rgba(255, 254, 246, 0.95);
+}
+
+.lang-btn.is-active {
+  background-color: #FFFEF6;
+  color: #212121;
+  font-weight: 600;
+}
+
+.lang-btn:focus-visible {
+  outline: 2px solid #FFFEF6;
+  outline-offset: 2px;
+}
+
+/* Cuando el panel crema derecho cubre la esquina superior derecha en Desktop: invertir a tinta oscura */
+@media (min-width: 769px) {
+  body.panel-open .lang-switch,
+  body.flyer-selected .lang-switch {
+    background: rgba(255, 254, 246, 0.85);
+    border-color: rgba(33, 33, 33, 0.2);
+  }
+
+  body.panel-open .lang-btn,
+  body.flyer-selected .lang-btn {
+    color: rgba(33, 33, 33, 0.56);
+  }
+
+  body.panel-open .lang-btn:hover:not(.is-active),
+  body.flyer-selected .lang-btn:hover:not(.is-active) {
+    color: #212121;
+  }
+
+  body.panel-open .lang-btn.is-active,
+  body.flyer-selected .lang-btn.is-active {
+    background-color: #212121;
+    color: #FFFEF6;
+  }
+
+  body.panel-open .lang-btn:focus-visible,
+  body.flyer-selected .lang-btn:focus-visible {
+    outline-color: #212121;
+  }
+}
+
+/* ==========================================================================
    ISOTIPO (logo.svg) EN ESQUINA INFERIOR DERECHA
    Doble logo (blanco + oscuro) con crossfade sincronizado al panel derecho
    ========================================================================== */
@@ -2107,6 +2202,7 @@ body.panel-open .description-panel {
 }
 
 .mm-folders-stack {
+  --mm-dock-h: 88px;
   position: absolute;
   top: clamp(28px, 3.6vh, 48px);
   bottom: 0;
@@ -2130,7 +2226,7 @@ body.panel-open .description-panel {
   pointer-events: none;
   opacity: 1;
   transition:
-    transform 0.28s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.22s ease;
 }
 
@@ -2151,20 +2247,28 @@ body.panel-open .description-panel {
   inset: 0;
   width: 100%;
   height: 100%;
-  transition: transform 0.22s cubic-bezier(0.23, 1, 0.32, 1);
+  transition: transform 0.24s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* Sombra aislada en la carcasa trasera estática para no re-filtrar el scroll de Behance a 120Hz */
+/* Sombra aislada en la carcasa trasera estática:
+   - Sombra superior suave (x=0) por carpeta para separarlas sin apilar sombras negras en el borde izquierdo.
+   - Una sola sombra lateral ambiental en la carpeta trasera para dar profundidad uniforme a toda la pila. */
 .mm-folder-shell {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  filter: drop-shadow(-8px -6px 22px rgba(0, 0, 0, 0.5));
+  filter: drop-shadow(0 -5px 12px rgba(0, 0, 0, 0.24));
 }
 
-/* Botón semántico accesible: SOLO interactivo cuando #panel-multimediales está activo */
+.mm-folder:first-child .mm-folder-shell {
+  filter:
+    drop-shadow(-6px 0 18px rgba(0, 0, 0, 0.34))
+    drop-shadow(0 -5px 12px rgba(0, 0, 0, 0.22));
+}
+
+/* Botón semántico accesible: SOLO interactivo cuando #panel-multimediales está activo y no hay proyecto abierto */
 .mm-folder-trigger {
   position: absolute;
   top: 0;
@@ -2181,42 +2285,28 @@ body.panel-open .description-panel {
   touch-action: manipulation;
 }
 
-#panel-multimediales.is-active .mm-folder:not(.is-open):not(.is-covered) .mm-folder-trigger {
+#panel-multimediales.is-active .mm-folders-stack:not(.has-open-project) .mm-folder .mm-folder-trigger {
   pointer-events: auto;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .mm-folder:not(.is-open):not(.is-covered):hover .mm-folder-inner {
+  .mm-folders-stack:not(.has-open-project) .mm-folder:hover .mm-folder-inner {
     transform: translate3d(0, -10px, 0);
   }
 }
 
-.mm-folder:not(.is-open):not(.is-covered):has(.mm-folder-trigger:active) .mm-folder-inner {
+.mm-folders-stack:not(.has-open-project) .mm-folder:has(.mm-folder-trigger:active) .mm-folder-inner {
   transform: translate3d(0, -2px, 0) scale(0.996);
   transition: transform 0.12s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* Estado protagonista: sube al tope completo y tapa por completo a las demás carpetas */
-.mm-folder.is-open {
-  transform: translate3d(0, 0px, 0) !important;
-  z-index: 36 !important;
-  transition:
-    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.28s ease;
-}
-
-.mm-folder.is-open .mm-folder-trigger {
-  pointer-events: none !important;
-  visibility: hidden;
-}
-
-/* Las demás carpetas quedan tapadas e inactivas de inmediato (interrupt-ui: pointer-events: none al instante) */
-.mm-folder.is-covered {
+/* Cuando hay un proyecto abierto, las carpetas cerradas de fondo ceden protagonismo completo a .mm-open-sheet */
+.mm-folders-stack.has-open-project .mm-folder {
   opacity: 0 !important;
   pointer-events: none !important;
 }
 
-.mm-folder.is-covered .mm-folder-trigger {
+.mm-folders-stack.has-open-project .mm-folder-trigger {
   pointer-events: none !important;
 }
 
@@ -2234,10 +2324,7 @@ body.panel-open .description-panel {
   z-index: 1;
 }
 
-/* Tapa frontal plana (contiene la hoja con solapa + el nombre impreso en la pestaña).
-   Desplazamiento vertical puro (sin 3D), coherente con la guillotina del resto del portfolio:
-   - Apertura: se desliza limpiamente hacia abajo (640ms) descubriendo el proyecto detrás.
-   - Cierre: vuelve a subir desde abajo (480ms, más ágil) cubriendo el proyecto. */
+/* Tapa frontal de cada carpeta cerrada en la pila */
 .mm-folder-flap {
   position: absolute;
   inset: 0;
@@ -2245,19 +2332,6 @@ body.panel-open .description-panel {
   height: 100%;
   z-index: 5;
   pointer-events: none;
-  transform: translate3d(0, 0%, 0);
-  opacity: 1;
-  transition:
-    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.2s ease;
-}
-
-.mm-folder.is-open .mm-folder-flap {
-  transform: translate3d(0, 102%, 0);
-  opacity: 1;
-  transition:
-    transform 0.64s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.2s ease;
 }
 
 .mm-folder-svg-front {
@@ -2296,11 +2370,6 @@ body.panel-open .description-panel {
 /* Inercia física sutil de las láminas interiores al deslizarse la carpeta desde la derecha */
 .mm-folder.is-entering .mm-folder-prints {
   transform: translate3d(22px, 10px, 0);
-}
-
-.mm-folder.is-open .mm-folder-prints {
-  opacity: 0;
-  transform: translate3d(0, 16px, 0);
 }
 
 .mm-print-sheet {
@@ -2351,28 +2420,13 @@ body.panel-open .description-panel {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .mm-folder:not(.is-open):not(.is-covered):hover .mm-print-sheet:nth-child(1) {
+  .mm-folders-stack:not(.has-open-project) .mm-folder:hover .mm-print-sheet:nth-child(1) {
     transform: translate3d(0, -10px, 0) scale(0.988);
   }
-  .mm-folder:not(.is-open):not(.is-covered):hover .mm-print-sheet:nth-child(2),
-  .mm-folder:not(.is-open):not(.is-covered):hover .mm-print-sheet:only-child {
+  .mm-folders-stack:not(.has-open-project) .mm-folder:hover .mm-print-sheet:nth-child(2),
+  .mm-folders-stack:not(.has-open-project) .mm-folder:hover .mm-print-sheet:only-child {
     transform: translate3d(0, -7px, 0);
   }
-}
-
-/* Barra superior minimalista al abrir: únicamente la cruz limpia a la derecha (sin solapa ni título) */
-.mm-folder-header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: clamp(48px, 4.8vh, 56px);
-  z-index: 6;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding: 4px 14px 0 14px;
-  pointer-events: none;
 }
 
 .mm-tab-label {
@@ -2385,11 +2439,89 @@ body.panel-open .description-panel {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  line-height: 1.2;
+  line-height: 1.22;
 }
 
 .mm-folder.is-dark-folder .mm-tab-label {
   color: #FFFEF6;
+}
+
+/* ==========================================================================
+   HOJA ABIERTA DEL PROYECTO ACTIVO (Ancho completo + barra inferior persistente de carpetas)
+   ========================================================================== */
+.mm-open-sheet {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 36;
+  border-radius: 14px 0 0 0;
+  background-color: var(--mm-sheet-back, #33274B);
+  border-top: 1px solid var(--mm-sheet-stroke, rgba(255, 254, 246, 0.18));
+  border-left: 1px solid var(--mm-sheet-stroke, rgba(255, 254, 246, 0.18));
+  box-shadow: -10px 0 28px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 38px, 0);
+  transition:
+    opacity 0.24s ease,
+    transform 0.40s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.28s ease,
+    border-color 0.28s ease;
+}
+
+#panel-multimediales.is-active .mm-open-sheet.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+#panel-multimediales.is-active .mm-open-sheet.is-closing {
+  pointer-events: none;
+}
+
+.mm-open-sheet.is-switching .mm-open-flap {
+  transform: translate3d(0, 0%, 0) !important;
+  transition:
+    transform 0.24s cubic-bezier(0.32, 0.72, 0, 1),
+    background-color 0.16s ease !important;
+}
+
+/* Tapa frontal 2D de la hoja abierta: se desliza limpiamente hacia abajo al abrir y sube desde abajo al cerrar */
+.mm-open-flap {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  background-color: var(--mm-sheet-front, #473866);
+  pointer-events: none;
+  transform: translate3d(0, 0%, 0);
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease;
+}
+
+.mm-open-sheet.is-open.is-revealed .mm-open-flap {
+  transform: translate3d(0, 102%, 0);
+  transition:
+    transform 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease;
+}
+
+/* Cabecera superior minimalista al abrir: únicamente la cruz limpia × a la derecha */
+.mm-folder-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(46px, 4.6vh, 54px);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 4px 12px 0 14px;
+  pointer-events: none;
 }
 
 /* Único control de cierre: cruz grande limpia, sin contorno ni relleno tipo botón */
@@ -2397,6 +2529,7 @@ body.panel-open .description-panel {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   width: 44px;
   height: 44px;
   padding: 0;
@@ -2413,11 +2546,11 @@ body.panel-open .description-panel {
     color 0.16s ease;
 }
 
-.mm-folder.is-dark-folder .mm-close-btn {
-  color: rgba(255, 254, 246, 0.82);
+.mm-open-sheet.is-dark-sheet .mm-close-btn {
+  color: rgba(255, 254, 246, 0.84);
 }
 
-#panel-multimediales.is-active .mm-folder.is-open .mm-close-btn {
+#panel-multimediales.is-active .mm-open-sheet.is-open .mm-close-btn {
   opacity: 1;
   transform: scale(1);
   pointer-events: auto;
@@ -2428,7 +2561,7 @@ body.panel-open .description-panel {
     color: #212121;
     transform: scale(1.1);
   }
-  .mm-folder.is-dark-folder .mm-close-btn:hover {
+  .mm-open-sheet.is-dark-sheet .mm-close-btn:hover {
     color: #FFFFFF;
   }
 }
@@ -2437,33 +2570,33 @@ body.panel-open .description-panel {
   transform: scale(0.92) !important;
 }
 
-/* Contenedor interno del scroll completo del proyecto de Behance al abrir la carpeta
-   (vive físicamente detrás de la tapa .mm-folder-flap y queda al descubierto cuando la tapa se abre) */
+/* Contenedor interno del scroll completo del proyecto de Behance dentro de la hoja abierta */
 .mm-folder-viewer {
   position: absolute;
-  top: clamp(48px, 4.8vh, 56px);
-  left: 18px;
-  right: 18px;
+  top: clamp(46px, 4.6vh, 54px);
+  left: 16px;
+  right: 16px;
   bottom: 0;
   z-index: 3;
   opacity: 0;
   pointer-events: none;
   transform: translate3d(0, 10px, 0);
   transition:
-    opacity 0.20s ease,
-    transform 0.28s cubic-bezier(0.23, 1, 0.32, 1);
+    opacity 0.22s ease,
+    transform 0.32s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-#panel-multimediales.is-active .mm-folder.is-open .mm-folder-viewer {
+#panel-multimediales.is-active .mm-open-sheet.is-open.is-revealed .mm-folder-viewer {
   opacity: 1;
   pointer-events: auto;
   transform: translate3d(0, 0, 0);
   transition:
-    opacity 0.38s ease 0.16s,
-    transform 0.56s cubic-bezier(0.16, 1, 0.3, 1) 0.10s;
+    opacity 0.34s ease 0.12s,
+    transform 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
 }
 
 .mm-project-scroll {
+  display: none;
   width: 100%;
   height: 100%;
   overflow-y: auto;
@@ -2476,6 +2609,173 @@ body.panel-open .description-panel {
     0 12px 32px rgba(0, 0, 0, 0.22);
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 254, 246, 0.32) rgba(0, 0, 0, 0.22);
+}
+
+.mm-project-scroll.is-current {
+  display: block;
+  animation: mmScrollSwapIn 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes mmScrollSwapIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ==========================================================================
+   BARRA INFERIOR PERSISTENTE DE CARPETAS (siempre visible durante todo el scroll;
+   el proyecto activo desaparece de esta barra mientras está abierto)
+   ========================================================================== */
+.mm-bottom-dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--mm-dock-h);
+  z-index: 12;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 14px 0 14px;
+  pointer-events: none;
+  transform: translate3d(0, 110%, 0);
+  opacity: 0;
+  transition:
+    transform 0.28s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.22s ease;
+}
+
+.mm-open-sheet.is-open.is-revealed .mm-bottom-dock {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition:
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.16s,
+    opacity 0.26s ease 0.14s;
+}
+
+.mm-dock-track {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.mm-dock-folder {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 76px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  overflow: visible;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  text-align: left;
+  transform: translate3d(0, 100%, 0);
+  opacity: 0;
+  transition:
+    transform 0.24s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.18s ease;
+}
+
+.mm-open-sheet.is-open.is-revealed .mm-dock-folder {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition:
+    transform 0.46s cubic-bezier(0.22, 1, 0.36, 1) calc(0.14s + var(--dock-order, 0) * 45ms),
+    opacity 0.24s ease calc(0.12s + var(--dock-order, 0) * 45ms);
+}
+
+.mm-dock-folder.is-returning {
+  animation: mmDockReturnIn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes mmDockReturnIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 42px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.mm-dock-folder:not([hidden]) ~ .mm-dock-folder:not([hidden]) {
+  margin-left: -14px;
+}
+
+.mm-dock-folder[hidden] {
+  display: none !important;
+}
+
+/* Anclado arriba y extendido +36px por debajo de bottom: 0 para que al elevarse en hover
+   jamás quede un hueco inferior mostrando el fondo del proyecto en ningún navegador */
+.mm-dock-folder-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(100% + 36px);
+  display: block;
+  transform: translate3d(0, 6px, 0);
+  filter: drop-shadow(0 -4px 10px rgba(0, 0, 0, 0.34));
+  transition: transform 0.24s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mm-dock-folder:hover {
+    z-index: 4;
+  }
+  .mm-dock-folder:hover .mm-dock-folder-inner {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+.mm-dock-folder:active .mm-dock-folder-inner {
+  transform: translate3d(0, -4px, 0) scale(0.992);
+}
+
+.mm-dock-folder:focus-visible {
+  z-index: 5;
+  outline: 2px solid rgba(255, 254, 246, 0.85);
+  outline-offset: -2px;
+  border-radius: 10px 10px 0 0;
+}
+
+.mm-dock-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.mm-dock-label {
+  position: relative;
+  z-index: 2;
+  display: block;
+  padding: 17px 16px 0 16px;
+  max-width: 74%;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.84rem, 0.94vw, 14.5px);
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  line-height: 1.2;
+  color: var(--dock-text, #FFFEF6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
 }
 
 .mm-project-scroll::-webkit-scrollbar {
@@ -2552,7 +2852,7 @@ body.panel-open .description-panel {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 22px 86px 24px 24px;
+  padding: 22px 86px calc(var(--mm-dock-h, 66px) + 22px) 24px;
   background-color: #161616;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   color: rgba(255, 255, 255, 0.65);
@@ -2576,11 +2876,11 @@ body.panel-open .description-panel {
   }
 }
 
-/* Botón flotante para volver al inicio del proyecto al scrollear hacia abajo */
+/* Botón flotante para volver al inicio del proyecto al scrollear hacia abajo (despejado sobre la barra inferior de carpetas) */
 .mm-scroll-top-btn {
   position: absolute;
   right: 22px;
-  bottom: 11px;
+  bottom: calc(var(--mm-dock-h, 66px) + 12px);
   z-index: 8;
   width: 42px;
   height: 42px;
@@ -2604,7 +2904,7 @@ body.panel-open .description-panel {
     border-color 0.16s ease;
 }
 
-.mm-folder.is-open .mm-scroll-top-btn.is-visible {
+.mm-open-sheet.is-open .mm-scroll-top-btn.is-visible {
   opacity: 1;
   pointer-events: auto;
   transform: translate3d(0, 0, 0) scale(1);
@@ -2751,6 +3051,14 @@ body.panel-open .description-panel {
     right: min(var(--panel-width), var(--panel-max-width));
     top: 0;
     bottom: 0;
+  }
+
+  .mm-folders-stack {
+    --mm-dock-h: 76px;
+  }
+
+  .mm-dock-folder {
+    height: 66px;
   }
 
   .flyers-col-2 {
@@ -2926,11 +3234,71 @@ body.panel-open .description-panel {
     height: 32px;
   }
 
-  /* Adaptación de carpetas Marfil y visor de Behance en Mobile */
+  /* Adaptación de carpetas y barra inferior persistente en Mobile */
   .mm-folders-stack {
+    --mm-dock-h: 62px;
     top: 1.5vh;
     bottom: calc(74px + env(safe-area-inset-bottom, 0px));
     width: 100%;
+  }
+
+  .mm-open-sheet {
+    left: 0;
+    right: 0;
+    border-radius: 10px 10px 0 0;
+    border-right: 1px solid var(--mm-sheet-stroke, rgba(255, 254, 246, 0.18));
+    box-shadow: 0 -6px 26px rgba(0, 0, 0, 0.45);
+  }
+
+  .mm-folder-header {
+    height: 44px;
+    padding: 2px 6px 0 10px;
+    justify-content: flex-end;
+  }
+
+  .mm-folder-viewer {
+    top: 44px;
+    left: 10px;
+    right: 10px;
+    bottom: 0;
+  }
+
+  .mm-bottom-dock {
+    padding: 0 6px;
+  }
+
+  .mm-dock-track {
+    overflow-x: auto;
+    overflow-y: visible;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    pointer-events: auto;
+    padding-top: 6px;
+  }
+
+  .mm-dock-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mm-dock-folder {
+    flex: 0 0 auto;
+    min-width: 136px;
+    max-width: 172px;
+    height: 54px;
+  }
+
+  .mm-dock-folder-inner {
+    height: calc(100% + 22px);
+  }
+
+  .mm-dock-folder:not([hidden]) ~ .mm-dock-folder:not([hidden]) {
+    margin-left: -10px;
+  }
+
+  .mm-dock-label {
+    padding: 14px 10px 0 11px;
+    font-size: 11.5px;
+    max-width: 78%;
   }
 
   .mm-folder-prints {
@@ -2954,11 +3322,6 @@ body.panel-open .description-panel {
     padding: 2px 14px 0 14px;
   }
 
-  .mm-folder-header {
-    height: 44px;
-    padding: 2px 8px 0 8px;
-  }
-
   .mm-tab-label {
     font-size: clamp(0.82rem, 3.3vw, 14px);
   }
@@ -2968,22 +3331,15 @@ body.panel-open .description-panel {
     height: 44px;
   }
 
-  .mm-folder-viewer {
-    top: 44px;
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
-  }
-
   .mm-scroll-top-btn {
     right: 14px;
-    bottom: 10px;
+    bottom: calc(var(--mm-dock-h, 58px) + 10px);
     width: 44px;
     height: 44px;
   }
 
   .mm-scroll-footer {
-    padding: 16px 74px 22px 16px;
+    padding: 16px 74px calc(var(--mm-dock-h, 58px) + 20px) 16px;
     flex-wrap: wrap;
   }
 
@@ -3336,6 +3692,19 @@ body.panel-open .description-panel {
     transition: opacity 0.3s ease !important;
   }
 
+  /* Switch de idioma en Mobile: siempre en zona superior derecha oscura */
+  .lang-switch {
+    position: fixed !important;
+    top: calc(var(--top-title-f2) + env(safe-area-inset-top, 0px)) !important;
+    right: 5.5vw !important;
+    z-index: 260 !important;
+  }
+
+  .lang-btn {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+
   /* --------------------------------------------------------------------------
      ISOTIPO OSCURO SOBRE EL PANEL CLARO EN ESQUINA INFERIOR DERECHA
      -------------------------------------------------------------------------- */
@@ -3438,8 +3807,8 @@ body.panel-open .description-panel {
     filter: none !important;
   }
 
-  /* Alternativa sobria para reduced-motion: mantiene la transición de estado por opacidad sin giro 3D */
-  .mm-folder.is-open .mm-folder-flap {
+  /* Alternativa sobria para reduced-motion: mantiene la transición de estado por opacidad sin desplazamiento */
+  .mm-open-sheet.is-open .mm-open-flap {
     transform: none !important;
     opacity: 0;
   }
