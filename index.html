@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200..600&display=swap" rel="stylesheet">
 
   <!-- Estilos principales con cache-busting -->
-  <link rel="stylesheet" href="css/style.css?v=7.1">
+  <link rel="stylesheet" href="css/style.css?v=7.5">
 </head>
 
 <body data-frame="1" data-category="sobre-mi">
@@ -253,6 +253,12 @@
       </div>
     </aside>
 
+    <!-- Switch de idioma ES / EN (Esquina superior derecha, sincronizado al contraste del panel derecho) -->
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="Selector de idioma">
+      <button type="button" class="lang-btn is-active" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+
     <!-- Isotipo esquina inferior derecha (Compartido en Frame 1 y Frame 2, transición a logo oscuro) -->
     <aside class="hero-logo-wrapper" id="heroLogoWrapper">
       <div class="hero-logo-link" aria-label="Isotipo Agustin Tabbita">
@@ -295,7 +301,7 @@
   </dialog>
 
   <!-- Script modular con cache-busting -->
-  <script src="js/main.js?v=6.3"></script>
+  <script src="js/main.js?v=6.7"></script>
 </body>
 
 </html>

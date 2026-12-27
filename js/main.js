@@ -15,6 +15,206 @@
    * de flyers para agregarlos o editarlos fácilmente.
    * ========================================================================== */
 
+  // Idioma activo ('es' | 'en') con persistencia en localStorage
+  let currentLang = (() => {
+    try {
+      const saved = localStorage.getItem('portfolio_lang');
+      return saved === 'en' ? 'en' : 'es';
+    } catch {
+      return 'es';
+    }
+  })();
+
+  const I18N = {
+    es: {
+      pageTitle: 'Agustin Tabbita | Portfolio',
+      metaDescription: 'Portfolio de Agustin Tabbita, Multimedial Designer. Exploración de diseño, interacción y experiencias digitales.',
+      goHome: 'Ir al inicio',
+      viewPortfolio: 'Ver el portfolio',
+      navAria: 'Categorías del portfolio',
+      panelAria: 'Descripción de categoría',
+      dragHandleAria: 'Desplegar o replegar información',
+      langSwitchAria: 'Selector de idioma',
+      nav: {
+        'sobre-mi': 'Sobre mi',
+        'multimediales': 'Multimediales',
+        'flyers': 'Flyers',
+        'contacto': 'Contacto'
+      },
+      sobreMi: {
+        title: 'Agustin Tabbita',
+        p1: (edad) => `Holaa, me dicen Tabbi, tengo <span id="userAge">${edad}</span> años y actualmente estudio Licenciatura en Diseño Multimedial en la Facultad de Artes UNLP.`,
+        p2: 'Me considero una persona muy creativa y predispuesta para cualquier tipo de proyecto. Elegí Diseño Multimedial porque me cuesta quedarme con una sola área del diseño y arte, siento que siempre hay algo innovador para hacer.',
+        p3: 'Me gustan mucho los videojuegos, la música y el cine. No me encasillo en un solo género, siento que todo tiene algo bueno para ofrecer.',
+        p4: 'Por ese mismo motivo creo que Diseño Multimedial es la carrera perfecta para mí, y es un poco lo que demuestro en este portfolio.',
+        cvBtn: 'ver curriculum vitae',
+        appsTitle: 'Softwares en los cuales me destaco',
+        cvDialogTitle: 'Curriculum Vitae',
+        cvDownload: 'descargar pdf',
+        cvClose: 'Cerrar Curriculum Vitae'
+      },
+      multimediales: {
+        title: 'Proyectos',
+        intro: 'Instalaciones interactivas, desarrollos digitales, motion graphics y proyectos integrales donde cruzo diseño, código y experiencias visuales.',
+        behanceDesc: 'Cada carpeta guarda un proyecto sincronizado desde mi cuenta de Behance. Seleccioná cualquiera para desplegar y recorrer la presentación completa.',
+        profileBtn: 'ver perfil en behance',
+        profileAria: 'Ver perfil de Behance de Agustin Tabbita',
+        projectBtn: 'ver en behance',
+        projectAria: (title) => `Abrir ${title} en Behance`,
+        footerNote: 'Presentación completa sincronizada con Behance',
+        footerLink: 'Abrir original en Behance',
+        closeProject: 'Cerrar proyecto',
+        backToTop: 'Volver al inicio del proyecto',
+        otherProjects: 'Otros proyectos de Multimediales'
+      },
+      flyers: {
+        title: 'Afiches',
+        intro: 'Flyers, posters, afiches, postales. Piezas graficas que hago de cosas que me gustan, de cosas que vi, de lo que me fanatice o que simplemente tenia ganas de hacer.',
+        instagramDesc: 'Todos estos diseños y muchos más los comparto en mi cuenta de Instagram',
+        instagramBtn: 'ver más en @tabbidm02',
+        instagramAria: 'Ver más en @tabbidm02',
+        prevVariation: 'Variación anterior',
+        nextVariation: 'Variación siguiente',
+        closeFlyer: 'Cerrar flyer'
+      },
+      contacto: {
+        title: 'Laburemos juntos',
+        intro: '¿Tenés un proyecto, una idea o ganas de colaborar? Escribime por cualquiera de estos canales.',
+        channelsAria: 'Canales de contacto',
+        thanks: 'Muchas gracias!'
+      }
+    },
+    en: {
+      pageTitle: 'Agustin Tabbita | Portfolio',
+      metaDescription: 'Portfolio of Agustin Tabbita, Multimedia Designer. Exploring design, interaction, and digital experiences.',
+      goHome: 'Go to home',
+      viewPortfolio: 'View portfolio',
+      navAria: 'Portfolio categories',
+      panelAria: 'Category description',
+      dragHandleAria: 'Expand or collapse information',
+      langSwitchAria: 'Language selector',
+      nav: {
+        'sobre-mi': 'About me',
+        'multimediales': 'Multimedia',
+        'flyers': 'Flyers',
+        'contacto': 'Contact'
+      },
+      sobreMi: {
+        title: 'Agustin Tabbita',
+        p1: (edad) => `Hi! People call me Tabbi, I'm <span id="userAge">${edad}</span> years old and I'm currently studying a Bachelor's Degree in Multimedia Design at the Faculty of Arts, UNLP.`,
+        p2: 'I consider myself a very creative person, always eager to take on any kind of project. I chose Multimedia Design because I find it hard to stick to just one area of design and art — I always feel there is something innovative to create.',
+        p3: 'I love video games, music, and cinema. I never box myself into a single genre; I feel everything has something great to offer.',
+        p4: 'For that exact reason I believe Multimedia Design is the perfect degree for me, and that is what I showcase throughout this portfolio.',
+        cvBtn: 'view curriculum vitae',
+        appsTitle: 'Software I specialize in',
+        cvDialogTitle: 'Curriculum Vitae',
+        cvDownload: 'download pdf',
+        cvClose: 'Close Curriculum Vitae'
+      },
+      multimediales: {
+        title: 'Projects',
+        intro: 'Interactive installations, digital developments, motion graphics, and multidisciplinary projects where design, code, and visual experiences intersect.',
+        behanceDesc: 'Each folder holds a project synced from my Behance profile. Select any folder to open and browse the full presentation.',
+        profileBtn: 'view behance profile',
+        profileAria: 'View Agustin Tabbita Behance profile',
+        projectBtn: 'view on behance',
+        projectAria: (title) => `Open ${title} on Behance`,
+        footerNote: 'Full presentation synced with Behance',
+        footerLink: 'Open original on Behance',
+        closeProject: 'Close project',
+        backToTop: 'Back to top of project',
+        otherProjects: 'Other Multimedia projects'
+      },
+      flyers: {
+        title: 'Posters',
+        intro: 'Flyers, posters, prints, and postcards. Graphic pieces I create about things I love, things I watched, obsessions, or simply ideas I felt like making.',
+        instagramDesc: 'I share all these designs and many more on my Instagram account',
+        instagramBtn: 'see more on @tabbidm02',
+        instagramAria: 'See more on @tabbidm02',
+        prevVariation: 'Previous variation',
+        nextVariation: 'Next variation',
+        closeFlyer: 'Close flyer'
+      },
+      contacto: {
+        title: "Let's work together",
+        intro: 'Have a project, an idea, or want to collaborate? Reach out through any of these channels.',
+        channelsAria: 'Contact channels',
+        thanks: 'Thank you!'
+      }
+    }
+  };
+
+  const PROJECT_TRANSLATIONS_EN = {
+    '260393023': {
+      title: 'Laguna Mapping',
+      description: 'Final project for the Tecno 3 course, where we created an interactive projection mapping of a lagoon with projected fish and corals. When passing a hand over the different colored corals, the fish took on that coral’s color.\n\nThis was a large group project, and I focused on executing the projection mapping.'
+    },
+    '260392257': {
+      title: 'Typographic Sign',
+      description: 'Assignment #2 for the Art, Design, Gender, and Diversity course in the Multimedia Design degree. The brief asked us to create a typographic sign based on the things each of us felt defined us.'
+    },
+    '260391635': {
+      title: 'Babasónicos Vinyl - Mucho',
+      description: 'Final project for Visual Language 1 in the Multimedia Design degree, focused on working with texture both digitally and physically.\nMy idea was to recreate the cover of Babasónicos’ album "Mucho", forming its illustrations out of the actual lyrics of the songs on the record — using a very small, dense typeface to fill most of the space.'
+    },
+    '258383987': {
+      title: 'Fanzine — “The Iron Youth”',
+      description: 'A small fanzine based on a study project by Danna Cipollone about the book and film “All Quiet on the Western Front”.'
+    },
+    '258156263': {
+      title: 'Paren las Notis',
+      description: 'Paren las Notis is a browser extension built by a neurotic fan who ONLY wants notifications for the show Paren La Mano on the Vorterix channel — and not all of their other shows or clips. (Always with respect for the rest of their shows.)\n\nReal-time notifications the moment a new video drops, a favorites tab to save iconic episodes, and a smart search by title or month.'
+    }
+  };
+
+  const CATEGORY_CHIP_TRANSLATIONS_EN = {
+    'Técnicas de proyección visual': 'Projection Mapping',
+    'Diseño interactivo': 'Interactive Design',
+    'Diseño gráfico': 'Graphic Design',
+    'Tipografía': 'Typography',
+    'Música': 'Music',
+    'Dirección artística': 'Art Direction',
+    'Ilustración': 'Illustration',
+    'Diseño web': 'Web Design'
+  };
+
+  const MONTH_TRANSLATIONS_EN = {
+    'Enero': 'January',
+    'Febrero': 'February',
+    'Marzo': 'March',
+    'Abril': 'April',
+    'Mayo': 'May',
+    'Junio': 'June',
+    'Julio': 'July',
+    'Agosto': 'August',
+    'Septiembre': 'September',
+    'Octubre': 'October',
+    'Noviembre': 'November',
+    'Diciembre': 'December'
+  };
+
+  const t = () => I18N[currentLang] || I18N.es;
+
+  const getFlyerTitle = (flyer) => (currentLang === 'en' && flyer.tituloEn) ? flyer.tituloEn : flyer.titulo;
+  const getFlyerDesc = (flyer) => (currentLang === 'en' && flyer.descripcionEn) ? flyer.descripcionEn : flyer.descripcion;
+
+  const localizePublishedLabel = (label = '') => {
+    if (currentLang !== 'en' || !label) return label;
+    return label.replace(/\b(Enero|Febrero|Marzo|Abril|Mayo|Junio|Julio|Agosto|Septiembre|Octubre|Noviembre|Diciembre)\b/g, (m) => MONTH_TRANSLATIONS_EN[m] || m);
+  };
+
+  const getLocalizedProject = (project) => {
+    if (!project || currentLang !== 'en') return project;
+    const tr = PROJECT_TRANSLATIONS_EN[String(project.id)];
+    return {
+      ...project,
+      title: tr?.title || project.title,
+      description: tr?.description || project.description,
+      publishedLabel: localizePublishedLabel(project.publishedLabel),
+      categories: (project.categories || []).map((c) => CATEGORY_CHIP_TRANSLATIONS_EN[c] || c)
+    };
+  };
+
   const CARPETA_FLYERS = './flyers/';
 
   // Título de la categoría Flyers en el panel lateral:
@@ -278,65 +478,78 @@
     {
       archivos: ["dtmf-bad-bunny.webp"],
       titulo: "DTmF - Bad Bunny",
-      descripcion: "Afiche que hice cuando escuché por completo el álbum. Dibujos propios, muchas texturas y pruebas de composición."
+      descripcion: "Afiche que hice cuando escuché por completo el álbum. Dibujos propios, muchas texturas y pruebas de composición.",
+      descripcionEn: "Poster I made after listening to the entire album. Original illustrations, layered textures, and composition experiments."
     },
     {
       archivos: ["mdq-mar-del-plata.webp"],
       titulo: "MDQ - Mar Del Plata",
-      descripcion: "Poster de la hermosa ciudad de Mar Del Plata, con una fotografía propia de la playa Alfonsina, un bello día de Febrero."
+      descripcion: "Poster de la hermosa ciudad de Mar Del Plata, con una fotografía propia de la playa Alfonsina, un bello día de Febrero.",
+      descripcionEn: "Poster of the beautiful city of Mar del Plata, featuring my own photo of Alfonsina Beach on a sunny February day."
     },
     {
       archivos: ["cadaver-exquisito.webp"],
       titulo: "Cadáver Exquisito",
-      descripcion: "Flyer un poco básico, de una de las mejores obras literarias que leí, probando con texturas."
+      tituloEn: "Tender Is the Flesh",
+      descripcion: "Flyer un poco básico, de una de las mejores obras literarias que leí, probando con texturas.",
+      descripcionEn: "A minimal flyer inspired by one of the best books I've ever read, experimenting with textures."
     },
     {
       archivos: ["cato-y-paco-v1.webp"],
       titulo: "Cato & Paco - Ver.1",
-      descripcion: "Diseño que hice cuando Catriel y Paco sacaron su disco debut como duo."
+      descripcion: "Diseño que hice cuando Catriel y Paco sacaron su disco debut como duo.",
+      descripcionEn: "Design I made when Ca7riel & Paco Amoroso released their debut album as a duo."
     },
     {
       archivos: ["cato-y-paco-v2.webp"],
       titulo: "Cato & Paco - Ver.2",
-      descripcion: "Segundo diseño que hice cuando Catriel y Paco sacaron su disco debut como duo."
+      descripcion: "Segundo diseño que hice cuando Catriel y Paco sacaron su disco debut como duo.",
+      descripcionEn: "Second design I made when Ca7riel & Paco Amoroso released their debut album as a duo."
     },
     {
       archivos: ["tunic-v1.webp"],
       titulo: "Tunic - Ver.1",
-      descripcion: "Uno de los diseños que hice para este hermoso juego, me volvió loco la primera vez que lo jugué. Prueba con transparencias y texto."
+      descripcion: "Uno de los diseños que hice para este hermoso juego, me volvió loco la primera vez que lo jugué. Prueba con transparencias y texto.",
+      descripcionEn: "One of the designs I made for this gorgeous game — it blew my mind the first time I played it. Experimenting with transparencies and typography."
     },
     {
       archivos: ["tunic-v2.webp"],
       titulo: "Tunic - Ver.2",
-      descripcion: "Diseño por lo que me enloqueció el juego de Tunic. Tratando de imitar algo más verosímil del juego."
+      descripcion: "Diseño por lo que me enloqueció el juego de Tunic. Tratando de imitar algo más verosímil del juego.",
+      descripcionEn: "Another tribute to how obsessed I was with Tunic, aiming for a look closer to the game's own aesthetic."
     },
     {
       archivos: ["misternacho-offline.webp"],
       titulo: "Misternacho - Offline",
       descripcion: "Banner que hice para el streamer Misternacho para su canal de Kick, utilizado actualmente.",
+      descripcionEn: "Offline banner I designed for streamer Misternacho's Kick channel, currently in use.",
       scale: 2.6
     },
     {
       archivos: ["porsche-911.webp"],
       titulo: "Porsche 911",
-      descripcion: "En una época me fanaticé con este auto, lo adoro. Jugué mucho con texturas además de contrastes de grises y rojos."
+      descripcion: "En una época me fanaticé con este auto, lo adoro. Jugué mucho con texturas además de contrastes de grises y rojos.",
+      descripcionEn: "I went through a phase where I was obsessed with this car — I love it. Played heavily with textures alongside gray and red contrasts."
     },
     // --- SERIE AGRUPADA 1: PlayStation 30th Anniversary (Rotación de variaciones) ---
     {
       archivos: ["ps1-30th-black.webp", "ps1-30th-grey.webp", "ps1-30th-white.webp"],
       intervalo: 3000,
       titulo: "PlayStation 30th Anniversary",
-      descripcion: "Una serie de Flyers que hice para el aniversario de la PlayStation 1, unos cuantos recolors"
+      descripcion: "Una serie de Flyers que hice para el aniversario de la PlayStation 1, unos cuantos recolors",
+      descripcionEn: "A flyer series I made for the PlayStation 1 30th anniversary, featuring several color variations."
     },
     {
       archivos: ["horizon-zero-dawn-v1.webp"],
       titulo: "Horizon Zero Dawn - Ver.1",
-      descripcion: "Uno de los primeros Flyers que hice, había terminado de jugar este juego y necesitaba demostrar lo que me había gustado."
+      descripcion: "Uno de los primeros Flyers que hice, había terminado de jugar este juego y necesitaba demostrar lo que me había gustado.",
+      descripcionEn: "One of the very first flyers I ever made — I had just finished the game and needed to express how much I loved it."
     },
     {
       archivos: ["horizon-zero-dawn-v2.webp"],
       titulo: "Horizon Zero Dawn - Ver.2",
-      descripcion: "Otro de los primeros Flyers que hice, había terminado de jugar este juego y necesitaba demostrar lo que me había gustado."
+      descripcion: "Otro de los primeros Flyers que hice, había terminado de jugar este juego y necesitaba demostrar lo que me había gustado.",
+      descripcionEn: "Another one of my earliest flyers, created right after finishing Horizon Zero Dawn."
     },
     // --- SERIE AGRUPADA 2: Star Wars (Colección rotatoria de carátulas) ---
     {
@@ -350,58 +563,74 @@
       ],
       intervalo: 3000,
       titulo: "Star Wars - Carátulas",
+      tituloEn: "Star Wars - Covers",
       descripcion: "Colección de carátulas que hice de la saga de Star Wars, jugando con minimalismo y paletas de colores específicas",
+      descripcionEn: "Collection of Star Wars saga covers I designed, playing with minimalism and curated color palettes.",
       scale: 2.15
     },
     {
       archivos: ["darth-maul-v1.webp"],
       titulo: "Darth Maul - Ver.1",
-      descripcion: "Villano que amo de Star Wars, mi personaje favorito incluso. Contrastes y juego de texturas en los textos."
+      descripcion: "Villano que amo de Star Wars, mi personaje favorito incluso. Contrastes y juego de texturas en los textos.",
+      descripcionEn: "A Star Wars villain I love — my favorite character, actually. Bold contrasts and textured typography."
     },
     {
       archivos: ["darth-maul-v2.webp"],
       titulo: "Darth Maul - Ver.2",
-      descripcion: "Villano que amo de Star Wars, mi personaje favorito incluso. Contrastes y juego de texturas en los textos. Ilustraciones sacadas de sus propios comics."
+      descripcion: "Villano que amo de Star Wars, mi personaje favorito incluso. Contrastes y juego de texturas en los textos. Ilustraciones sacadas de sus propios comics.",
+      descripcionEn: "My favorite Star Wars character. Bold contrasts, textured lettering, and artwork pulled from his own comics."
     },
     {
       archivos: ["desde-el-respeto-neuropibes.webp"],
       titulo: "Desde el Respeto - Neuropibes",
-      descripcion: "Flyer que hice con cariño para un gran programa de streaming en Vorterix, Desde El Respeto."
+      descripcion: "Flyer que hice con cariño para un gran programa de streaming en Vorterix, Desde El Respeto.",
+      descripcionEn: "A flyer I made with love for a great streaming show on Vorterix, Desde El Respeto."
     },
     {
       archivos: ["senna.webp"],
       titulo: "Senna",
-      descripcion: "Flyer hecho después de ver el documental de Senna"
+      descripcion: "Flyer hecho después de ver el documental de Senna",
+      descripcionEn: "Flyer made right after watching the Senna documentary."
     },
     {
       archivos: ["la-virgen-de-la-tosquera.webp"],
       titulo: "La Virgen de la Tosquera",
-      descripcion: "Flyer que hice para participar del concurso de Diseños para la película La Virgen de la Tosquera, basado en el cuento de Mariana Enriquez"
+      descripcion: "Flyer que hice para participar del concurso de Diseños para la película La Virgen de la Tosquera, basado en el cuento de Mariana Enriquez",
+      descripcionEn: "Poster submitted to the design contest for the film La Virgen de la Tosquera, based on Mariana Enriquez's short story."
     },
     {
       archivos: ["argentina-inglaterra.webp"],
       titulo: "Argentina - Inglaterra",
-      descripcion: "Homenaje al partido del Mundial 2026 de Argentina contra Inglaterra, emocionante partido. De mis flyers favoritos"
+      tituloEn: "Argentina vs. England",
+      descripcion: "Homenaje al partido del Mundial 2026 de Argentina contra Inglaterra, emocionante partido. De mis flyers favoritos",
+      descripcionEn: "Tribute to the thrilling 2026 World Cup match between Argentina and England. One of my personal favorites."
     },
     {
       archivos: ["bad-bunny-dtmf-tour.webp"],
       titulo: "Bad Bunny - Dtmf Tour",
-      descripcion: "Flyer que hice con fotos propias tomadas en el increíble recital de Bad Bunny en el Monumental."
+      descripcion: "Flyer que hice con fotos propias tomadas en el increíble recital de Bad Bunny en el Monumental.",
+      descripcionEn: "Poster built with my own photos taken at Bad Bunny's incredible concert at Estadio Monumental."
     },
     {
       archivos: ["vuelo-de-brujas.webp"],
       titulo: "Vuelo de Brujas",
-      descripcion: "Flyer inspirado en la obra 'Vuelo de brujas' de Francisco de Goya."
+      tituloEn: "Witches' Flight",
+      descripcion: "Flyer inspirado en la obra 'Vuelo de brujas' de Francisco de Goya.",
+      descripcionEn: "Poster inspired by Francisco de Goya's painting 'Witches' Flight'."
     },
     {
       archivos: ["calendario-2026.webp"],
       titulo: "Calendario 2026",
-      descripcion: "Calendario hecho para regalar, con cariño y dibujos propios."
+      tituloEn: "2026 Calendar",
+      descripcion: "Calendario hecho para regalar, con cariño y dibujos propios.",
+      descripcionEn: "A gift calendar made with care and original hand-drawn illustrations."
     },
     {
       archivos: ["placa-dental.webp"],
       titulo: "Placa dental",
-      descripcion: "Sí, es una placa dental mía, no sé a qué vino, pero quedó cool."
+      tituloEn: "Dental X-Ray",
+      descripcion: "Sí, es una placa dental mía, no sé a qué vino, pero quedó cool.",
+      descripcionEn: "Yes, that's my own dental X-ray. Not sure how the idea came up, but it turned out cool."
     },
     // --- SERIE AGRUPADA 3: Gracias Eternas (Colección rotatoria de 3 piezas) ---
     {
@@ -413,6 +642,7 @@
       intervalo: 3000,
       titulo: "Gracias Eternas",
       descripcion: "Serie de Flyers realizada en conmemoración del subcampeonato obtenido por la Selección Argentina en el Mundial 2026.",
+      descripcionEn: "Poster series celebrating the Argentina National Team's runner-up finish at the 2026 World Cup.",
       fit: "contain",
       bg: "#FDFCF8"
     }
@@ -1067,34 +1297,15 @@
   /* --------------------------------------------------------------------------
    * 5. DATOS Y CONTROLADOR DEL MENÚ DE CATEGORÍAS & PANEL DE DESCRIPCIÓN
    * -------------------------------------------------------------------------- */
-  let cachedSobreMiHtml = null;
-
   const getTextoSobreMi = () => {
-    // Si el usuario editó index.html directamente, capturamos automáticamente su HTML del DOM
-    if (!cachedSobreMiHtml) {
-      const descEl = document.getElementById('panelCategoryDesc');
-      if (descEl && descEl.innerHTML.trim().length > 0) {
-        cachedSobreMiHtml = descEl.innerHTML;
-      }
-    }
-
     const edad = calcularEdad();
-
-    if (cachedSobreMiHtml) {
-      const tempDiv = document.createElement('div');
-      tempDiv.innerHTML = cachedSobreMiHtml;
-      const ageSpan = tempDiv.querySelector('#userAge');
-      if (ageSpan) {
-        ageSpan.textContent = edad.toString();
-      }
-      return tempDiv.innerHTML;
-    }
+    const copy = t().sobreMi;
 
     return `
-      <p>Holaa, me dicen Tabbi, tengo <span id="userAge">${edad}</span> años y actualmente estudio Licenciatura en Diseño Multimedial en la Facultad de Artes UNLP.</p>
-      <p>Me considero una persona muy creativa y predispuesta para cualquier tipo de proyecto. Elegí Diseño Multimedial porque me cuesta quedarme con una sola área del diseño y arte, siento que siempre hay algo innovador para hacer.</p>
-      <p>Me gustan mucho los videojuegos, la música y el cine. No me encasillo en un solo género, siento que todo tiene algo bueno para ofrecer.</p>
-      <p>Por ese mismo motivo creo que Diseño Multimedial es la carrera perfecta para mí, y es un poco lo que demuestro en este portfolio.</p>
+      <p>${copy.p1(edad)}</p>
+      <p>${copy.p2}</p>
+      <p>${copy.p3}</p>
+      <p>${copy.p4}</p>
       <button type="button" class="panel-btn-cv" data-open-cv aria-haspopup="dialog" aria-controls="cvDialog">
         <span class="btn-cv-icon-box" aria-hidden="true">
           <svg class="btn-cv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1105,10 +1316,10 @@
             <line x1="10" y1="9" x2="8" y2="9"></line>
           </svg>
         </span>
-        <span class="btn-cv-text">ver curriculum vitae</span>
+        <span class="btn-cv-text">${copy.cvBtn}</span>
       </button>
       <div class="apps-section">
-        <p class="apps-title">Softwares en los cuales me destaco</p>
+        <p class="apps-title">${copy.appsTitle}</p>
         <ul class="software-list">
           <li class="software-item" data-software="resolume">
             <span class="software-name">Resolume Arena</span>
@@ -1137,6 +1348,7 @@
   };
 
   const getTextoContacto = () => {
+    const copy = t().contacto;
     const itemsHtml = CANALES_CONTACTO.map((canal) => {
       const icon = CONTACTO_ICONS[canal.id] || SVG_ICON_EXTERNAL;
       const inner = `
@@ -1155,29 +1367,29 @@
     }).join('');
 
     return `
-      <p>${TEXTO_INTRO_CONTACTO}</p>
-      <ul class="contacto-list" aria-label="Canales de contacto">
+      <p>${copy.intro}</p>
+      <ul class="contacto-list" aria-label="${copy.channelsAria}">
         ${itemsHtml}
       </ul>
-      <p class="contacto-thanks">Muchas gracias!</p>
+      <p class="contacto-thanks">${copy.thanks}</p>
     `;
   };
 
   const CATEGORY_DATA = {
     'sobre-mi': {
-      title: 'Agustin Tabbita',
+      title: () => t().sobreMi.title,
       desc: getTextoSobreMi
     },
     'multimediales': {
-      title: 'Proyectos',
-      desc: 'Instalaciones interactivas, motion graphics y proyectos audiovisuales que exploran el espacio, el tiempo y la relación activa con el espectador.'
+      title: () => t().multimediales.title,
+      desc: () => t().multimediales.intro
     },
     'flyers': {
-      title: TITULO_FLYERS,
+      title: () => t().flyers.title,
       desc: ''
     },
     'contacto': {
-      title: TITULO_CONTACTO,
+      title: () => t().contacto.title,
       desc: getTextoContacto
     }
   };
@@ -1481,8 +1693,9 @@
       clearTimeout(this.descTextTimer);
 
       const render = () => {
+        const copy = t().flyers;
         if (this.panelTitle) {
-          this.panelTitle.textContent = TITULO_FLYERS;
+          this.panelTitle.textContent = copy.title;
           this.panelTitle.classList.remove('is-hidden', 'is-intro-hidden');
         }
         if (this.panelLine) {
@@ -1490,9 +1703,9 @@
         }
         if (this.panelDesc) {
           this.panelDesc.innerHTML = `
-            <p>${TEXTO_INTRO_FLYERS}</p>
-            <p>${TEXTO_INSTAGRAM_FLYERS}</p>
-            <a href="${URL_INSTAGRAM}" target="_blank" rel="noopener noreferrer" class="panel-btn-instagram" aria-label="Ver más en @tabbidm02">
+            <p>${copy.intro}</p>
+            <p>${copy.instagramDesc}</p>
+            <a href="${URL_INSTAGRAM}" target="_blank" rel="noopener noreferrer" class="panel-btn-instagram" aria-label="${copy.instagramAria}">
               <span class="btn-ig-icon-box" aria-hidden="true">
                 <svg class="btn-ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -1500,7 +1713,7 @@
                   <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
                 </svg>
               </span>
-              <span class="btn-ig-text">ver más en @tabbidm02</span>
+              <span class="btn-ig-text">${copy.instagramBtn}</span>
             </a>
           `;
         }
@@ -1528,14 +1741,14 @@
 
       const render = () => {
         if (this.panelTitle) {
-          this.panelTitle.textContent = flyer.titulo;
+          this.panelTitle.textContent = getFlyerTitle(flyer);
           this.panelTitle.classList.remove('is-hidden', 'is-intro-hidden');
         }
         if (this.panelLine) {
           this.panelLine.classList.remove('is-hidden');
         }
         if (this.panelDesc) {
-          this.panelDesc.innerHTML = `<p>${flyer.descripcion}</p>`;
+          this.panelDesc.innerHTML = `<p>${getFlyerDesc(flyer)}</p>`;
         }
         if (this.panelTextContainer) {
           this.panelTextContainer.classList.remove('is-changing');
@@ -1561,8 +1774,9 @@
       clearTimeout(this.descTextTimer);
 
       const render = () => {
+        const copy = t().multimediales;
         if (this.panelTitle) {
-          this.panelTitle.textContent = 'Proyectos';
+          this.panelTitle.textContent = copy.title;
           this.panelTitle.classList.remove('is-hidden', 'is-intro-hidden');
         }
         if (this.panelLine) {
@@ -1570,11 +1784,11 @@
         }
         if (this.panelDesc) {
           this.panelDesc.innerHTML = `
-            <p>${TEXTO_INTRO_MULTIMEDIALES}</p>
-            <p>${TEXTO_BEHANCE_MULTIMEDIALES}</p>
-            <a href="${URL_BEHANCE}" target="_blank" rel="noopener noreferrer" class="panel-btn-behance" aria-label="Ver perfil de Behance de Agustin Tabbita">
+            <p>${copy.intro}</p>
+            <p>${copy.behanceDesc}</p>
+            <a href="${URL_BEHANCE}" target="_blank" rel="noopener noreferrer" class="panel-btn-behance" aria-label="${copy.profileAria}">
               ${SVG_ICON_EXTERNAL}
-              <span>ver perfil en behance</span>
+              <span>${copy.profileBtn}</span>
             </a>
           `;
         }
@@ -1607,8 +1821,10 @@
         .replace(/"/g, '&quot;');
 
       const render = () => {
+        const locProject = getLocalizedProject(project);
+        const copy = t().multimediales;
         if (this.panelTitle) {
-          this.panelTitle.textContent = project.title;
+          this.panelTitle.textContent = locProject.title;
           this.panelTitle.classList.remove('is-hidden', 'is-intro-hidden');
         }
         if (this.panelLine) {
@@ -1616,29 +1832,29 @@
         }
         if (this.panelDesc) {
           const chips = [
-            ...(project.categories || []),
-            ...(project.tools || []),
-            project.publishedLabel
+            ...(locProject.categories || []),
+            ...(locProject.tools || []),
+            locProject.publishedLabel
           ].filter(Boolean);
 
           const chipsHtml = chips.length > 0
             ? `<div class="mm-panel-meta">${chips.map((c) => `<span class="mm-meta-chip">${escapeHtml(c)}</span>`).join('')}</div>`
             : '';
 
-          const paragraphs = String(project.description || '')
+          const paragraphs = String(locProject.description || '')
             .split(/\n{2,}/)
             .map((p) => p.trim())
             .filter(Boolean)
             .map((p) => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`)
             .join('');
 
-          const safeProjectUrl = sanitizeSafeUrl(project.url, BEHANCE_ALLOWED_HOSTS) || URL_BEHANCE;
+          const safeProjectUrl = sanitizeSafeUrl(locProject.url, BEHANCE_ALLOWED_HOSTS) || URL_BEHANCE;
           this.panelDesc.innerHTML = `
             ${chipsHtml}
             ${paragraphs}
-            <a href="${escapeHtml(safeProjectUrl)}" target="_blank" rel="noopener noreferrer" class="panel-btn-behance" aria-label="Abrir ${escapeHtml(project.title)} en Behance">
+            <a href="${escapeHtml(safeProjectUrl)}" target="_blank" rel="noopener noreferrer" class="panel-btn-behance" aria-label="${escapeHtml(copy.projectAria(locProject.title))}">
               ${SVG_ICON_EXTERNAL}
-              <span>ver en behance</span>
+              <span>${copy.projectBtn}</span>
             </a>
           `;
         }
@@ -1669,6 +1885,10 @@
       }
 
       if (categoryName === 'flyers') {
+        if (this.flyersManager?.lightboxFlyer) {
+          this.showFlyerDetail(this.flyersManager.lightboxFlyer);
+          return;
+        }
         this.showFlyersIntro();
         return;
       }
@@ -1699,7 +1919,9 @@
       const data = CATEGORY_DATA[categoryName];
       if (!data) return;
 
-      if (this.panelTitle) this.panelTitle.textContent = data.title;
+      if (this.panelTitle) {
+        this.panelTitle.textContent = typeof data.title === 'function' ? data.title() : data.title;
+      }
       if (this.panelDesc) {
         const content = typeof data.desc === 'function' ? data.desc() : data.desc;
         if (typeof content === 'string' && content.includes('<')) {
@@ -3491,11 +3713,20 @@
       this.projects = FALLBACK_BEHANCE_PROJECTS.slice(); // Más reciente primero
       this.renderList = []; // De atrás (más antiguo) hacia adelante (más reciente)
       this.folderNodes = [];
+      this.openSheetEl = null;
+      this.openFlapEl = null;
+      this.dockEl = null;
+      this.dockTrackEl = null;
+      this.closeBtnEl = null;
+      this.scrollTopBtnEl = null;
       this.openIndex = null;
       this.lastWidth = 0;
       this.lastHeight = 0;
       this.entranceTimers = [];
       this.pendingThrowTimer = null;
+      this.revealRafId = null;
+      this.closeTimer = null;
+      this.switchTimer = null;
 
       if (!this.stage) return;
       this.init();
@@ -3507,12 +3738,13 @@
       this.stage.innerHTML = '';
       this.stage.appendChild(this.stackEl);
 
-      // Clic fuera de la carpeta abierta (en el fondo oscuro) la cierra plegando la tapa
+      // Clic fuera de la hoja abierta y de las solapas (en el fondo oscuro) cierra y vuelve a la intro
       document.addEventListener('click', (e) => {
         if (!this.hasOpenProject()) return;
         if (this.categoriesController?.activeCategory !== 'multimediales') return;
         if (
-          e.target.closest('.mm-folder.is-open') ||
+          e.target.closest('.mm-open-sheet') ||
+          e.target.closest('.mm-folder-trigger') ||
           e.target.closest('#categoryDescPanel') ||
           e.target.closest('#categoriesNav') ||
           e.target.closest('#titleHomeBtn')
@@ -3668,9 +3900,63 @@
       this.renderList = this.projects.slice().reverse();
       this.folderNodes = [];
       this.openIndex = null;
+      this.stackEl.classList.remove('has-open-project');
       this.stackEl.innerHTML = '';
 
       const total = this.renderList.length;
+
+      // Hoja abierta compartida a ancho completo + barra inferior fija de carpetas
+      const openSheet = document.createElement('div');
+      openSheet.className = 'mm-open-sheet';
+      openSheet.setAttribute('aria-hidden', 'true');
+
+      const openFlap = document.createElement('div');
+      openFlap.className = 'mm-open-flap';
+      openFlap.setAttribute('aria-hidden', 'true');
+
+      const header = document.createElement('div');
+      header.className = 'mm-folder-header';
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'mm-close-btn';
+      closeBtn.setAttribute('aria-label', 'Cerrar proyecto');
+      closeBtn.innerHTML = SVG_ICON_CLOSE;
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const viaKeyboard = e.detail === 0;
+        this.closeProject({ restoreFocus: viaKeyboard });
+      });
+
+      header.appendChild(closeBtn);
+
+      const viewer = document.createElement('div');
+      viewer.className = 'mm-folder-viewer';
+
+      const scrollTopBtn = document.createElement('button');
+      scrollTopBtn.type = 'button';
+      scrollTopBtn.className = 'mm-scroll-top-btn';
+      scrollTopBtn.setAttribute('aria-label', 'Volver al inicio del proyecto');
+      scrollTopBtn.innerHTML = SVG_ICON_ARROW_UP;
+      scrollTopBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const activeScroller = this.getActiveScrollContainer();
+        if (activeScroller) {
+          activeScroller.scrollTo({
+            top: 0,
+            behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+          });
+        }
+      });
+
+      // Barra inferior persistente durante todo el scroll: muestra las demás carpetas (oculta la activa)
+      const bottomDock = document.createElement('nav');
+      bottomDock.className = 'mm-bottom-dock';
+      bottomDock.setAttribute('aria-label', 'Otros proyectos de Multimediales');
+
+      const dockTrack = document.createElement('div');
+      dockTrack.className = 'mm-dock-track';
+      bottomDock.appendChild(dockTrack);
 
       this.renderList.forEach((proj, idx) => {
         const isFront = (idx === total - 1);
@@ -3740,8 +4026,6 @@
         shell.appendChild(svgBack);
         shell.appendChild(printsWrap);
 
-        // Tapa frontal 3D (hoja con solapa + nombre impreso en la pestaña):
-        // al abrirse la carpeta, toda la tapa se pliega hacia afuera y desaparecen solapa y nombre juntos
         const flap = document.createElement('div');
         flap.className = 'mm-folder-flap';
 
@@ -3756,27 +4040,65 @@
         flap.appendChild(svgFront);
         flap.appendChild(flapTabWrap);
 
-        // Cabecera al abrir: únicamente la cruz limpia de cierre a la derecha (sin título ni contorno)
-        const header = document.createElement('div');
-        header.className = 'mm-folder-header';
-
-        const closeBtn = document.createElement('button');
-        closeBtn.type = 'button';
-        closeBtn.className = 'mm-close-btn';
-        closeBtn.setAttribute('aria-label', `Cerrar carpeta ${proj.title}`);
-        closeBtn.innerHTML = SVG_ICON_CLOSE;
-        closeBtn.addEventListener('click', (e) => {
+        // Botón semántico accesible para abrir la carpeta cerrada
+        const triggerBtn = document.createElement('button');
+        triggerBtn.type = 'button';
+        triggerBtn.className = 'mm-folder-trigger';
+        triggerBtn.setAttribute('aria-label', `Abrir proyecto ${proj.title}`);
+        triggerBtn.addEventListener('click', (e) => {
           e.stopPropagation();
-          const viaKeyboard = e.detail === 0;
-          this.closeProject({ restoreFocus: viaKeyboard });
+          this.openProject(idx);
         });
 
-        header.appendChild(closeBtn);
+        inner.appendChild(shell);
+        inner.appendChild(flap);
+        inner.appendChild(triggerBtn);
+        article.appendChild(inner);
+        this.stackEl.appendChild(article);
 
-        // Visor con el scroll completo de todos los módulos del proyecto de Behance
-        const viewer = document.createElement('div');
-        viewer.className = 'mm-folder-viewer';
+        // Mini-carpeta Silueta C en la barra inferior persistente (desaparece cuando este proyecto está activo)
+        const dockBtn = document.createElement('button');
+        dockBtn.type = 'button';
+        dockBtn.className = 'mm-dock-folder';
+        dockBtn.setAttribute('aria-label', `Cambiar al proyecto ${proj.title}`);
+        dockBtn.style.setProperty('--dock-text', theme.text);
 
+        const dockInner = document.createElement('span');
+        dockInner.className = 'mm-dock-folder-inner';
+
+        const dockSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        dockSvg.setAttribute('class', 'mm-dock-svg');
+        dockSvg.setAttribute('viewBox', '0 0 220 104');
+        dockSvg.setAttribute('preserveAspectRatio', 'none');
+        dockSvg.setAttribute('aria-hidden', 'true');
+
+        const dockBack = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        dockBack.setAttribute('d', 'M 1,11 Q 1,1 11,1 L 209,1 Q 219,1 219,11 L 219,104 L 1,104 Z');
+        dockBack.setAttribute('fill', theme.back);
+        dockBack.setAttribute('stroke', strokeCol);
+        dockBack.setAttribute('stroke-width', '1');
+
+        const dockFront = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        dockFront.setAttribute('d', 'M 1,15 Q 1,5 11,5 L 154,5 C 166,5 168,24 180,24 L 209,24 Q 219,24 219,34 L 219,104 L 1,104 Z');
+        dockFront.setAttribute('fill', theme.front);
+        dockFront.setAttribute('stroke', strokeCol);
+        dockFront.setAttribute('stroke-width', '1');
+
+        dockSvg.append(dockBack, dockFront);
+
+        const dockLabel = document.createElement('span');
+        dockLabel.className = 'mm-dock-label';
+        dockLabel.textContent = proj.tabTitle || proj.title;
+
+        dockInner.append(dockSvg, dockLabel);
+        dockBtn.appendChild(dockInner);
+        dockBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.openProject(idx);
+        });
+        dockTrack.appendChild(dockBtn);
+
+        // Contenedor de scroll completo de Behance montado una sola vez para cambio instantáneo entre proyectos
         const scroller = document.createElement('div');
         scroller.className = 'mm-project-scroll';
         scroller.style.backgroundColor = proj.canvasBg || '#1B1B1B';
@@ -3854,60 +4176,32 @@
         const scrollFooter = document.createElement('div');
         scrollFooter.className = 'mm-scroll-footer';
         const footerLabel = document.createElement('span');
-        footerLabel.textContent = 'Presentación completa sincronizada con Behance';
+        footerLabel.dataset.i18n = 'mm.footerNote';
+        footerLabel.textContent = t().multimediales.footerNote;
         const footerLink = document.createElement('a');
+        footerLink.dataset.i18n = 'mm.footerLink';
         footerLink.href = sanitizeSafeUrl(proj.url, BEHANCE_ALLOWED_HOSTS) || URL_BEHANCE;
         footerLink.target = '_blank';
         footerLink.rel = 'noopener noreferrer';
-        footerLink.textContent = 'Abrir original en Behance';
+        footerLink.textContent = t().multimediales.footerLink;
         scrollFooter.append(footerLabel, footerLink);
 
         scroller.appendChild(modulesList);
         scroller.appendChild(scrollFooter);
 
-        // Botón flotante para volver al inicio del proyecto al scrollear hacia abajo
-        const scrollTopBtn = document.createElement('button');
-        scrollTopBtn.type = 'button';
-        scrollTopBtn.className = 'mm-scroll-top-btn';
-        scrollTopBtn.setAttribute('aria-label', 'Volver al inicio del proyecto');
-        scrollTopBtn.innerHTML = SVG_ICON_ARROW_UP;
-        scrollTopBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          scroller.scrollTo({
-            top: 0,
-            behavior: prefersReducedMotion() ? 'auto' : 'smooth'
-          });
-        });
-
         scroller.addEventListener('scroll', () => {
-          scrollTopBtn.classList.toggle('is-visible', scroller.scrollTop >= 260);
+          if (this.openIndex === idx && this.scrollTopBtnEl) {
+            this.scrollTopBtnEl.classList.toggle('is-visible', scroller.scrollTop >= 260);
+          }
         }, { passive: true });
 
         viewer.appendChild(scroller);
-        viewer.appendChild(scrollTopBtn);
-
-        // Botón semántico accesible para abrir la carpeta cerrada (sin anidar botones)
-        const triggerBtn = document.createElement('button');
-        triggerBtn.type = 'button';
-        triggerBtn.className = 'mm-folder-trigger';
-        triggerBtn.setAttribute('aria-label', `Abrir carpeta del proyecto ${proj.title}`);
-        triggerBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          this.openProject(idx);
-        });
-
-        inner.appendChild(shell);
-        inner.appendChild(viewer);
-        inner.appendChild(flap);
-        inner.appendChild(header);
-        inner.appendChild(triggerBtn);
-        article.appendChild(inner);
-        this.stackEl.appendChild(article);
 
         this.folderNodes.push({
           idx,
           proj,
           theme,
+          strokeCol,
           article,
           svgBack,
           pathBack,
@@ -3917,11 +4211,25 @@
           printsWrap,
           tabLabel,
           scroller,
-          scrollTopBtn,
           triggerBtn,
+          dockBtn,
           restY: 0
         });
       });
+
+      viewer.appendChild(scrollTopBtn);
+      openSheet.appendChild(viewer);
+      openSheet.appendChild(header);
+      openSheet.appendChild(bottomDock);
+      openSheet.appendChild(openFlap);
+      this.stackEl.appendChild(openSheet);
+
+      this.openSheetEl = openSheet;
+      this.openFlapEl = openFlap;
+      this.dockEl = bottomDock;
+      this.dockTrackEl = dockTrack;
+      this.closeBtnEl = closeBtn;
+      this.scrollTopBtnEl = scrollTopBtn;
 
       this._updateGeometry(true);
 
@@ -3950,15 +4258,15 @@
       ro.observe(this.stackEl);
     }
 
-    _computeFolderPaths(W, H, isOpen, isMobile) {
+    _computeFolderPaths(W, H, isMobile) {
       const tabEnd = isMobile
         ? Math.min(Math.round(W * 0.74), Math.max(195, W - 76))
         : Math.min(450, Math.max(338, Math.round(W * 0.42)));
 
       // Boca sobria tipo carpeta física real: solo deja asomar una franja sutil de las láminas interiores
-      const shoulderY = isOpen
-        ? (isMobile ? 46 : Math.round(Math.min(62, Math.max(52, H * 0.058))))
-        : (isMobile ? 46 : Math.round(Math.min(62, Math.max(52, H * 0.06))));
+      const shoulderY = isMobile
+        ? 46
+        : Math.round(Math.min(62, Math.max(52, H * 0.06)));
 
       let backD;
       let frontD;
@@ -4004,13 +4312,11 @@
 
       // Escrituras DOM agrupadas
       this.folderNodes.forEach((node, idx) => {
-        const isOpen = (this.openIndex === idx);
-        const isCovered = (this.openIndex !== null && !isOpen);
         const isFront = (idx === count - 1);
         const restY = startY + idx * stepY;
         node.restY = restY;
 
-        const { tabEnd, shoulderY, backD, frontD } = this._computeFolderPaths(W, H, isOpen, isMobile);
+        const { tabEnd, shoulderY, backD, frontD } = this._computeFolderPaths(W, H, isMobile);
 
         node.svgBack.setAttribute('viewBox', `0 0 ${W} ${H}`);
         node.svgFront.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -4027,9 +4333,9 @@
         node.tabLabel.style.maxWidth = `${Math.max(140, tabEnd - 22)}px`;
 
         // Hit-box exacto a la franja expuesta (en carpetas traseras y en Mobile sobre el Bottom Sheet)
-        if (!isOpen && !isFront) {
+        if (!isFront) {
           node.triggerBtn.style.height = `${stepY + 10}px`;
-        } else if (!isOpen && isMobile) {
+        } else if (isMobile) {
           const sheetClearH = Math.max(120, Math.round(window.innerHeight * 0.56 - (stackTop + restY)));
           node.triggerBtn.style.height = `${sheetClearH}px`;
         } else {
@@ -4052,14 +4358,7 @@
           node.article.style.transition = 'none';
         }
 
-        if (isOpen) {
-          node.article.style.transformOrigin = '';
-          node.article.style.opacity = '1';
-          node.article.style.transform = 'translate3d(0, 0px, 0)';
-        } else if (isCovered) {
-          node.article.style.transformOrigin = '';
-          node.article.style.transform = `translate3d(0, ${restY + 42}px, 0)`;
-        } else if (isThrowing) {
+        if (isThrowing) {
           node.article.style.transform = `translate3d(0px, ${restY}px, 0) rotate(0deg)`;
         } else {
           node.article.style.transformOrigin = '';
@@ -4137,7 +4436,25 @@
      */
     reset() {
       this._clearEntranceTimers({ normalizeStyles: false });
+      if (this.revealRafId) {
+        cancelAnimationFrame(this.revealRafId);
+        this.revealRafId = null;
+      }
+      if (this.closeTimer) {
+        clearTimeout(this.closeTimer);
+        this.closeTimer = null;
+      }
+      if (this.switchTimer) {
+        clearTimeout(this.switchTimer);
+        this.switchTimer = null;
+      }
       if (!this.stackEl || this.folderNodes.length === 0) return;
+
+      this.stackEl.classList.remove('has-open-project');
+      if (this.openSheetEl) {
+        this.openSheetEl.classList.remove('is-open', 'is-revealed', 'is-closing', 'is-switching');
+        this.openSheetEl.setAttribute('aria-hidden', 'true');
+      }
 
       const W = Math.max(240, Math.round(this.stackEl.clientWidth || this.lastWidth || 720));
       const isMobile = window.innerWidth <= 768;
@@ -4148,7 +4465,7 @@
         node.article.style.opacity = '0';
         node.article.style.transformOrigin = throwPose.origin;
         node.article.style.transform = `translate3d(${throwPose.x}px, ${node.restY + throwPose.offsetY}px, 0) rotate(${throwPose.rot}deg)`;
-        node.article.classList.remove('is-landed', 'is-animating', 'is-open', 'is-covered');
+        node.article.classList.remove('is-landed', 'is-animating', 'is-active-tab');
         node.article.classList.add('is-entering');
         if (node.printsWrap) {
           node.printsWrap.style.transitionDelay = '0ms';
@@ -4262,65 +4579,190 @@
       if (idx < 0 || idx >= this.folderNodes.length) return;
       if (this.openIndex === idx) return;
 
-      // Interruptibilidad inmediata si el usuario abre una carpeta durante la entrada
+      // Interruptibilidad inmediata si el usuario abre una carpeta durante la entrada o el cierre
       this._clearEntranceTimers({ normalizeStyles: true });
+      if (this.revealRafId) {
+        cancelAnimationFrame(this.revealRafId);
+        this.revealRafId = null;
+      }
+      if (this.closeTimer) {
+        clearTimeout(this.closeTimer);
+        this.closeTimer = null;
+      }
+      if (this.switchTimer) {
+        clearTimeout(this.switchTimer);
+        this.switchTimer = null;
+      }
 
-      this.openIndex = idx;
+      const prevOpenIdx = this.openIndex;
+      const wasOpen = this.hasOpenProject();
       const targetNode = this.folderNodes[idx];
 
-      // Resetear scroll al tope del proyecto antes de desplegar
-      if (targetNode.scroller) {
-        targetNode.scroller.scrollTop = 0;
-      }
-      if (targetNode.scrollTopBtn) {
-        targetNode.scrollTopBtn.classList.remove('is-visible');
+      const applyTargetProject = () => {
+        this.openIndex = idx;
+
+        if (this.stackEl) {
+          this.stackEl.classList.add('has-open-project');
+        }
+
+        // Actualizar barra inferior persistente (oculta el proyecto activo y asigna orden de stagger) y panel de scroll visible
+        let visibleOrder = 0;
+        this.folderNodes.forEach((node, i) => {
+          const isSelected = (i === idx);
+          if (node.dockBtn) {
+            node.dockBtn.hidden = isSelected;
+            node.dockBtn.classList.remove('is-returning');
+            if (!isSelected) {
+              node.dockBtn.style.setProperty('--dock-order', String(visibleOrder));
+              visibleOrder++;
+              if (wasOpen && i === prevOpenIdx && !prefersReducedMotion()) {
+                void node.dockBtn.offsetWidth;
+                node.dockBtn.classList.add('is-returning');
+              }
+            }
+          }
+          if (node.scroller) {
+            node.scroller.classList.toggle('is-current', isSelected);
+          }
+        });
+
+        // Resetear scroll al tope después de mostrar el panel activo
+        if (targetNode.scroller) {
+          targetNode.scroller.scrollTop = 0;
+        }
+        if (this.scrollTopBtnEl) {
+          this.scrollTopBtnEl.classList.remove('is-visible');
+        }
+
+        if (this.dockTrackEl) {
+          this.dockTrackEl.scrollLeft = 0;
+        }
+
+        // Pintar la hoja abierta con el color característico del proyecto activo
+        if (this.openSheetEl) {
+          this.openSheetEl.classList.remove('is-closing', 'is-switching');
+          this.openSheetEl.style.setProperty('--mm-sheet-back', targetNode.theme.back);
+          this.openSheetEl.style.setProperty('--mm-sheet-front', targetNode.theme.front);
+          this.openSheetEl.style.setProperty('--mm-sheet-stroke', targetNode.strokeCol);
+          this.openSheetEl.classList.toggle('is-dark-sheet', targetNode.theme.isDark);
+          this.openSheetEl.setAttribute('aria-hidden', 'false');
+
+          if (this.closeBtnEl) {
+            this.closeBtnEl.setAttribute('aria-label', `Cerrar proyecto ${targetNode.proj.title}`);
+          }
+
+          this.openSheetEl.classList.add('is-open');
+          if (prefersReducedMotion()) {
+            this.openSheetEl.classList.add('is-revealed');
+          } else {
+            this.openSheetEl.classList.remove('is-revealed');
+            // Un frame después de montar/cambiar el proyecto, la tapa 2D de la nueva carpeta se desliza hacia abajo
+            this.revealRafId = requestAnimationFrame(() => {
+              this.revealRafId = requestAnimationFrame(() => {
+                this.revealRafId = null;
+                if (this.openIndex === idx && this.openSheetEl) {
+                  this.openSheetEl.classList.add('is-revealed');
+                }
+              });
+            });
+          }
+        }
+
+        this._updateGeometry(false);
+
+        // En mobile: plegar suavemente el Bottom Sheet a su barra de título de 74px para dejar máximo alto al scroll del proyecto
+        if (window.innerWidth <= 768) {
+          const contentWrapper = document.getElementById('panelContentWrapper');
+          if (contentWrapper) contentWrapper.scrollTop = 0;
+          document.body.classList.add('panel-mobile-collapsed');
+          const dragHandle = document.getElementById('panelDragHandle');
+          if (dragHandle) dragHandle.setAttribute('aria-expanded', 'false');
+        }
+
+        if (this.categoriesController?.activeCategory === 'multimediales') {
+          this.categoriesController.showMultimedialesDetail(targetNode.proj);
+        }
+      };
+
+      // Al cambiar de una carpeta abierta a otra: primero cierra la tapa de la saliente y luego abre la tapa de la entrante
+      if (wasOpen && !prefersReducedMotion() && this.openSheetEl) {
+        this.openSheetEl.classList.add('is-switching');
+        this.openSheetEl.classList.remove('is-revealed');
+        this.switchTimer = setTimeout(() => {
+          this.switchTimer = null;
+          applyTargetProject();
+        }, 240);
+        return;
       }
 
-      this.folderNodes.forEach((node, i) => {
-        const isSelected = (i === idx);
-        node.article.classList.toggle('is-open', isSelected);
-        node.article.classList.toggle('is-covered', !isSelected);
-      });
-
-      this._updateGeometry(false);
-
-      // En mobile: plegar suavemente el Bottom Sheet a su barra de título de 74px para dejar máximo alto al scroll del proyecto
-      if (window.innerWidth <= 768) {
-        const contentWrapper = document.getElementById('panelContentWrapper');
-        if (contentWrapper) contentWrapper.scrollTop = 0;
-        document.body.classList.add('panel-mobile-collapsed');
-        const dragHandle = document.getElementById('panelDragHandle');
-        if (dragHandle) dragHandle.setAttribute('aria-expanded', 'false');
-      }
-
-      if (this.categoriesController?.activeCategory === 'multimediales') {
-        this.categoriesController.showMultimedialesDetail(targetNode.proj);
-      }
+      applyTargetProject();
     }
 
     closeProject({ restoreFocus = false, silentPanel = false } = {}) {
       if (this.openIndex === null) return;
 
+      if (this.revealRafId) {
+        cancelAnimationFrame(this.revealRafId);
+        this.revealRafId = null;
+      }
+      if (this.closeTimer) {
+        clearTimeout(this.closeTimer);
+        this.closeTimer = null;
+      }
+
       const prevIdx = this.openIndex;
       const prevNode = this.folderNodes[prevIdx];
       this.openIndex = null;
 
-      this.folderNodes.forEach((node) => {
-        node.article.classList.remove('is-open', 'is-covered');
-        if (node.scrollTopBtn) {
-          node.scrollTopBtn.classList.remove('is-visible');
-        }
-      });
+      if (this.switchTimer) {
+        clearTimeout(this.switchTimer);
+        this.switchTimer = null;
+      }
 
-      this._updateGeometry(false);
+      if (this.scrollTopBtnEl) {
+        this.scrollTopBtnEl.classList.remove('is-visible');
+      }
+
+      const finishClose = () => {
+        this.closeTimer = null;
+        if (this.openIndex !== null) return;
+
+        if (this.stackEl) {
+          this.stackEl.classList.remove('has-open-project');
+        }
+        if (this.openSheetEl) {
+          this.openSheetEl.classList.remove('is-open', 'is-revealed', 'is-closing', 'is-switching');
+          this.openSheetEl.setAttribute('aria-hidden', 'true');
+        }
+        this.folderNodes.forEach((node) => {
+          if (node.dockBtn) {
+            node.dockBtn.hidden = false;
+            node.dockBtn.classList.remove('is-returning');
+          }
+        });
+
+        this._updateGeometry(false);
+
+        if (restoreFocus && prevNode?.triggerBtn) {
+          prevNode.triggerBtn.focus({ preventScroll: true });
+        }
+      };
 
       if (!silentPanel && this.categoriesController?.activeCategory === 'multimediales') {
         this.categoriesController.showMultimedialesIntro();
       }
 
-      if (restoreFocus && prevNode?.triggerBtn) {
-        prevNode.triggerBtn.focus({ preventScroll: true });
+      if (prefersReducedMotion() || silentPanel || !this.openSheetEl) {
+        finishClose();
+        return;
       }
+
+      // Animación de salida en 2 tiempos:
+      // 1) la barra inferior baja y la tapa 2D sube cubriendo el proyecto;
+      // 2) la hoja se retira dejando las carpetas cerradas visibles otra vez.
+      this.openSheetEl.classList.add('is-closing');
+      this.openSheetEl.classList.remove('is-revealed');
+      this.closeTimer = setTimeout(finishClose, 310);
     }
 
     onLeaveCategory() {
@@ -4377,6 +4819,104 @@
   };
 
   /* --------------------------------------------------------------------------
+   * 6C. CONTROLADOR DE IDIOMA ES / EN (Switch Superior Derecho)
+   * -------------------------------------------------------------------------- */
+  const initLanguageSwitch = (categoriesController, flyersManager, multimedialesManager) => {
+    const switchEl = document.getElementById('langSwitch');
+    const buttons = switchEl ? Array.from(switchEl.querySelectorAll('.lang-btn')) : [];
+
+    const applyLanguage = (lang, { refreshPanel = true } = {}) => {
+      currentLang = lang === 'en' ? 'en' : 'es';
+      try {
+        localStorage.setItem('portfolio_lang', currentLang);
+      } catch {
+        // Ignorar si el navegador bloquea storage
+      }
+
+      const copy = t();
+      document.documentElement.lang = currentLang;
+      document.body.dataset.lang = currentLang;
+      document.title = copy.pageTitle;
+
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', copy.metaDescription);
+
+      // Estado visual del switch
+      if (switchEl) switchEl.setAttribute('aria-label', copy.langSwitchAria);
+      buttons.forEach((btn) => {
+        const isActive = btn.dataset.lang === currentLang;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+
+      // Etiquetas del menú de categorías
+      Object.entries(copy.nav).forEach(([cat, label]) => {
+        const tabLabel = document.querySelector(`#tab-${cat} .category-label`);
+        if (tabLabel) tabLabel.textContent = label;
+      });
+
+      // Textos y aria-labels estáticos de la interfaz
+      const setAttr = (id, attr, val) => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute(attr, val);
+      };
+      setAttr('titleHomeBtn', 'aria-label', copy.goHome);
+      setAttr('heroScrollHint', 'aria-label', copy.viewPortfolio);
+      setAttr('categoriesNav', 'aria-label', copy.navAria);
+      setAttr('categoryDescPanel', 'aria-label', copy.panelAria);
+      setAttr('panelDragHandle', 'aria-label', copy.dragHandleAria);
+
+      // Modal de CV
+      const cvTitle = document.getElementById('cvDialogTitle');
+      if (cvTitle) cvTitle.textContent = copy.sobreMi.cvDialogTitle;
+      const cvDownloadSpan = document.querySelector('.cv-dialog-download span');
+      if (cvDownloadSpan) cvDownloadSpan.textContent = copy.sobreMi.cvDownload;
+      const cvCloseBtn = document.querySelector('.cv-dialog-close');
+      if (cvCloseBtn) cvCloseBtn.setAttribute('aria-label', copy.sobreMi.cvClose);
+
+      // Footers ya montados en carpetas de Multimediales
+      document.querySelectorAll('[data-i18n="mm.footerNote"]').forEach((el) => {
+        el.textContent = copy.multimediales.footerNote;
+      });
+      document.querySelectorAll('[data-i18n="mm.footerLink"]').forEach((el) => {
+        el.textContent = copy.multimediales.footerLink;
+      });
+
+      // Controles del lightbox de Flyers si existen
+      const prevBtn = document.querySelector('#flyerLightbox .flyer-nav-prev');
+      if (prevBtn) prevBtn.setAttribute('aria-label', copy.flyers.prevVariation);
+      const nextBtn = document.querySelector('#flyerLightbox .flyer-nav-next');
+      if (nextBtn) nextBtn.setAttribute('aria-label', copy.flyers.nextVariation);
+      const closeFlyerBtn = document.querySelector('#flyerLightbox .flyer-close-btn');
+      if (closeFlyerBtn) closeFlyerBtn.setAttribute('aria-label', copy.flyers.closeFlyer);
+
+      // Re-renderizar el panel derecho activo con el nuevo idioma
+      if (refreshPanel && categoriesController) {
+        categoriesController.updateDescContent(categoriesController.activeCategory);
+      }
+
+      // Recalibrar la línea activa del menú lateral tras el cambio de ancho de texto
+      if (categoriesController) {
+        requestAnimationFrame(() => categoriesController.updateActiveLine(false));
+      }
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const targetLang = btn.dataset.lang;
+        if (targetLang && targetLang !== currentLang) {
+          applyLanguage(targetLang, { refreshPanel: true });
+        }
+      });
+    });
+
+    // Aplicar idioma guardado al iniciar (si es EN, re-renderiza el panel inicial)
+    applyLanguage(currentLang, { refreshPanel: currentLang !== 'es' });
+    return { applyLanguage };
+  };
+
+  /* --------------------------------------------------------------------------
    * 7. BOOTSTRAP DE LA APLICACIÓN
    * -------------------------------------------------------------------------- */  const init = () => {
     initLoadAnimation();
@@ -4392,6 +4932,7 @@
 
     const frameController = new FrameTransitionController(categoriesController);
     const polaroidsManager = new PolaroidsManager();
+    const languageController = initLanguageSwitch(categoriesController, flyersManager, multimedialesManager);
 
     // Exponer globalmente para depuración o llamadas desde consola si se requiere
     window.portfolio = {
@@ -4399,7 +4940,8 @@
       categoriesController,
       flyersManager,
       multimedialesManager,
-      polaroidsManager
+      polaroidsManager,
+      languageController
     };
   };
 
