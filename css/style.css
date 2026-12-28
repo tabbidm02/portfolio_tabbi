@@ -169,8 +169,114 @@ a,
   transition: opacity 1.2s var(--ease-out-expo);
 }
 
+body.intro-grid-on .tech-grid,
 body.loaded .tech-grid {
   opacity: 1;
+}
+
+/* ==========================================================================
+   PANTALLA DE INICIO (Intro Splash: ASCII HD -> Barra de tipeo a pasos -> Viaje)
+   ========================================================================== */
+.intro-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  pointer-events: none;
+}
+
+.intro-logo-stage {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: clamp(92px, 8.2vw, 132px);
+  aspect-ratio: 68 / 70;
+  transform: translate(-50%, -50%);
+  will-change: left, top, width, height, transform;
+}
+
+.intro-splash.is-docking .intro-logo-stage {
+  transition:
+    left 1.05s cubic-bezier(0.76, 0, 0.24, 1),
+    top 1.05s cubic-bezier(0.76, 0, 0.24, 1),
+    width 1.05s cubic-bezier(0.76, 0, 0.24, 1),
+    height 1.05s cubic-bezier(0.76, 0, 0.24, 1),
+    transform 1.05s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.intro-ascii-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  clip-path: inset(0 0 0 0%);
+}
+
+.intro-logo-solid {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 100% 0 0);
+}
+
+.intro-logo-solid svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Barra de tipeo vertical plana sin glow */
+@keyframes introCaretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.intro-typing-bar {
+  position: absolute;
+  top: -4%;
+  bottom: -4%;
+  left: 0%;
+  width: 2.5px;
+  border-radius: 1px;
+  background-color: #FFFEF6;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.14s ease;
+}
+
+.intro-splash.bar-show .intro-typing-bar {
+  opacity: 1;
+}
+
+.intro-splash.wipe-go .intro-logo-solid {
+  clip-path: inset(0 0% 0 0);
+  transition: clip-path 0.78s steps(10, end);
+}
+
+.intro-splash.wipe-go .intro-ascii-canvas {
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 0.78s steps(10, end);
+}
+
+.intro-splash.wipe-go .intro-typing-bar {
+  left: calc(100% + 4px);
+  transition: left 0.78s steps(10, end), opacity 0.14s ease;
+}
+
+.intro-splash.bar-blink .intro-typing-bar {
+  opacity: 1;
+  animation: introCaretBlink 0.45s step-end infinite;
+}
+
+.intro-splash.bar-hide .intro-typing-bar {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+/* Mientras dura la intro, el logo definitivo permanece invisible (mantiene sus medidas exactas para el aterrizaje FLIP) */
+body.intro-active .hero-logo-wrapper {
+  visibility: hidden;
+  opacity: 0 !important;
 }
 
 /* ==========================================================================
@@ -1509,11 +1615,9 @@ body.loaded .lang-switch {
 /* Logo blanco (por defecto en Frame 1 y cuando el panel está cerrado) */
 .hero-logo-light {
   position: relative;
-  transform: translateY(120%);
+  transform: translateY(0%);
   opacity: 0;
-  transition: 
-    transform 0.9s var(--ease-out-expo) 0.70s,
-    opacity 0.35s ease 0s;
+  transition: opacity 0.25s ease 0s;
 }
 
 body.loaded .hero-logo-light {
@@ -1528,12 +1632,10 @@ body.loaded .hero-logo-light {
   left: 0;
   width: 100%;
   height: 100%;
-  transform: translateY(120%);
+  transform: translateY(0%);
   opacity: 0;
   pointer-events: none;
-  transition: 
-    transform 0.9s var(--ease-out-expo) 0.70s,
-    opacity 0.35s ease 0s;
+  transition: opacity 0.25s ease 0s;
 }
 
 body.loaded .hero-logo-dark {

@@ -650,24 +650,186 @@
   /* ========================================================================== */
 
   /* --------------------------------------------------------------------------
-   * 1. CONTROLADOR DE CARGA INICIAL
+   * 1. CONTROLADOR DE CARGA INICIAL + INTRO ANIMADA (ASCII HD -> Barra a pasos -> Viaje)
    * -------------------------------------------------------------------------- */
   const initLoadAnimation = () => {
-    const triggerLoaded = () => {
+    const finishIntroImmediately = () => {
+      const splash = document.getElementById('introSplash');
+      if (splash) splash.remove();
+      document.body.classList.remove('intro-active');
+      document.body.classList.add('intro-grid-on', 'loaded');
+    };
+
+    const runIntroSequence = () => {
       const userAgeEl = document.getElementById('userAge');
       if (userAgeEl) {
         userAgeEl.textContent = calcularEdad().toString();
       }
 
-      setTimeout(() => {
-        document.body.classList.add('loaded');
-      }, 80);
+      const splash = document.getElementById('introSplash');
+      const stageEl = document.getElementById('introLogoStage');
+      const canvas = document.getElementById('introAsciiCanvas');
+      const svgEl = document.getElementById('introLogoSvg');
+      const targetLogo = document.querySelector('.hero-logo-light');
+
+      if (!splash || !stageEl || !canvas || !svgEl || prefersReducedMotion()) {
+        finishIntroImmediately();
+        return;
+      }
+
+      const COLS = 20;
+      const ROWS = 16;
+      const RAMP = ' .:-=+*#%@';
+      const SCRAMBLE = '.:-=+*#%@/';
+
+      const buildAsciiGrid = () => new Promise((resolve) => {
+        try {
+          const xml = new XMLSerializer().serializeToString(svgEl);
+          const dataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(xml)}`;
+          const img = new Image();
+          img.onload = () => {
+            const off = document.createElement('canvas');
+            off.width = COLS;
+            off.height = ROWS;
+            const octx = off.getContext('2d', { willReadFrequently: true });
+            octx.clearRect(0, 0, COLS, ROWS);
+            octx.drawImage(img, 0, 0, COLS, ROWS);
+            const data = octx.getImageData(0, 0, COLS, ROWS).data;
+
+            const cells = [];
+            for (let y = 0; y < ROWS; y++) {
+              for (let x = 0; x < COLS; x++) {
+                const a = data[(y * COLS + x) * 4 + 3] / 255;
+                if (a > 0.14) {
+                  const idx = Math.min(RAMP.length - 1, Math.max(1, Math.round(a * (RAMP.length - 1))));
+                  cells.push({
+                    x,
+                    y,
+                    ch: RAMP[idx],
+                    alpha: Math.min(1, a * 1.15),
+                    delay: ((x / COLS) * 0.45 + (y / ROWS) * 0.35 + Math.random() * 0.2)
+                  });
+                }
+              }
+            }
+            resolve(cells);
+          };
+          img.onerror = () => resolve([]);
+          img.src = dataUrl;
+        } catch {
+          resolve([]);
+        }
+      });
+
+      const drawAsciiFrame = (cells, progress) => {
+        if (!cells.length) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(1, Math.round(rect.width * dpr));
+        const h = Math.max(1, Math.round(rect.height * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, w, h);
+
+        const cellW = w / COLS;
+        const cellH = h / ROWS;
+        const fontSize = Math.max(6, cellH * 1.05);
+        ctx.font = `600 ${fontSize}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        for (let i = 0; i < cells.length; i++) {
+          const cell = cells[i];
+          const local = (progress - cell.delay * 0.65) / 0.35;
+          if (local <= 0) continue;
+
+          const ch = local >= 1
+            ? cell.ch
+            : SCRAMBLE[Math.floor((progress * 30 + i * 7) % SCRAMBLE.length)];
+          const a = Math.min(1, local) * cell.alpha;
+          ctx.fillStyle = `rgba(255, 254, 246, ${a.toFixed(2)})`;
+          ctx.fillText(ch, (cell.x + 0.5) * cellW, (cell.y + 0.52) * cellH);
+        }
+      };
+
+      const animateDecode = (cells, durationMs) => {
+        const start = performance.now();
+        const step = (now) => {
+          const p = Math.min(1, (now - start) / durationMs);
+          drawAsciiFrame(cells, p);
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+
+      buildAsciiGrid().then((cells) => {
+        // Fase 1 (220ms): decodificación ASCII HD en el centro
+        setTimeout(() => {
+          animateDecode(cells, 760);
+        }, 220);
+
+        // Fase 2 (1080ms): aparece barra de tipeo vertical (sin glow)
+        setTimeout(() => {
+          splash.classList.add('bar-show');
+        }, 1080);
+
+        // Fase 3 (1180ms): la barra cruza a pasos revelando el logo sólido
+        setTimeout(() => {
+          splash.classList.add('wipe-go');
+        }, 1180);
+
+        // Fase 4 (1960ms): breve parpadeo final de la barra con el logo sólido ya revelado
+        setTimeout(() => {
+          splash.classList.add('bar-blink');
+        }, 1960);
+
+        // Fase 4b (2380ms): se apaga la barra y el logo sólido respira limpio en el centro
+        setTimeout(() => {
+          splash.classList.add('bar-hide');
+        }, 2380);
+
+        // Fase 5 (2760ms): aparece la grilla y el logo viaja exactamente a su esquina
+        setTimeout(() => {
+          document.body.classList.add('intro-grid-on');
+
+          if (targetLogo) {
+            const startRect = stageEl.getBoundingClientRect();
+            const endRect = targetLogo.getBoundingClientRect();
+
+            // Fijar coordenadas iniciales exactas antes de activar la transición FLIP
+            stageEl.style.left = `${startRect.left}px`;
+            stageEl.style.top = `${startRect.top}px`;
+            stageEl.style.width = `${startRect.width}px`;
+            stageEl.style.height = `${startRect.height}px`;
+            stageEl.style.transform = 'translate(0, 0)';
+            void stageEl.offsetWidth;
+
+            splash.classList.add('is-docking');
+            stageEl.style.left = `${endRect.left}px`;
+            stageEl.style.top = `${endRect.top}px`;
+            stageEl.style.width = `${endRect.width}px`;
+            stageEl.style.height = `${endRect.height}px`;
+          }
+        }, 2760);
+
+        // Fase 6 (3810ms): aterriza el logo -> handoff 1:1 al logo real y entran título, subtítulo, autor y switch
+        setTimeout(() => {
+          document.body.classList.remove('intro-active');
+          document.body.classList.add('loaded');
+          requestAnimationFrame(() => {
+            splash.remove();
+          });
+        }, 3810);
+      });
     };
 
     if (document.readyState === 'complete' || document.readyState === 'interactive') {
-      triggerLoaded();
+      runIntroSequence();
     } else {
-      window.addEventListener('DOMContentLoaded', triggerLoaded);
+      window.addEventListener('DOMContentLoaded', runIntroSequence);
     }
   };
 
